@@ -67,11 +67,11 @@
 
 ## 第一阶段收口待办（已派发，待接单）
 
-- [ ] `phase1-ui-baseline-alignment`：对齐第一阶段文档中的 UI 技术基线，收敛 `Tailwind + shadcn` 与当前纯 CSS 实现的偏差
+- [x] `phase1-ui-baseline-alignment`：对齐第一阶段文档中的 UI 技术基线，收敛 `Tailwind + shadcn` 与当前纯 CSS 实现的偏差
 - [x] `phase1-runtime-overview-acceptance`：补齐 Dashboard / `/api/runtimes` 的第一阶段验收，包括运行状态、路径、版本与“未检测到”提示
 - [x] `phase1-runtime-adapters-discover`：为 4 个 runtime 落地独立 adapter 的 `discover()` 能力，并让 discovery 走 adapter 层
 - [x] `phase1-sqlite-bootstrap`：建立第一阶段所需的 SQLite 骨架与 `runtimes` / `runtime_snapshots` 最小表结构
 
 备注：
 - 2026-04-17 评估基线以 `docs/ai-hub-unified.md` / `docs/ai-hub-orchestrator-plan.md` 为主。
-- 2026-04-17 已完成 Runtime 总览验收、adapter discover 与 SQLite 骨架，当前只剩 `phase1-ui-baseline-alignment` 未完成。
+- 2026-04-17 已完成 Runtime 总览验收、adapter discover、SQLite 骨架与 UI 基线对齐；第一阶段派发任务已全部完成。

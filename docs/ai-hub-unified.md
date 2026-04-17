@@ -40,7 +40,7 @@
 |---|---|---|
 | 框架 | Next.js 15 (App Router) | SSR/SSG、API Routes、Server Actions，未来可扩展为 Web 服务 |
 | 语言 | TypeScript (strict) | 类型安全，统一数据模型 |
-| UI | Tailwind CSS 4 + shadcn/ui | 高度可定制的组件库，与 Next.js 深度集成 |
+| UI | Phase 1 采用纯 CSS（CSS Variables + `globals.css` 工具类） | 与当前 `packages/web` 已落地实现保持一致，后续如需 Tailwind/shadcn 再单独立项 |
 | 状态 | Zustand + React Query | Zustand 管理全局 UI 状态，React Query 管理服务端数据缓存 |
 | 实时 | Server-Sent Events (SSE) | 数据推送（v1 仅用 SSE，v2 按需引入 WebSocket） |
 | 数据库 | SQLite (better-sqlite3) | 本地优先，零配置，与各工具的 SQLite 数据兼容 |
@@ -50,6 +50,12 @@
 | 构建 | Turborepo | Web + CLI 双包 monorepo，共享 core 层 |
 
 ---
+
+## 第一阶段 UI 基线（权威说明）
+
+- 第一阶段 Web UI 以 `packages/web/src/app/globals.css`、CSS Variables 与自定义 React 组件为权威基线。
+- 当前仓库未引入 Tailwind CSS、shadcn/ui，也不存在对应配置文件，因此不将其视为第一阶段必备依赖。
+- 若后续决定迁移到 Tailwind/shadcn，需作为独立任务补齐依赖、主题、组件迁移与文档，不回溯定义为当前阶段未完成项。
 
 ## 统一领域模型
 
@@ -338,8 +344,7 @@ interface RuntimeAdapter {
 │   │   │   │       ├── relay/route.ts
 │   │   │   │       ├── status/route.ts     # SSE
 │   │   │   │       └── analytics/route.ts
-│   │   │   ├── components/
-│   │   │   │   ├── ui/                 # shadcn 基础组件
+│   │   │   ├── components/             # 基于 React + 全局 CSS 的 UI 组件
 │   │   │   │   ├── layout/             # 布局组件
 │   │   │   │   ├── dashboard/          # 仪表盘组件
 │   │   │   │   ├── monitor/            # 监控组件
@@ -352,7 +357,7 @@ interface RuntimeAdapter {
 │   │   │   └── store/                  # Zustand stores
 │   │   ├── package.json
 │   │   ├── next.config.ts
-│   │   └── tailwind.config.ts
+│   │   └── tsconfig.json
 │   └── cli/                            # CLI 编排器
 │       ├── src/
 │       │   ├── index.ts                # 入口
@@ -410,8 +415,8 @@ interface RuntimeAdapter {
 **目标**: 项目搭建 + 数据模型 + 工具发现 + Dashboard
 
 1. 初始化 Turborepo 项目（packages/core, packages/web, packages/cli）
-2. 初始化 Next.js 15（TypeScript + Tailwind CSS 4 + App Router）
-3. 安装 shadcn/ui + 配置暗色主题
+2. 初始化 Next.js 15（TypeScript + App Router）
+3. 使用 `globals.css` 建立纯 CSS 暗色主题与基础布局工具类（不引入 Tailwind/shadcn 依赖）
 4. 实现统一领域模型（packages/core/models/）
 5. 实现 RuntimeAdapter 基础接口（packages/core/adapters/base.ts）
 6. 实现目录发现器（packages/core/collectors/discovery.ts）

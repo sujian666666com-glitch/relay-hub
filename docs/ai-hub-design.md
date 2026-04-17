@@ -10,13 +10,18 @@
 |---|---|---|
 | 框架 | Next.js 15 (App Router) | SSR/SSG、API Routes、Server Actions，未来可扩展为 Web 服务 |
 | 语言 | TypeScript (strict) | 类型安全，统一数据模型 |
-| UI | Tailwind CSS 4 + shadcn/ui | 高度可定制的组件库，与 Next.js 深度集成 |
+| UI | Phase 1 采用纯 CSS（CSS Variables + `globals.css` 工具类） | 与当前 `packages/web` 实现一致，零额外 UI 依赖，先完成第一阶段 Runtime 总览 |
 | 状态 | Zustand + React Query | Zustand 管理全局 UI 状态，React Query 管理服务端数据缓存 |
 | 实时 | Server-Sent Events (SSE) + WebSocket | SSE 用于数据推送，WebSocket 用于交互式通信 |
 | 数据库 | SQLite (better-sqlite3) | 本地优先，零配置，与各工具的 SQLite 数据兼容 |
 | 图表 | Recharts | 与 React 生态集成好，openclaw-office 已验证 |
 | 进程 | Node.js child_process + ps | 探测 AI 工具运行状态 |
 | 数据采集 | 分层采集器架构 | 文件态 → 进程态 → 命令态 → 协议态，按优先级递进 |
+
+### 第一阶段 UI 基线说明
+
+- `packages/web` 当前未引入 Tailwind CSS、shadcn/ui 或对应配置文件，已落地页面统一使用 `src/app/globals.css` 与 React 组件实现暗色主题。
+- 因此，第一阶段的权威 UI 基线以“纯 CSS + 自定义组件” 为准；若后续要迁移到 Tailwind/shadcn，需作为独立后续任务立项，不视为当前阶段缺口。
 
 ## 统一数据模型
 
@@ -146,8 +151,7 @@ SkillRef / PromptRef / TaskRef
 │   │   ├── monitor.service.ts        # 实时监控
 │   │   ├── analytics.service.ts      # 分析计算
 │   │   └── chat.service.ts           # 聊天路由
-│   ├── components/                   # UI 组件
-│   │   ├── ui/                       # shadcn 基础组件
+│   ├── components/                   # 基于 React + 全局 CSS 的 UI 组件
 │   │   ├── layout/                   # 布局组件
 │   │   ├── dashboard/                # 仪表盘组件
 │   │   ├── monitor/                  # 监控组件
@@ -159,7 +163,6 @@ SkillRef / PromptRef / TaskRef
 │   └── store/                        # Zustand stores
 ├── package.json
 ├── next.config.ts
-├── tailwind.config.ts
 ├── tsconfig.json
 └── .env.local
 ```
@@ -170,8 +173,8 @@ SkillRef / PromptRef / TaskRef
 
 **目标**: Next.js 项目搭建 + 数据采集基础层 + 工具发现 UI
 
-1. 初始化 Next.js 15 项目 (TypeScript + Tailwind + App Router)
-2. 安装 shadcn/ui + 配置主题 (暗色优先)
+1. 初始化 Next.js 15 项目 (TypeScript + App Router)
+2. 使用 `globals.css` 建立纯 CSS 暗色主题与基础布局工具类（不引入 Tailwind/shadcn 依赖）
 3. 实现统一数据模型 (`src/models/`)
 4. 实现目录发现器 (`src/collectors/discovery.ts`)
    - 检测 `~/.claude/`, `~/.codex/`, `~/.openclaw/`, `~/.hermes/` 是否存在
