@@ -1,0 +1,19 @@
+{
+  "name": "@relay-hub/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit",
+    "dev": "pnpm --dir ../.. exec tsx src/index.ts",
+    "lint": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit",
+    "typecheck": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@relay-hub/core": "workspace:*",
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0"
+  }
+}
