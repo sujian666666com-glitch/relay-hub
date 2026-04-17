@@ -4,7 +4,7 @@
 **模块**: `packages/core/src/db/`
 **日期**: 2026-04-17
 **Agent**: claude (Claude Opus 4)
-**提交**: 待提交
+**提交**: `7547dcb`（主体）、`27b3c44`（验收补丁）
 
 ---
 
@@ -31,6 +31,24 @@
 
 - `pnpm typecheck` — core/cli/web 三包全部通过
 - `pnpm build` — 3 包全部成功
+
+## 最小建库/访问验证
+
+从 `packages/core` 目录执行 Node.js 脚本，直接调用 better-sqlite3 + schema 模块：
+
+- 建库成功，Tables: `runtime_snapshots`, `runtimes`, `sqlite_sequence`
+- runtimes 列: `id, install_path, version, capabilities, config_json, created_at, updated_at`
+- runtime_snapshots 列: `id, runtime_id, status, source_json, snapshot_at`
+- INSERT runtimes (id=claude) + SELECT 验证通过
+- INSERT runtime_snapshots (runtime_id=claude, status=idle) + SELECT 验证通过（含外键约束）
+
+## 验收回填
+
+Acceptance 四项全部 `[x]`：
+1. `packages/core` 存在可初始化的 SQLite 骨架
+2. `runtimes` 与 `runtime_snapshots` 表结构明确
+3. 有最小验证命令或测试覆盖建库与基础访问
+4. 不影响现有 `pnpm typecheck` / `pnpm build`
 
 ## 风险与后续
 
