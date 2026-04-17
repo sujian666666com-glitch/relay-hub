@@ -3,6 +3,9 @@ node_modules
 .turbo
 dist
 .next
+.next-dev/
+.next-prod/
+*.tsbuildinfo
 coverage
 *.log
 

@@ -1,16 +1,28 @@
-#!/usr/bin/env node
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import path from "node:path";
 
-import { discoverRuntimes } from "../packages/core/src/collectors/discovery.ts";
+const execFileAsync = promisify(execFile);
+const repoRoot = process.cwd();
 
-const runtimes = await discoverRuntimes();
+async function main() {
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      path.join(repoRoot, "scripts/print-phase1-runtime-overview.ts"),
+    ],
+    {
+      cwd: repoRoot,
+      env: process.env,
+    },
+  );
 
-const lines = runtimes.map((runtime) => {
-  const installed = runtime.configSummary.installed ? "installed" : "missing";
-  const lastActive = runtime.lastActiveAt.getTime() > 0 ? runtime.lastActiveAt.toISOString() : "not-detected";
-  return [runtime.runtimeId, runtime.status, installed, runtime.version, runtime.installPath, lastActive].join("\t");
-});
-
-console.log("runtimeId\tstatus\tinstalled\tversion\tinstallPath\tlastActiveAt");
-for (const line of lines) {
-  console.log(line);
+  process.stdout.write(stdout);
 }
+
+main().catch((error) => {
+  console.error(`Runtime verification failed: ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+});

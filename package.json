@@ -13,12 +13,14 @@
     "dev:web": "pnpm --dir packages/web dev",
     "lint": "turbo run lint",
     "smoke:web": "node scripts/check-web-smoke.mjs",
+    "smoke:web:standalone": "node scripts/run-web-smoke-standalone.mjs",
     "verify:phase1:runtimes": "node scripts/verify-phase1-runtime-overview.mjs",
     "verify:web:bundle": "node scripts/check-web-build-bundle.mjs",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
     "@types/node": "^22.15.17",
+    "tsx": "^4.20.6",
     "turbo": "^2.5.2",
     "typescript": "^5.8.3"
   }

@@ -86,3 +86,14 @@
 - 现象 / 缺陷：当前仓库使用共享 Git 身份 `Jian`，仅凭 author 无法区分是 `Claude`、`Codex` 还是其他 agent 发起提交。
 - 正确期望行为：除 `Merge` / `Revert` 外，提交信息需显式包含 `- Agent: <名称>`，且不能用该行替代实际变更说明。
 - 本次修复方式：更新 `docs/COMMIT_CONVENTION.md`、`scripts/git-hooks/commit-msg` 和 `AGENTS.md`；同时补录遗留报告文件，不提交 `.next` 与 `tsbuildinfo` 等构建产物。
+
+## Runtime 验收返工收口
+
+- [x] 修复 `pnpm verify:phase1:runtimes` 直跑失败问题
+- [x] 新增 `pnpm smoke:web:standalone` 以支持一键复现
+- [x] 将生成产物 `.next-dev` / `.next-prod` / `*.tsbuildinfo` 排除出提交噪音
+
+备注：
+- 现象 / 缺陷：Runtime 验收返工的真实脚本与报告改动尚未提交，同时 `packages/web/.next-dev`、`packages/web/.next-prod` 和 `packages/web/tsconfig.tsbuildinfo` 持续制造数百条伪改动。
+- 正确期望行为：只提交真实修复内容，生成产物不再污染工作区。
+- 本次修复方式：提交 Runtime 验收返工的脚本、文档、报告；在 `.gitignore` 中忽略 `.next-dev` / `.next-prod` / `*.tsbuildinfo`，并停止跟踪 `packages/web/tsconfig.tsbuildinfo`。

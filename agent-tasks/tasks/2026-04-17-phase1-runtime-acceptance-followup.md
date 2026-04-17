@@ -7,7 +7,7 @@
 **Created At**: `2026-04-17 16:50 +0800`
 **Started At**: `2026-04-17 16:50 +0800`
 **Completed At**: `2026-04-17 16:53 +0800`
-**Condition**: `作为上一任务的返工修复已完成，不单独计分`
+**Condition**: `已完成，verify 与 standalone smoke 均通过；返工不单独计分`
 
 ---
 
@@ -29,15 +29,17 @@
 ## Files or Modules
 
 - `scripts/verify-phase1-runtime-overview.mjs`
+- `scripts/print-phase1-runtime-overview.ts`
 - `scripts/check-web-smoke.mjs`
+- `scripts/run-web-smoke-standalone.mjs`
 - `package.json`
 - `README.md`
 
 ## Acceptance
 
-- [ ] `pnpm verify:phase1:runtimes` 可在当前仓库直接成功执行
-- [ ] `pnpm smoke:web` 的前置条件清晰，或可通过新增命令直接复现
-- [ ] 有明确可重复执行的验证命令
+- [x] `pnpm verify:phase1:runtimes` 可在当前仓库直接成功执行
+- [x] `pnpm smoke:web` 的前置条件清晰，或可通过新增命令直接复现
+- [x] 有明确可重复执行的验证命令
 
 ## Notes
 
@@ -48,7 +50,7 @@
 ## Result
 
 - 修复了 `pnpm verify:phase1:runtimes` 直接执行 TS 源码时报 ESM 目录导入错误的问题
-- 新增 `scripts/print-phase1-runtime-overview.ts`，通过 `pnpm exec tsx` 输出 Runtime 总览验收结果
+- 新增 `scripts/print-phase1-runtime-overview.ts`，通过 `node --import tsx` 输出 Runtime 总览验收结果
 - 新增 `pnpm smoke:web:standalone`，可自动启动前端后执行 smoke
 - 在 `README.md` 中补清了 `pnpm smoke:web` 的前置条件和直接复现方式
 
