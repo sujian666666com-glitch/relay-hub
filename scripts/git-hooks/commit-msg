@@ -41,4 +41,35 @@ EOF
   exit 1
 fi
 
+# Must include explicit agent attribution to disambiguate shared Git identities
+if ! echo "$BODY" | grep -qE '^\s*-\s*Agent:\s+\S+'; then
+  cat >&2 <<'EOF'
+❌ 提交格式错误！提交信息必须包含一条 Agent 署名。
+
+示例:
+  docs(repo): 更新提交规范
+  - Agent: Codex
+  - 增加 agent 提交署名校验
+
+详见 docs/COMMIT_CONVENTION.md
+EOF
+  exit 1
+fi
+
+# Preserve the original "at least one actual change bullet" requirement
+BULLETS="$(echo "$BODY" | grep -E '^\s*- ' || true)"
+if ! echo "$BULLETS" | grep -qvE '^\s*-\s*Agent:\s+'; then
+  cat >&2 <<'EOF'
+❌ 提交格式错误！除 "- Agent: <名称>" 外，还需至少一条说明改动的 bullet。
+
+示例:
+  docs(repo): 更新提交规范
+  - Agent: Codex
+  - 增加 agent 提交署名校验
+
+详见 docs/COMMIT_CONVENTION.md
+EOF
+  exit 1
+fi
+
 exit 0

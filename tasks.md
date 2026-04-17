@@ -75,3 +75,14 @@
 备注：
 - 2026-04-17 评估基线以 `docs/ai-hub-unified.md` / `docs/ai-hub-orchestrator-plan.md` 为主。
 - 2026-04-17 已完成 Runtime 总览验收、adapter discover、SQLite 骨架与 UI 基线对齐；第一阶段派发任务已全部完成。
+
+## 提交规范增强
+
+- [x] 要求提交信息显式声明提交执行者 `Agent`
+- [x] 保留“至少一条业务说明 bullet”的原有约束
+- [x] 补录当前工作区中有业务价值但未提交的实施报告
+
+备注：
+- 现象 / 缺陷：当前仓库使用共享 Git 身份 `Jian`，仅凭 author 无法区分是 `Claude`、`Codex` 还是其他 agent 发起提交。
+- 正确期望行为：除 `Merge` / `Revert` 外，提交信息需显式包含 `- Agent: <名称>`，且不能用该行替代实际变更说明。
+- 本次修复方式：更新 `docs/COMMIT_CONVENTION.md`、`scripts/git-hooks/commit-msg` 和 `AGENTS.md`；同时补录遗留报告文件，不提交 `.next` 与 `tsbuildinfo` 等构建产物。
