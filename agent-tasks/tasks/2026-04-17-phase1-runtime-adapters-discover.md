@@ -1,13 +1,13 @@
 # 落地第一阶段 4 个 Runtime Adapter 的 discover 能力
 
 **Task**: `phase1-runtime-adapters-discover`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 15:31 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-17 16:04 +0800`
+**Completed At**: `2026-04-17 16:12 +0800`
+**Condition**: `已完成，adapter discover 已接入统一调度并通过类型/构建/基础测试验证`
 
 ---
 
@@ -36,10 +36,10 @@
 
 ## Acceptance
 
-- [ ] 4 个 runtime 都有独立 adapter 文件并实现 `discover()`
-- [ ] adapter 注册/调度层可统一返回 `RuntimeSnapshot[]`
-- [ ] 单个 adapter 失败不会拖垮全部 discovery 结果
-- [ ] 类型检查通过，必要时补充基础测试
+- [x] 4 个 runtime 都有独立 adapter 文件并实现 `discover()`
+- [x] adapter 注册/调度层可统一返回 `RuntimeSnapshot[]`
+- [x] 单个 adapter 失败不会拖垮全部 discovery 结果
+- [x] 类型检查通过，必要时补充基础测试
 
 ## Notes
 
@@ -47,13 +47,18 @@
 
 ## Result
 
-- 待完成后回填
+- 已新增 `claude / codex / openclaw / hermes` 4 个独立 adapter 文件。
+- 已新增 adapter 注册层，`discoverRuntimes()` 改为通过统一调度层汇总结果。
+- 已将版本探测、进程匹配、状态推导等共享逻辑下沉到 `shared.ts`，避免重复实现。
+- 已补充基础测试，验证聚合返回与单 adapter 失败隔离。
 
 ## Verification
 
 - `pnpm typecheck`
 - `pnpm build`
+- `pnpm exec tsc --module commonjs --moduleResolution node --target es2022 --outDir /tmp/relay-hub-core-adapter-test --rootDir . --esModuleInterop --skipLibCheck packages/core/src/adapters/index.test.ts`
+- `node --test /tmp/relay-hub-core-adapter-test/packages/core/src/adapters/index.test.js`
 
 ## Report
 
-- `TBD`
+- [reports/codex/2026-04-17-phase1-runtime-adapters-discover.md](/Users/ik/Desktop/team/reports/codex/2026-04-17-phase1-runtime-adapters-discover.md)
