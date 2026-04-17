@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# commit-msg hook — enforce commit message convention
+# See docs/COMMIT_CONVENTION.md for details
+
+MSG_FILE="$1"
+MSG="$(cat "$MSG_FILE")"
+FIRST_LINE="$(echo "$MSG" | head -n1)"
+
+# Auto-pass: merges and reverts
+if echo "$FIRST_LINE" | grep -qE '^(Merge |Revert ")'; then
+  exit 0
+fi
+
+# First line must match: <type>(<scope>)?: <Chinese description>
+if ! echo "$FIRST_LINE" | grep -qE '^[a-z][a-z0-9_-]+(\([^)]+\))?:\s+\S+'; then
+  cat >&2 <<'EOF'
+❌ 提交格式错误！首行需符合：<type>: <中文简述>
+
+示例:
+  feat(web): 新增前端中英切换
+  fix: 修正路径解析错误
+
+详见 docs/COMMIT_CONVENTION.md
+EOF
+  exit 1
+fi
+
+# Must have at least one bullet point ("- ...") in the body
+BODY="$(echo "$MSG" | tail -n +2)"
+if ! echo "$BODY" | grep -qE '^\s*- '; then
+  cat >&2 <<'EOF'
+❌ 提交格式错误！首行之后需至少一条 "- " 要点。
+
+示例:
+  feat(web): 新增前端中英切换
+  - 支持运行时语言切换
+  - 语言偏好持久化到 localStorage
+
+详见 docs/COMMIT_CONVENTION.md
+EOF
+  exit 1
+fi
+
+exit 0

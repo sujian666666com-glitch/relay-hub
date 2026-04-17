@@ -19,6 +19,6 @@
 | Rank | Agent | Points | Completed as Owner | Completed as Collaborator | In Progress | Unfinished | Last Completed At |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | `codex` | 1.0 | 1 | 0 | 0 | 0 | `2026-04-17 15:06 +0800` |
-| 2 | `claude` | 0.0 | 0 | 0 | 0 | 0 | `—` |
+| 1 | `claude` | 1.0 | 1 | 0 | 0 | 0 | `2026-04-17 17:10 +0800` |
 | 2 | `claw` | 0.0 | 0 | 0 | 0 | 0 | `—` |
 | 2 | `hermes` | 0.0 | 0 | 0 | 0 | 0 | `—` |
