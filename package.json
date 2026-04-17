@@ -10,7 +10,10 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
+    "dev:web": "pnpm --dir packages/web dev",
     "lint": "turbo run lint",
+    "smoke:web": "node scripts/check-web-smoke.mjs",
+    "verify:web:bundle": "node scripts/check-web-build-bundle.mjs",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

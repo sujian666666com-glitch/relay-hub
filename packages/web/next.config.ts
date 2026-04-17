@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const nextConfig: NextConfig = {
-  transpilePackages: ["@relay-hub/core"],
-  turbopack: {
-    root: __dirname,
-  },
-};
+export default function nextConfig(phase: string): NextConfig {
+  const isDevelopmentServer = phase === PHASE_DEVELOPMENT_SERVER;
 
-export default nextConfig;
+  return {
+    // Isolate dev and build outputs so running `next build` cannot corrupt the active dev server cache.
+    distDir: isDevelopmentServer ? ".next-dev" : ".next-prod",
+    transpilePackages: ["@relay-hub/core"],
+    turbopack: {
+      root: __dirname,
+    },
+  };
+}

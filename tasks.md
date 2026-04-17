@@ -36,3 +36,31 @@
 - 现象 / 缺陷：`core` 与 `cli` 的类型检查脚本和本地 `tsconfig` 脱节，`/api/runtimes` 仍返回 mock 数据，导航高亮写死，`StatusBadge` 存在重复实现且对 health 状态映射错误。
 - 正确期望行为：根级 `pnpm typecheck` / `pnpm build` 可直接通过，`dashboard` 与 `/api/runtimes` 使用真实 discovery，导航根据当前路由高亮，状态徽章只保留一套实现并覆盖 runtime / health / relay 三类状态。
 - 本次修复方式：恢复包级 `tsconfig` 并让脚本按包级配置执行；新增 `core` 的只读目录发现器；`web` 通过共享 loader 接入 discovery；导航改为客户端读取 pathname；统一状态徽章实现并补齐缺失样式。
+
+## 前端验收环境
+
+- [x] 将 `packages/web` 默认开发端口调整为 `8888`
+- [x] 新增根脚本 `pnpm dev:web`，仅启动前端验收环境
+- [x] 新增 `pnpm smoke:web`，校验主要页面与 API 路由可访问
+- [x] 实际验证本地前端可在 `http://127.0.0.1:8888` 提供服务
+- [x] 隔离 `web` 的 dev/build 产物目录，避免 `.next` 缓存混用导致模块缺失
+- [x] 新增 `pnpm verify:web:bundle`，校验生产构建产物可正确加载 server bundle
+
+备注：
+- 现象 / 缺陷：前端默认沿用 Next.js `3000` 端口，人工验收时需要额外记忆命令；仓库缺少一键式的前端启动与基础可用性检查入口。随后在同一工作区交替执行 `next dev` 与 `next build` 时，`.next` 目录出现 server chunk 布局混用，触发 `Cannot find module './963.js'`。
+- 正确期望行为：执行 `pnpm dev:web` 后前端固定运行在 `8888`；在服务启动后执行 `pnpm smoke:web`，可以快速确认主要页面和 API 均可访问；执行 `pnpm build` 后生产产物也应可独立加载，不受 dev 缓存影响。
+- 本次修复方式：将 `packages/web` 的 `dev` 脚本固定为 `next dev --port 8888`；在根目录增加 `dev:web`、`smoke:web` 和 `verify:web:bundle` 脚本；通过 `next.config.ts` 将开发态产物切到 `.next-dev`、生产构建产物切到 `.next-prod`，避免缓存目录互相污染；新增 Node 校验脚本检查页面/API 的可访问性和生产 server bundle 的可加载性。
+
+## Agent 任务总板
+
+- [x] 在根目录创建 `agent-tasks/`
+- [x] 将任务结构重构为 `TASKS.md` + `tasks/*.md` + `SCOREBOARD.md`
+- [x] 新增任务模板 `agent-tasks/TASK_TEMPLATE.md`
+- [x] 将规则写入根级 `AGENTS.md`
+- [x] 新增积分与实时排名规则
+- [x] 用本次改动生成首条已完成任务示例
+
+备注：
+- 现象 / 缺陷：当前仓库只有根级 `tasks.md` 记录历史事项，但没有给所有 agent 提供统一且强制执行的任务登记规则；旧版 `agent-tasks/` 仅有目录流转说明，无法满足状态回填、报告回填、积分和排行的要求。
+- 正确期望行为：后续所有 agent 只要改动任何 repo-tracked 文件，都必须先在 `agent-tasks/` 发布任务；任务全程维护 `未完成 / 推进中 / 完成` 状态，并在完成后回填 `Time / Report Path / Condition`；积分和实时排名同步维护。
+- 本次修复方式：将 `agent-tasks/` 重构为总表、详情和排行榜结构；新增 `TASKS.md`、`SCOREBOARD.md`、`tasks/`；将规则写入根级 `AGENTS.md`，并以本次改动自身作为首条已完成任务样例。
