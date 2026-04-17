@@ -1,4 +1,7 @@
+"use client";
+
 import type { RelayJobStatus, RelayStepStatus, RuntimeHealthStatus, RuntimeStatus } from "@relay-hub/core";
+import { useI18n } from "@/i18n/provider";
 
 type BadgeStatus = RuntimeStatus | RuntimeHealthStatus | RelayJobStatus | RelayStepStatus;
 
@@ -21,16 +24,10 @@ const STATUS_CLASS_MAP: Record<BadgeStatus, string> = {
   cancelled: "badge-cancelled",
 };
 
-function formatStatusLabel(status: BadgeStatus): string {
-  return status
-    .split("_")
-    .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1))
-    .join(" ");
-}
-
 export function StatusBadge({ status, variant }: StatusBadgeProps) {
+  const { t } = useI18n();
   const statusClass = STATUS_CLASS_MAP[status];
   const variantClass = variant ? `badge-${variant}` : "";
 
-  return <span className={`badge ${statusClass} ${variantClass}`.trim()}>{formatStatusLabel(status)}</span>;
+  return <span className={`badge ${statusClass} ${variantClass}`.trim()}>{t.status[status]}</span>;
 }
