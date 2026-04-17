@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit",
     "dev": "pnpm --dir ../.. exec tsx src/index.ts",
-    "lint": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit",
-    "typecheck": "pnpm --dir ../.. exec tsc -p tsconfig.json --noEmit"
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@relay-hub/core": "workspace:*",
