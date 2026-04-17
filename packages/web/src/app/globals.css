@@ -85,6 +85,8 @@ body {
 .badge-idle { background: rgba(59, 130, 246, 0.2); color: var(--info); }
 .badge-stopped { background: rgba(107, 114, 128, 0.2); color: var(--text-muted); }
 .badge-degraded { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+.badge-healthy { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge-offline { background: rgba(107, 114, 128, 0.2); color: var(--text-muted); }
 .badge-pending { background: rgba(59, 130, 246, 0.2); color: var(--info); }
 .badge-in_progress { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
 .badge-completed { background: rgba(16, 185, 129, 0.2); color: var(--success); }

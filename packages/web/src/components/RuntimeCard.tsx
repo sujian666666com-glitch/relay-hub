@@ -1,5 +1,5 @@
 import type { RuntimeSnapshot } from "@relay-hub/core";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "./status-badge";
 
 export interface RuntimeCardProps {
   runtime: RuntimeSnapshot;
@@ -34,7 +34,7 @@ export function RuntimeCard({ runtime }: RuntimeCardProps) {
         <span style={{ fontSize: 16, fontWeight: 700 }}>
           {runtime.runtimeId}
         </span>
-        <StatusBadge status={runtime.status} />
+        <StatusBadge status={runtime.status} variant="runtime" />
       </div>
 
       {/* Meta */}

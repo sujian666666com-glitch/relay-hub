@@ -7,25 +7,6 @@ export default function RelayPage(): ReactNode {
     return new Date(date).toLocaleString();
   };
 
-  const getStepStatusBadge = (status: string): ReactNode => {
-    const getStatusClass = (): string => {
-      const normalizedStatus = status.toLowerCase().replace(/\s+/g, "_");
-      switch (normalizedStatus) {
-        case "completed":
-          return "badge-completed";
-        case "in_progress":
-          return "badge-in_progress";
-        case "failed":
-          return "badge-failed";
-        case "pending":
-          return "badge-pending";
-        default:
-          return "badge-idle";
-      }
-    };
-    return <span className={`badge ${getStatusClass()}`}>{status}</span>;
-  };
-
   return (
     <div className="main-content">
       <h1 style={{ marginBottom: "2rem" }}>Relay Jobs</h1>
@@ -71,7 +52,7 @@ export default function RelayPage(): ReactNode {
                     <span>
                       <strong>{step.fromRuntime}</strong> → <strong>{step.toRuntime}</strong>
                     </span>
-                    {getStepStatusBadge(step.status)}
+                    <StatusBadge status={step.status} variant="relay" />
                   </div>
                   <div style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>
                     {step.expectedOutput}

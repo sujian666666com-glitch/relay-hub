@@ -1,15 +1,18 @@
-import type { ReactNode } from "react";
-import { mockRuntimes } from "@/lib/mock-data";
+import { getRuntimeSnapshots } from "@/lib/runtimes";
 import { StatusBadge } from "@/components/status-badge";
 
-export default function DashboardPage(): ReactNode {
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const runtimes = await getRuntimeSnapshots();
+
   return (
     <div className="container">
       <h1 style={{ marginBottom: "1.5rem", fontSize: "1.875rem", fontWeight: "bold" }}>
         Dashboard
       </h1>
       <div className="grid grid-2">
-        {mockRuntimes.map((runtime) => (
+        {runtimes.map((runtime) => (
           <div key={runtime.runtimeId} className="card">
             <div style={{ marginBottom: "1rem" }}>
               <h2 style={{ fontSize: "1.25rem", fontWeight: "600", marginBottom: "0.5rem" }}>
@@ -46,7 +49,7 @@ export default function DashboardPage(): ReactNode {
               <div>
                 <span style={{ color: "var(--text-muted)" }}>Last Active:</span>{" "}
                 <span style={{ color: "var(--text-secondary)" }}>
-                  {runtime.lastActiveAt.toLocaleString()}
+                  {runtime.lastActiveAt.getTime() > 0 ? runtime.lastActiveAt.toLocaleString() : "未检测到活动记录"}
                 </span>
               </div>
               <div>

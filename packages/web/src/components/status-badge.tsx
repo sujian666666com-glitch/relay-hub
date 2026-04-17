@@ -1,45 +1,36 @@
-import type { ReactNode } from "react";
+import type { RelayJobStatus, RelayStepStatus, RuntimeHealthStatus, RuntimeStatus } from "@relay-hub/core";
 
-interface StatusBadgeProps {
-  status: string;
+type BadgeStatus = RuntimeStatus | RuntimeHealthStatus | RelayJobStatus | RelayStepStatus;
+
+export interface StatusBadgeProps {
+  status: BadgeStatus;
   variant?: "runtime" | "relay";
 }
 
-export function StatusBadge({ status, variant }: StatusBadgeProps): ReactNode {
-  const getStatusClass = (): string => {
-    const normalizedStatus = status.toLowerCase().replace(/\s+/g, "_");
+const STATUS_CLASS_MAP: Record<BadgeStatus, string> = {
+  running: "badge-running",
+  idle: "badge-idle",
+  stopped: "badge-stopped",
+  degraded: "badge-degraded",
+  healthy: "badge-healthy",
+  offline: "badge-offline",
+  pending: "badge-pending",
+  in_progress: "badge-in_progress",
+  completed: "badge-completed",
+  failed: "badge-failed",
+  cancelled: "badge-cancelled",
+};
 
-    if (variant === "relay") {
-      switch (normalizedStatus) {
-        case "pending":
-          return "badge-pending";
-        case "in_progress":
-          return "badge-in_progress";
-        case "completed":
-          return "badge-completed";
-        case "failed":
-          return "badge-failed";
-        case "cancelled":
-          return "badge-cancelled";
-        default:
-          return "badge-idle";
-      }
-    }
+function formatStatusLabel(status: BadgeStatus): string {
+  return status
+    .split("_")
+    .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1))
+    .join(" ");
+}
 
-    // Default to runtime status
-    switch (normalizedStatus) {
-      case "running":
-        return "badge-running";
-      case "idle":
-        return "badge-idle";
-      case "stopped":
-        return "badge-stopped";
-      case "degraded":
-        return "badge-degraded";
-      default:
-        return "badge-idle";
-    }
-  };
+export function StatusBadge({ status, variant }: StatusBadgeProps) {
+  const statusClass = STATUS_CLASS_MAP[status];
+  const variantClass = variant ? `badge-${variant}` : "";
 
-  return <span className={`badge ${getStatusClass()}`}>{status}</span>;
+  return <span className={`badge ${statusClass} ${variantClass}`.trim()}>{formatStatusLabel(status)}</span>;
 }

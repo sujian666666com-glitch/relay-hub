@@ -10,7 +10,7 @@ export default function Layout({ children }: LayoutProps): ReactNode {
   return (
     <html lang="en">
       <body>
-        <Nav currentPath="/dashboard" />
+        <Nav />
         <div className="main-content">{children}</div>
       </body>
     </html>

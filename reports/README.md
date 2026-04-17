@@ -4,10 +4,8 @@
 
 ## 目录映射
 
-- `reports/codex/`：Codex 的改动报告
-- `reports/claude/`：Claude 的改动报告
-- `reports/claw/`：OpenClaw / Claw 的改动报告
-- `reports/hermes/`：Hermes 的改动报告
+- `reports/<AgentName>/`：对应 agent 的改动报告目录
+- 常见目录包括：`reports/codex/`、`reports/claude/`、`reports/claw/`、`reports/hermes/`、`reports/Copilot/`
 - `reports/shared/`：多 agent 协作、无法归属单一 agent 的联合报告
 
 ## 选择规则
@@ -26,6 +24,11 @@
 
 - `2026-04-17-report-directory-rule.md`
 - `2026-04-17-phase1-web-shell-api.md`
+
+说明：
+
+- 历史报告如果尚未按该命名规则整理，可后续逐步迁移，不要求本次一次性清理。
+- 多 worker / 多 agent 联合产出，优先写入 `reports/shared/`；如果历史文件已落在单 agent 目录，可后续再统一迁移。
 
 ## 最低内容要求
 

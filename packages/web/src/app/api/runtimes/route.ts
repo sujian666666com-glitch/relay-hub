@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { mockRuntimes } from "@/lib/mock-data";
+import { getRuntimeSnapshots } from "@/lib/runtimes";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json(mockRuntimes);
+  const runtimes = await getRuntimeSnapshots();
+  return NextResponse.json(runtimes);
 }

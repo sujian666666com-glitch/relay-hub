@@ -1,10 +1,11 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-interface NavProps {
-  currentPath: string;
-}
-
-export function Nav({ currentPath }: NavProps): ReactNode {
+export function Nav(): ReactNode {
+  const pathname = usePathname();
   const links = [
     { path: "/dashboard", label: "Dashboard" },
     { path: "/monitor", label: "Monitor" },
@@ -20,13 +21,13 @@ export function Nav({ currentPath }: NavProps): ReactNode {
         Relay Hub
       </div>
       {links.map((link) => (
-        <a
+        <Link
           key={link.path}
           href={link.path}
-          className={`nav-link ${currentPath === link.path ? "active" : ""}`}
+          className={`nav-link ${pathname === link.path ? "active" : ""}`}
         >
           {link.label}
-        </a>
+        </Link>
       ))}
     </nav>
   );

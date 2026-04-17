@@ -1,4 +1,4 @@
-export { StatusBadge, type StatusBadgeProps } from "./StatusBadge";
+export { StatusBadge, type StatusBadgeProps } from "./status-badge";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { LoadingSkeleton, type LoadingSkeletonProps } from "./LoadingSkeleton";
 export { RuntimeCard, type RuntimeCardProps } from "./RuntimeCard";

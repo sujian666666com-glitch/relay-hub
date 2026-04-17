@@ -22,7 +22,7 @@ export default function MonitorPage(): ReactNode {
               <div key={runtime.runtimeId} className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
                   <h3 style={{ margin: 0 }}>{runtime.runtimeId}</h3>
-                  <StatusBadge status={health.status} variant="runtime" />
+                  <StatusBadge status={health.status} />
                 </div>
                 <div style={{ fontSize: "0.875rem", color: "var(--text-secondary)" }}>
                   <div style={{ marginBottom: "0.5rem" }}>
