@@ -36,10 +36,10 @@
 
 ## Acceptance
 
-- [ ] `packages/core` 存在可初始化的 SQLite 骨架
-- [ ] `runtimes` 与 `runtime_snapshots` 表结构明确
-- [ ] 有最小验证命令或测试覆盖建库与基础访问
-- [ ] 不影响现有 `pnpm typecheck` / `pnpm build`
+- [x] `packages/core` 存在可初始化的 SQLite 骨架
+- [x] `runtimes` 与 `runtime_snapshots` 表结构明确
+- [x] 有最小验证命令或测试覆盖建库与基础访问
+- [x] 不影响现有 `pnpm typecheck` / `pnpm build`
 
 ## Notes
 
@@ -58,6 +58,12 @@
 
 - `pnpm typecheck` — 通过
 - `pnpm build` — 3 包全部通过
+- 最小建库/访问验证（从 `packages/core` 目录执行 `node -e`）：
+  - 建库成功，Tables: `runtime_snapshots`, `runtimes`, `sqlite_sequence`
+  - runtimes 列: `id, install_path, version, capabilities, config_json, created_at, updated_at`
+  - runtime_snapshots 列: `id, runtime_id, status, source_json, snapshot_at`
+  - INSERT runtimes + SELECT 验证通过
+  - INSERT runtime_snapshots + SELECT 验证通过（含外键约束）
 
 ## Report
 
