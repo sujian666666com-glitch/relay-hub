@@ -1,13 +1,13 @@
 # 建立第一阶段 SQLite 骨架与 Runtime 快照持久化入口
 
 **Task**: `phase1-sqlite-bootstrap`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 15:31 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-17 17:30 +0800`
+**Completed At**: `2026-04-17 17:45 +0800`
+**Condition**: `已完成，typecheck 和 build 均通过`
 
 ---
 
@@ -47,13 +47,18 @@
 
 ## Result
 
-- 待完成后回填
+- 新增 `packages/core/src/db/schema.ts`：runtimes 和 runtime_snapshots 表结构
+- 新增 `packages/core/src/db/database.ts`：RelayDatabase 类，支持 create/close/raw 访问
+- 新增 `packages/core/src/db/index.ts`：db 模块导出
+- 更新 `packages/core/src/index.ts`：增加 db 导出
+- 更新 `packages/core/package.json`：增加 better-sqlite3 依赖和 db export
+- 顺便修了 `discovery.ts:166` 的 `??`/`||` 混用类型错误
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` — 通过
+- `pnpm build` — 3 包全部通过
 
 ## Report
 
-- `TBD`
+- `reports/claude/2026-04-17-sqlite-bootstrap.md`
