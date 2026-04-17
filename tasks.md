@@ -64,3 +64,14 @@
 - 现象 / 缺陷：当前仓库只有根级 `tasks.md` 记录历史事项，但没有给所有 agent 提供统一且强制执行的任务登记规则；旧版 `agent-tasks/` 仅有目录流转说明，无法满足状态回填、报告回填、积分和排行的要求。
 - 正确期望行为：后续所有 agent 只要改动任何 repo-tracked 文件，都必须先在 `agent-tasks/` 发布任务；任务全程维护 `未完成 / 推进中 / 完成` 状态，并在完成后回填 `Time / Report Path / Condition`；积分和实时排名同步维护。
 - 本次修复方式：将 `agent-tasks/` 重构为总表、详情和排行榜结构；新增 `TASKS.md`、`SCOREBOARD.md`、`tasks/`；将规则写入根级 `AGENTS.md`，并以本次改动自身作为首条已完成任务样例。
+
+## 第一阶段收口待办（已派发，待接单）
+
+- [ ] `phase1-ui-baseline-alignment`：对齐第一阶段文档中的 UI 技术基线，收敛 `Tailwind + shadcn` 与当前纯 CSS 实现的偏差
+- [ ] `phase1-runtime-overview-acceptance`：补齐 Dashboard / `/api/runtimes` 的第一阶段验收，包括运行状态、路径、版本与“未检测到”提示
+- [ ] `phase1-runtime-adapters-discover`：为 4 个 runtime 落地独立 adapter 的 `discover()` 能力，并让 discovery 走 adapter 层
+- [ ] `phase1-sqlite-bootstrap`：建立第一阶段所需的 SQLite 骨架与 `runtimes` / `runtime_snapshots` 最小表结构
+
+备注：
+- 2026-04-17 评估基线以 `docs/ai-hub-unified.md` / `docs/ai-hub-orchestrator-plan.md` 为主。
+- 当前本地构建链路已通过，但第一阶段仍存在规范偏差与验收缺口，整体完成度约为 `60%`。

@@ -43,6 +43,9 @@ agent-tasks/
 字段说明：
 
 - `Status`：只能使用 `未完成 / 推进中 / 完成`
+- `Assigned Agent`：
+  - 已接单任务填写具体 agent（`codex / claude / claw / hermes`）
+  - 已派发但未接单任务可填写 `TBD`
 - `Points`：每个任务固定为 `1`
 - `Time`：
   - `未完成`：创建时间
@@ -116,6 +119,7 @@ YYYY-MM-DD-<task-slug>.md
 
 - 在 `tasks/` 新建任务详情文件
 - 在 `TASKS.md` 增加一条状态为 `未完成` 的记录
+- 如暂未确定负责人，`Assigned Agent` 填写 `TBD`
 
 ### 2. Agent 接单
 

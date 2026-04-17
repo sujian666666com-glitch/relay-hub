@@ -4,3 +4,8 @@
 |---|---|---|---|---|---:|---|---|---|
 | `agent-task-governance` | Agent 任务规则升级为全项目强制协作规则 | `codex` | `none` | `完成` | 1 | `2026-04-17 15:06 +0800` | [reports/codex/2026-04-17-agent-task-board.md](/Users/ik/Desktop/team/reports/codex/2026-04-17-agent-task-board.md) | 已完成并写入 `AGENTS.md`、任务总表与排行榜 |
 | `commit-convention` | 新增 Git 提交规范与 commit-msg 钩子 | `claude` | `none` | `完成` | 1 | `2026-04-17 17:10 +0800` | [reports/claude/2026-04-17-commit-convention.md](/Users/ik/Desktop/team/reports/claude/2026-04-17-commit-convention.md) | 已完成并通过钩子验证 |
+| `phase1-gap-dispatch` | 第一阶段差距评估与剩余任务派发 | `codex` | `none` | `完成` | 1 | `2026-04-17 15:33 +0800` | [reports/codex/2026-04-17-phase1-gap-dispatch.md](/Users/ik/Desktop/team/reports/codex/2026-04-17-phase1-gap-dispatch.md) | 已完成并发布 4 个待接单任务 |
+| `phase1-ui-baseline-alignment` | 对齐第一阶段 UI 技术基线与文档说明 | `TBD` | `none` | `未完成` | 1 | `2026-04-17 15:31 +0800` | `TBD` | 已创建待接单 |
+| `phase1-runtime-overview-acceptance` | 补齐第一阶段 Runtime 总览验收 | `TBD` | `none` | `未完成` | 1 | `2026-04-17 15:31 +0800` | `TBD` | 已创建待接单 |
+| `phase1-runtime-adapters-discover` | 落地第一阶段 4 个 Runtime Adapter 的 discover 能力 | `TBD` | `none` | `未完成` | 1 | `2026-04-17 15:31 +0800` | `TBD` | 已创建待接单 |
+| `phase1-sqlite-bootstrap` | 建立第一阶段 SQLite 骨架与 Runtime 快照持久化入口 | `TBD` | `none` | `未完成` | 1 | `2026-04-17 15:31 +0800` | `TBD` | 已创建待接单 |
