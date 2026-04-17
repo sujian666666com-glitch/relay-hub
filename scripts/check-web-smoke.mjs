@@ -1,13 +1,13 @@
 const baseUrl = process.argv[2] ?? "http://localhost:8888";
 
 const pageChecks = [
-  { path: "/", expectedText: "Dashboard" },
-  { path: "/dashboard", expectedText: "Dashboard" },
-  { path: "/sessions", expectedText: "Sessions" },
-  { path: "/artifacts", expectedText: "Artifacts" },
-  { path: "/monitor", expectedText: "System Monitor" },
-  { path: "/relay", expectedText: "Relay Jobs" },
-  { path: "/analytics", expectedText: "Analytics" },
+  { path: "/", expectedTexts: ["Dashboard", "仪表盘"] },
+  { path: "/dashboard", expectedTexts: ["Dashboard", "仪表盘"] },
+  { path: "/sessions", expectedTexts: ["Sessions", "会话"] },
+  { path: "/artifacts", expectedTexts: ["Artifacts", "资产"] },
+  { path: "/monitor", expectedTexts: ["System Monitor", "系统监控"] },
+  { path: "/relay", expectedTexts: ["Relay Jobs", "接力任务"] },
+  { path: "/analytics", expectedTexts: ["Analytics", "分析"] },
 ];
 
 const apiChecks = [
@@ -76,8 +76,8 @@ async function fetchJson(path) {
 async function runPageChecks() {
   for (const check of pageChecks) {
     const html = await fetchText(check.path);
-    if (!html.includes(check.expectedText)) {
-      throw new Error(`${check.path} 未包含预期文案: ${check.expectedText}`);
+    if (!check.expectedTexts.some((expectedText) => html.includes(expectedText))) {
+      throw new Error(`${check.path} 未包含任一预期文案: ${check.expectedTexts.join(" / ")}`);
     }
 
     console.log(`PASS page ${check.path}`);

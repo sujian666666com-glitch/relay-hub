@@ -1,13 +1,13 @@
 # 补齐第一阶段 Runtime 总览验收
 
 **Task**: `phase1-runtime-overview-acceptance`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claw`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 15:31 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-17 16:04 +0800`
+**Completed At**: `2026-04-17 16:09 +0800`
+**Condition**: `已完成并通过 Runtime 验收脚本与 Web smoke 校验`
 
 ---
 
@@ -49,13 +49,17 @@
 
 ## Result
 
-- 待完成后回填
+- 为 4 个 Runtime 增加了进程态状态判定，区分运行中、空闲与未检测到
+- 版本探测改为“目录文件 + CLI 命令”组合，不再只依赖 `package.json`
+- Dashboard 明确展示路径、版本回退说明和未检测到提示
+- 新增 `pnpm verify:phase1:runtimes` 验收脚本，并修正 smoke 脚本的中英文兼容性
 
 ## Verification
 
+- `pnpm typecheck`
+- `pnpm verify:phase1:runtimes`
 - `pnpm smoke:web`
-- `ps -ef`
 
 ## Report
 
-- `TBD`
+- `reports/claw/2026-04-17-phase1-runtime-overview-acceptance.md`
