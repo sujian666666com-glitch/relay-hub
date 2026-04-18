@@ -4,4 +4,4 @@ export {
   type ArtifactRow,
   type EventRow,
   type SyncCursorRow,
-} from "./database.js";
+} from "./database";

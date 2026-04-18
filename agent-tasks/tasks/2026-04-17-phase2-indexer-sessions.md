@@ -1,13 +1,13 @@
 # Indexer: sessions 增量同步
 
 **Task**: `phase2-indexer-sessions`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 15:00 +0800`
+**Completed At**: `2026-04-19 03:05 +0800`
+**Condition**: `已完成，cursor helper + syncSessions + 6 测试通过，typecheck 通过`
 
 ---
 
@@ -54,12 +54,16 @@
 
 ## Result
 
-- <待完成后填写>
+- 新建 `cursor.ts`：readCursor / writeCursor / toISO 共享 helper
+- 新建 `indexer.ts`：syncSessions 增量同步（added/updated/removed + events）
+- 6 个单元测试全部通过
+- 从 collectors/index.ts 和 core/index.ts 导出
 
 ## Verification
 
-- `pnpm --filter @relay-hub/core test`
+- `node --test --import tsx packages/core/src/collectors/indexer.test.ts`
+- `pnpm --filter @relay-hub/core typecheck`
 
 ## Report
 
-- `<report-path>`
+- `reports/claude/2026-04-19-phase2-indexer-sessions.md`

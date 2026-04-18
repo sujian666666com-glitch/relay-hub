@@ -1,7 +1,6 @@
 "use client";
 
 import type { ArtifactRef } from "@relay-hub/core";
-import { mockArtifacts } from "@/lib/mock-data";
 import { useI18n } from "@/i18n/provider";
 
 function truncateString(str: string, maxLength: number): string {
@@ -36,7 +35,11 @@ function getTypeColor(type: string): { bg: string; color: string } {
   }
 }
 
-export function ArtifactsPageContent() {
+interface ArtifactsPageContentProps {
+  artifacts: ArtifactRef[];
+}
+
+export function ArtifactsPageContent({ artifacts }: ArtifactsPageContentProps) {
   const { t, locale } = useI18n();
   const formatDateTime = (date: Date): string => new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
     month: "short",
@@ -63,7 +66,7 @@ export function ArtifactsPageContent() {
             </tr>
           </thead>
           <tbody>
-            {mockArtifacts.map((artifact: ArtifactRef) => {
+            {artifacts.map((artifact: ArtifactRef) => {
               const typeColor = getTypeColor(artifact.kind);
               return (
                 <tr key={artifact.path}>

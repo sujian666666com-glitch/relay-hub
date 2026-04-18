@@ -3,16 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./models": "./src/models/index.ts",
-    "./adapters/base": "./src/adapters/base.ts",
-    "./db": "./src/db/index.ts"
+    ".": "./dist/index.js",
+    "./models": "./dist/models/index.js",
+    "./adapters/base": "./dist/adapters/base.js",
+    "./db": "./dist/db/index.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
     "lint": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

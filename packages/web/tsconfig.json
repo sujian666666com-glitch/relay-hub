@@ -16,6 +16,7 @@
     "allowJs": true,
     "incremental": true,
     "jsx": "preserve",
+    "moduleResolution": "bundler",
     "plugins": [
       {
         "name": "next"

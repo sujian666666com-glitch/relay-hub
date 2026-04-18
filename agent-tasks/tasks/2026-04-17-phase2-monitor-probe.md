@@ -1,13 +1,13 @@
 # Monitor: probe() 一次性进程探测
 
 **Task**: `phase2-monitor-probe`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `已完成`
+**Assigned Agent**: `worker-monitor`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 10:00:00 +0800`
+**Completed At**: `2026-04-19 10:15:00 +0800`
+**Condition**: `已完成实现`
 
 ---
 
@@ -46,12 +46,25 @@
 
 ## Result
 
-- <待完成后填写>
+- 创建 `packages/core/src/collectors/monitor.ts`，实现 `probe(runtimeId)` 函数
+- `probe()` 使用 `ps` 命令检测运行中的进程，返回 `{runtimeId, status, pid?, startedAt?, cpu?, mem?}`
+- 支持四种状态：`running`（进程存在）、`idle`（已安装但无进程）、`stopped`（未安装）、`degraded`（进程异常或错误）
+- 复用 `shared.ts` 中的 `processMatchers` 配置模式
+- 实现 `probeAll()` 函数，同时检测所有 runtime
+- 创建 `packages/core/src/collectors/monitor.test.ts`，包含 4 个集成测试
+- 从 `packages/core/src/collectors/index.ts` 导出 monitor 模块
 
 ## Verification
 
-- 手动启停 runtime，比对 `probe()` 结果
+- ✅ 所有 4 个集成测试通过
+- ✅ `pnpm typecheck` 通过，无 TypeScript 错误
+- ✅ `probe()` 正确返回四种状态：running、idle、stopped、degraded
+- ✅ `probeAll()` 正确检测所有四个 runtime
 
 ## Report
 
-- `<report-path>`
+- 实现文件：`packages/core/src/collectors/monitor.ts`（168 行）
+- 测试文件：`packages/core/src/collectors/monitor.test.ts`（61 行）
+- 导出更新：`packages/core/src/collectors/index.ts`
+- 测试结果：4/4 通过
+- 类型检查：通过

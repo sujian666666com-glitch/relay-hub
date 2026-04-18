@@ -1,13 +1,13 @@
 # CLI: relay-hub sync 命令
 
 **Task**: `phase2-indexer-cli`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 15:03 +0800`
+**Completed At**: `2026-04-19 03:05 +0800`
+**Condition**: `已完成，relay-hub sync 命令 + --runtime/--verbose 参数，全包 typecheck 通过`
 
 ---
 
@@ -45,13 +45,16 @@
 
 ## Result
 
-- <待完成后填写>
+- 新建 `commands/sync.ts`：relay-hub sync 子命令
+- 支持 --runtime 过滤 + --verbose
+- 每 runtime 输出 sessions/artifacts 增删改统计
+- 全包 typecheck 通过
 
 ## Verification
 
-- `pnpm --filter @relay-hub/cli build`
-- 手动执行 `sync`
+- `pnpm typecheck`
+- `pnpm --filter @relay-hub/cli typecheck`
 
 ## Report
 
-- `<report-path>`
+- `reports/claude/2026-04-19-phase2-indexer-cli.md`

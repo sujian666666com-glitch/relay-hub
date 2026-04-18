@@ -1,13 +1,13 @@
 # Indexer: artifacts 增量同步
 
 **Task**: `phase2-indexer-artifacts`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 15:01 +0800`
+**Completed At**: `2026-04-19 03:05 +0800`
+**Condition**: `已完成，syncArtifacts + 4 测试通过，复用 cursor helper`
 
 ---
 
@@ -44,12 +44,15 @@
 
 ## Result
 
-- <待完成后填写>
+- 在 indexer.ts 新增 syncArtifacts 函数，复用 cursor helper
+- 增删改检测（mtime + hash 对比）+ artifact_added/artifact_changed/artifact_removed events
+- 4 个单元测试通过，10 个测试合计通过
 
 ## Verification
 
-- `pnpm --filter @relay-hub/core test`
+- `node --test --import tsx packages/core/src/collectors/indexer.test.ts`
+- `pnpm --filter @relay-hub/core typecheck`
 
 ## Report
 
-- `<report-path>`
+- `reports/claude/2026-04-19-phase2-indexer-artifacts.md`

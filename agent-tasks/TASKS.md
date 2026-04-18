@@ -36,9 +36,9 @@
 | `phase2-codex-artifacts` | [L2/Adapter] Codex Adapter listArtifacts | `codex` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 prompts/log 目录，2 测试通过` |
 | `phase2-claw-artifacts` | [L2/Adapter] OpenClaw Adapter listArtifacts | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 skills/tasks/flows/agents 四目录，7 测试通过` |
 | `phase2-hermes-artifacts` | [L2/Adapter] Hermes Adapter listArtifacts | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 skills/config 目录，7 测试通过` |
-| `phase2-indexer-sessions` | [L2/Indexer] sessions 增量同步 + cursor helper | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-indexer-artifacts` | [L2/Indexer] artifacts 增量同步（复用 cursor） | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-indexer-cli` | [L2/Indexer] relay-hub sync CLI 命令 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-indexer-sessions` | [L2/Indexer] sessions 增量同步 + cursor helper | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-sessions.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-sessions.md) | `已完成，cursor helper + syncSessions + 6 测试通过，typecheck 通过` |
+| `phase2-indexer-artifacts` | [L2/Indexer] artifacts 增量同步（复用 cursor） | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-artifacts.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-artifacts.md) | `已完成，syncArtifacts + 4 测试通过，复用 cursor helper` |
+| `phase2-indexer-cli` | [L2/Indexer] relay-hub sync CLI 命令 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-cli.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-cli.md) | `已完成，relay-hub sync 命令 + --runtime/--verbose 参数，全包 typecheck 通过` |
 | `phase2-monitor-probe` | [L2/Monitor] probe() 单次进程探测 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 | `phase2-monitor-watch` | [L2/Monitor] watch() 轮询 + events 写库 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 | `phase2-sse-endpoint` | [L2/Monitor] SSE 端点与 useMonitorStream hook | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |

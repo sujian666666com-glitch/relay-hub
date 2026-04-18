@@ -1,5 +1,5 @@
 import Database from "better-sqlite3";
-import { SCHEMA_SQL } from "./schema.js";
+import { SCHEMA_SQL } from "./schema";
 import path from "node:path";
 import os from "node:os";
 
