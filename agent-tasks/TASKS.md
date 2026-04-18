@@ -19,11 +19,11 @@
 | `phase2-adapter-artifacts` | [Epic] 为 4 个 Runtime Adapter 落地 listArtifacts 真实读取 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
 | `phase2-sqlite-index-schema` | [Epic] 扩展 SQLite Schema：sessions / artifacts / events / sync_cursor | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
 | `phase2-incremental-indexer` | [Epic] 增量索引器：adapter 数据同步到 SQLite | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
-| `phase2-process-monitor` | [Epic] 真实进程态监控与在线/离线状态变化事件 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
-| `phase2-realtime-push` | [Epic] 前端实时推送通道：SSE 订阅 monitor 事件 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
-| `phase2-web-sessions-real` | [Epic] Sessions 页面与 /api/sessions 接入真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
-| `phase2-web-artifacts-real` | [Epic] Artifacts 页面与 /api/artifacts 接入真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
-| `phase2-web-monitor-realtime` | [Epic] Monitor 页面接入实时在线/离线变化 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-process-monitor` | [Epic] 真实进程态监控与在线/离线状态变化事件 | `claude` | `none` | `完成` | 0 | `2026-04-19 03:45 +0800` | `` | `Epic 完成：probe + watch + SSE 全部实现` |
+| `phase2-realtime-push` | [Epic] 前端实时推送通道：SSE 订阅 monitor 事件 | `claude` | `none` | `完成` | 0 | `2026-04-19 03:45 +0800` | `` | `Epic 完成：SSE 端点 + useMonitorStream hook` |
+| `phase2-web-sessions-real` | [Epic] Sessions 页面与 /api/sessions 接入真实数据 | `claude` | `none` | `完成` | 0 | `2026-04-19 03:33 +0800` | `` | `Epic 完成：sessions 接入真实 SQLite 数据` |
+| `phase2-web-artifacts-real` | [Epic] Artifacts 页面与 /api/artifacts 接入真实数据 | `claude` | `none` | `完成` | 0 | `2026-04-19 03:34 +0800` | `` | `Epic 完成：artifacts 接入真实 SQLite 数据` |
+| `phase2-web-monitor-realtime` | [Epic] Monitor 页面接入实时在线/离线变化 | `claude` | `none` | `完成` | 0 | `2026-04-19 03:41 +0800` | `` | `Epic 完成：Monitor 页接入 SSE 实时状态` |
 | `phase2-acceptance` | [Epic] 第二阶段验收脚本与 smoke | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
 | `phase2-models-extend` | [L2/基础] 扩展 SessionSummary / ArtifactRef 类型 | `hermes` | `none` | `推进中` | 0 | `2026-04-18 20:55 +0800` | `` | `Hermes 已接单，正在补齐 Phase 2 统一索引所需模型字段` |
 | `phase2-adapter-base-methods` | [L2/基础] RuntimeAdapter 抽象补 listSessions / listArtifacts | `cursor` | `none` | `完成` | 1 | `2026-04-18 22:15 +0800` | [reports/cursor/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/cursor/2026-04-18-phase2-adapter-base-methods.md) | `已完成，base + shared 默认空实现已存在，typecheck/build 通过` |
@@ -39,12 +39,12 @@
 | `phase2-indexer-sessions` | [L2/Indexer] sessions 增量同步 + cursor helper | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-sessions.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-sessions.md) | `已完成，cursor helper + syncSessions + 6 测试通过，typecheck 通过` |
 | `phase2-indexer-artifacts` | [L2/Indexer] artifacts 增量同步（复用 cursor） | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-artifacts.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-artifacts.md) | `已完成，syncArtifacts + 4 测试通过，复用 cursor helper` |
 | `phase2-indexer-cli` | [L2/Indexer] relay-hub sync CLI 命令 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:05 +0800` | [reports/claude/2026-04-19-phase2-indexer-cli.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-indexer-cli.md) | `已完成，relay-hub sync 命令 + --runtime/--verbose 参数，全包 typecheck 通过` |
-| `phase2-monitor-probe` | [L2/Monitor] probe() 单次进程探测 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-monitor-watch` | [L2/Monitor] watch() 轮询 + events 写库 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-sse-endpoint` | [L2/Monitor] SSE 端点与 useMonitorStream hook | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-web-sessions` | [L2/Web] Sessions 页与 /api/sessions 真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-web-artifacts` | [L2/Web] Artifacts 页与 /api/artifacts 真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-web-monitor` | [L2/Web] Monitor 页接 SSE 实时状态 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-monitor-probe` | [L2/Monitor] probe() 单次进程探测 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:35 +0800` | [reports/claude/2026-04-19-phase2-monitor-probe.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-monitor-probe.md) | `已完成，probe() 实现 + 单元测试通过` |
+| `phase2-monitor-watch` | [L2/Monitor] watch() 轮询 + events 写库 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:40 +0800` | [reports/claude/2026-04-19-phase2-monitor-watch.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-monitor-watch.md) | `已完成，watch/stopWatch + 4 测试通过` |
+| `phase2-sse-endpoint` | [L2/Monitor] SSE 端点与 useMonitorStream hook | `claude` | `none` | `完成` | 1 | `2026-04-19 03:45 +0800` | [reports/claude/2026-04-19-phase2-sse-endpoint.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-sse-endpoint.md) | `已完成，SSE 流 + useMonitorStream hook 实现完成` |
+| `phase2-web-sessions` | [L2/Web] Sessions 页与 /api/sessions 真实数据 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:33 +0800` | [reports/claude/2026-04-19-phase2-web-sessions.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-web-sessions.md) | `已完成，/api/sessions 接入 SQLite，typecheck/build 通过` |
+| `phase2-web-artifacts` | [L2/Web] Artifacts 页与 /api/artifacts 真实数据 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:34 +0800` | [reports/claude/2026-04-19-phase2-web-artifacts.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-web-artifacts.md) | `已完成，/api/artifacts 接入 SQLite，typecheck/build 通过` |
+| `phase2-web-monitor` | [L2/Web] Monitor 页接 SSE 实时状态 | `claude` | `none` | `完成` | 1 | `2026-04-19 03:41 +0800` | [reports/claude/2026-04-19-phase2-web-monitor.md](/Users/ik/Desktop/team/reports/claude/2026-04-19-phase2-web-monitor.md) | `已完成，Monitor 页接入 SSE 实时状态 + 连接指示器` |
 | `phase2-verify` | [L2/验收] verify-phase2 脚本与 README 更新 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 
 ---

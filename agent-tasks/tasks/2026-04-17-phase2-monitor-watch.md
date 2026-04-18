@@ -45,12 +45,28 @@
 
 ## Result
 
-- <待完成后填写>
+- 在 `packages/core/src/collectors/monitor.ts` 新增 `watch()` 函数，支持定时轮询 4 个 runtime
+- `watch(intervalMs, db, onChange)` 接受轮询间隔、数据库实例和可选的回调函数
+- 内部维护 `lastStatus` Map，仅在状态变化时触发事件写入和回调
+- 状态变化时写入 `events` 表（kind=`status_change`），包含 from/to 状态、pid、cpu、mem 等信息
+- 实现 `stopWatch()` 函数，清除定时器和状态映射
+- 实现 `isWatching()` 函数，检查监控是否运行中
+- 新增 4 个单元测试：watch 初始化、事件写入、stopWatch 清理、重启支持
+- 所有 8 个测试通过（包括原有的 4 个 probe 测试）
 
 ## Verification
 
-- `pnpm --filter @relay-hub/core test`
+- ✅ 所有 8 个测试通过（4 个 probe 测试 + 4 个 watch 测试）
+- ✅ `pnpm typecheck` 通过，无 TypeScript 错误
+- ✅ watch 正确初始化并开始监控
+- ✅ 状态变化时正确写入 events 表
+- ✅ stopWatch 正确清理监控状态
+- ✅ 支持监控重启
 
 ## Report
 
-- `<report-path>`
+- 实现文件：`packages/core/src/collectors/monitor.ts`（新增 72 行，总计 242 行）
+- 测试文件：`packages/core/src/collectors/monitor.test.ts`（新增 76 行，总计 137 行）
+- 新增函数：`watch()`, `stopWatch()`, `isWatching()`
+- 测试结果：8/8 通过
+- 类型检查：通过
