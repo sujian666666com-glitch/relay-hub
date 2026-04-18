@@ -20,7 +20,8 @@ function getTypeColor(type: string): { bg: string; color: string } {
       return { bg: "rgba(139, 92, 246, 0.2)", color: "var(--accent-secondary)" };
     case "prompt":
       return { bg: "rgba(16, 185, 129, 0.2)", color: "var(--success)" };
-    case "file":
+    case "flow":
+    case "command":
       return { bg: "rgba(59, 130, 246, 0.2)", color: "var(--info)" };
     case "task":
       return { bg: "rgba(245, 158, 11, 0.2)", color: "var(--warning)" };
@@ -28,8 +29,8 @@ function getTypeColor(type: string): { bg: string; color: string } {
       return { bg: "rgba(239, 68, 68, 0.2)", color: "var(--error)" };
     case "log":
       return { bg: "rgba(107, 114, 128, 0.2)", color: "var(--text-muted)" };
-    case "output":
-      return { bg: "rgba(59, 130, 246, 0.2)", color: "var(--info)" };
+    case "agent":
+      return { bg: "rgba(236, 72, 153, 0.2)", color: "#ec4899" };
     default:
       return { bg: "var(--bg-tertiary)", color: "var(--text-secondary)" };
   }
@@ -63,10 +64,10 @@ export function ArtifactsPageContent() {
           </thead>
           <tbody>
             {mockArtifacts.map((artifact: ArtifactRef) => {
-              const typeColor = getTypeColor(artifact.type);
+              const typeColor = getTypeColor(artifact.kind);
               return (
                 <tr key={artifact.path}>
-                  <td><span className="badge" style={{ background: typeColor.bg, color: typeColor.color }}>{artifact.type}</span></td>
+                  <td><span className="badge" style={{ background: typeColor.bg, color: typeColor.color }}>{artifact.kind}</span></td>
                   <td><span className="badge" style={{ background: "rgba(59, 130, 246, 0.2)", color: "var(--info)" }}>{artifact.sourceRuntime}</span></td>
                   <td style={{ fontWeight: "500" }}>{artifact.name}</td>
                   <td style={{ color: "var(--text-secondary)", maxWidth: "300px", overflow: "hidden", textOverflow: "ellipsis" }}>{artifact.description}</td>

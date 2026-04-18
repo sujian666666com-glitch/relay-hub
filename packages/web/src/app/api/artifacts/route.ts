@@ -5,9 +5,9 @@ import { mockArtifacts } from "@/lib/mock-data";
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   let filtered = mockArtifacts;
-  const type = searchParams.get("type");
+  const kind = searchParams.get("kind") ?? searchParams.get("type");
   const sessionId = searchParams.get("sessionId");
-  if (type) filtered = filtered.filter((a: ArtifactRef) => a.type === type);
+  if (kind) filtered = filtered.filter((a: ArtifactRef) => a.kind === kind);
   if (sessionId) filtered = filtered.filter((a: ArtifactRef) => a.relatedSessionId === sessionId);
   return NextResponse.json(filtered);
 }
