@@ -1,13 +1,13 @@
 # SQLite Schema：sessions / artifacts / events / sync_cursor
 
 **Task**: `phase2-sqlite-schema`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-18 21:10 +0800`
+**Completed At**: `2026-04-18 21:20 +0800`
+**Condition**: `已完成，4 表 + 3 索引 + 5 helper + 5 单测，typecheck/build 通过`
 
 ---
 
@@ -50,13 +50,16 @@
 
 ## Result
 
-- <待完成后填写>
+- 4 张表 + 3 索引建成（schema.ts）
+- 5 个 prepared statement helper（database.ts）
+- 5 个单测全部通过（database.test.ts）
+- typecheck / build 通过
 
 ## Verification
 
-- `pnpm --filter @relay-hub/core test`
-- `pnpm typecheck`
+- `node --import tsx --test packages/core/src/db/database.test.ts` — 5/5 pass
+- `pnpm --filter @relay-hub/core typecheck` — ✓
 
 ## Report
 
-- `<report-path>`
+- [reports/claude/2026-04-18-phase2-sqlite-schema.md](/Users/ik/Desktop/team/reports/claude/2026-04-18-phase2-sqlite-schema.md)
