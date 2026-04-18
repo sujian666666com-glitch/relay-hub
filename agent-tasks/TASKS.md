@@ -28,14 +28,14 @@
 | `phase2-models-extend` | [L2/基础] 扩展 SessionSummary / ArtifactRef 类型 | `hermes` | `none` | `推进中` | 0 | `2026-04-18 20:55 +0800` | `` | `Hermes 已接单，正在补齐 Phase 2 统一索引所需模型字段` |
 | `phase2-adapter-base-methods` | [L2/基础] RuntimeAdapter 抽象补 listSessions / listArtifacts | `cursor` | `none` | `完成` | 1 | `2026-04-18 22:15 +0800` | [reports/cursor/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/cursor/2026-04-18-phase2-adapter-base-methods.md) | `已完成，base + shared 默认空实现已存在，typecheck/build 通过` |
 | `phase2-sqlite-schema` | [L2/基础] SQLite 新增 sessions/artifacts/events/sync_cursor 四表 | `claude` | `none` | `完成` | 1 | `2026-04-18 21:20 +0800` | [reports/claude/2026-04-18-phase2-sqlite-schema.md](/Users/ik/Desktop/team/reports/claude/2026-04-18-phase2-sqlite-schema.md) | `已完成，4 表 + 3 索引 + 5 helper + 5 单测，typecheck/build 通过` |
-| `phase2-claude-sessions` | [L2/Adapter] Claude Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-codex-sessions` | [L2/Adapter] Codex Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-claw-sessions` | [L2/Adapter] OpenClaw Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-hermes-sessions` | [L2/Adapter] Hermes Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-claude-artifacts` | [L2/Adapter] Claude Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-codex-artifacts` | [L2/Adapter] Codex Adapter listArtifacts | `codex` | `none` | `推进中` | 0 | `2026-04-18 21:11 +0800` | `` | `codex 已接单，正在实现 Codex prompts/log artifacts 扫描与测试` |
-| `phase2-claw-artifacts` | [L2/Adapter] OpenClaw Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
-| `phase2-hermes-artifacts` | [L2/Adapter] Hermes Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-claude-sessions` | [L2/Adapter] Claude Adapter listSessions | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，读取 sessions/ 目录 + history.jsonl，7 测试通过` |
+| `phase2-codex-sessions` | [L2/Adapter] Codex Adapter listSessions | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，读取 session_index.jsonl，4 测试通过` |
+| `phase2-claw-sessions` | [L2/Adapter] OpenClaw Adapter listSessions | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，从 tasks/agents/flows 提取会话，7 测试通过` |
+| `phase2-hermes-sessions` | [L2/Adapter] Hermes Adapter listSessions | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，读取 sessions/ 目录，7 测试通过` |
+| `phase2-claude-artifacts` | [L2/Adapter] Claude Adapter listArtifacts | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 skills/prompts/agents/commands 四目录，7 测试通过` |
+| `phase2-codex-artifacts` | [L2/Adapter] Codex Adapter listArtifacts | `codex` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 prompts/log 目录，2 测试通过` |
+| `phase2-claw-artifacts` | [L2/Adapter] OpenClaw Adapter listArtifacts | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 skills/tasks/flows/agents 四目录，7 测试通过` |
+| `phase2-hermes-artifacts` | [L2/Adapter] Hermes Adapter listArtifacts | `claude` | `none` | `完成` | 1 | `2026-04-19 02:40 +0800` | `` | `已完成，扫描 skills/config 目录，7 测试通过` |
 | `phase2-indexer-sessions` | [L2/Indexer] sessions 增量同步 + cursor helper | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 | `phase2-indexer-artifacts` | [L2/Indexer] artifacts 增量同步（复用 cursor） | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 | `phase2-indexer-cli` | [L2/Indexer] relay-hub sync CLI 命令 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
