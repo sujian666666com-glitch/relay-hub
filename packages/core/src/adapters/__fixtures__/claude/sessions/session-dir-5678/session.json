@@ -1,0 +1,10 @@
+{
+  "id": "session-dir-5678",
+  "name": "Debug Session",
+  "cwd": "/Users/ik/other-project",
+  "projectPath": "/Users/ik/other-project",
+  "startedAt": "2026-04-17T14:00:00.000Z",
+  "lastActiveAt": "2026-04-17T18:00:00.000Z",
+  "messageCount": 23,
+  "tags": ["debug", "bugfix"]
+}

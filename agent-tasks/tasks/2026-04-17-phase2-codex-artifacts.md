@@ -1,13 +1,13 @@
 # Codex Adapter: listArtifacts 实现
 
 **Task**: `phase2-codex-artifacts`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `推进中`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
+**Started At**: `2026-04-18 21:11 +0800`
 **Completed At**: ``
-**Condition**: `已创建待接单`
+**Condition**: `codex 已接单，正在实现 Codex prompts/log artifacts 扫描与测试`
 
 ---
 

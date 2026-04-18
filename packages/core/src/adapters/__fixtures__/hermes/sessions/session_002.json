@@ -1,0 +1,9 @@
+{
+  "sessionId": "session-def456",
+  "title": "Debugging session",
+  "cwd": "/home/user/another-project",
+  "startedAt": "2024-01-16T09:00:00Z",
+  "lastActiveAt": "2024-01-16T11:30:00Z",
+  "messageCount": 15,
+  "tags": ["bug", "debug"]
+}

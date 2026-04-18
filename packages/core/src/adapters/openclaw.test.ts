@@ -1,0 +1,170 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { openclawAdapter } from "./openclaw";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const fixtureRoot = path.join(__dirname, "__fixtures__", "openclaw");
+
+test("openclawAdapter.listSessions 读取 tasks、agents、flows 会话", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;
+
+  try {
+    const sessions = await openclawAdapter.listSessions();
+
+    const sessionIds = sessions.map((s) => s.sessionId).sort();
+    assert.deepEqual(sessionIds, ["agent-001", "flow-001", "task-001", "task-002", "task-003"]);
+
+    assert.equal(sessions[0].sourceRuntime, "openclaw");
+    assert.ok(sessions.every((session) => session.startedAt instanceof Date));
+    assert.ok(sessions.every((session) => session.lastActiveAt instanceof Date));
+    assert.ok(sessions.every((session) => typeof session.title === "string" && session.title.length > 0));
+    assert.ok(sessions.every((session) => typeof session.cwd === "string"));
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listSessions 跳过损坏的文件", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;
+
+  try {
+    const sessions = await openclawAdapter.listSessions();
+    const corruptFile = sessions.find((s) => s.sessionId === "corrupt");
+    assert.equal(corruptFile, undefined);
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listSessions 目录不存在时返回空数组", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = "/nonexistent/openclaw/path";
+
+  try {
+    const sessions = await openclawAdapter.listSessions();
+    assert.deepEqual(sessions, []);
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listArtifacts 读取 skills、tasks、flows、agents 产物", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;
+
+  try {
+    const artifacts = await openclawAdapter.listArtifacts();
+
+    const artifactNames = artifacts.map((artifact) => artifact.name).sort();
+    assert.deepEqual(
+      artifactNames,
+      ["agent-001.json", "corrupt.json", "flow-001.json", "skill-001.json", "skill-002.yaml", "task-001.json", "task-002.json", "task-003.json"],
+    );
+
+    const skillArtifacts = artifacts.filter((artifact) => artifact.kind === "skill");
+    const taskArtifacts = artifacts.filter((artifact) => artifact.kind === "task");
+    const flowArtifacts = artifacts.filter((artifact) => artifact.kind === "flow");
+    const agentArtifacts = artifacts.filter((artifact) => artifact.kind === "agent");
+
+    assert.equal(skillArtifacts.length, 2);
+    assert.equal(taskArtifacts.length, 4);
+    assert.equal(flowArtifacts.length, 1);
+    assert.equal(agentArtifacts.length, 1);
+
+    assert.ok(
+      artifacts.every((artifact) => {
+        const candidate = artifact as { mtime?: Date; size?: number };
+        return candidate.mtime instanceof Date && typeof candidate.size === "number" && candidate.size > 0;
+      }),
+    );
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listArtifacts 支持按类型过滤", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;
+
+  try {
+    const skills = await openclawAdapter.listArtifacts({ type: "skill" });
+    const tasks = await openclawAdapter.listArtifacts({ type: "task" });
+    const flows = await openclawAdapter.listArtifacts({ type: "flow" });
+    const agents = await openclawAdapter.listArtifacts({ type: "agent" });
+
+    assert.equal(skills.length, 2);
+    assert.ok(skills.every((artifact) => artifact.path.includes("/skills/")));
+
+    assert.equal(tasks.length, 4);
+    assert.ok(tasks.every((artifact) => artifact.path.includes("/tasks/")));
+
+    assert.equal(flows.length, 1);
+    assert.ok(flows.every((artifact) => artifact.path.includes("/flows/")));
+
+    assert.equal(agents.length, 1);
+    assert.ok(agents.every((artifact) => artifact.path.includes("/agents/")));
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listArtifacts 按修改时间降序排序", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;
+
+  try {
+    const artifacts = await openclawAdapter.listArtifacts();
+
+    for (let i = 1; i < artifacts.length; i++) {
+      const prevMtime = artifacts[i - 1].mtime.getTime();
+      const currMtime = artifacts[i].mtime.getTime();
+      assert.ok(prevMtime >= currMtime, `Artifacts should be sorted by mtime descending: ${artifacts[i - 1].name} (${prevMtime}) should be >= ${artifacts[i].name} (${currMtime})`);
+    }
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});
+
+test("openclawAdapter.listArtifacts 目录不存在时返回空数组", async () => {
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = "/nonexistent/openclaw/path";
+
+  try {
+    const artifacts = await openclawAdapter.listArtifacts();
+    assert.deepEqual(artifacts, []);
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+  }
+});

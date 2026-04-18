@@ -1,0 +1,3 @@
+# Hermes configuration
+settings:
+  enabled: true

@@ -1,8 +1,16 @@
+import { readdir, readFile, stat } from "node:fs/promises";
+import { homedir } from "node:os";
+import path from "node:path";
+import type { ArtifactRef, SessionSummary } from "../models";
+import type { ArtifactFilter, RuntimeAdapter } from "./base";
 import { createFilesystemRuntimeAdapter } from "./shared";
 
-export const openclawAdapter = createFilesystemRuntimeAdapter({
+const OPENCLAW_HOME_ENV = "RELAY_HUB_OPENCLAW_HOME";
+const OPENCLAW_DIRECTORY = ".openclaw";
+
+const baseAdapter = createFilesystemRuntimeAdapter({
   runtimeId: "openclaw",
-  directoryName: ".openclaw",
+  directoryName: OPENCLAW_DIRECTORY,
   capabilities: ["agents", "tasks", "flows", "skills"],
   sourceChecks: {
     agents: "agents",
@@ -21,3 +29,218 @@ export const openclawAdapter = createFilesystemRuntimeAdapter({
   ],
   processMatchers: ["openclaw-gateway", "openclaw-node", "openclaw"],
 });
+
+function resolveOpenclawHome(): string {
+  return process.env[OPENCLAW_HOME_ENV] || path.join(homedir(), OPENCLAW_DIRECTORY);
+}
+
+async function collectFiles(rootPath: string): Promise<string[]> {
+  try {
+    const entries = await readdir(rootPath, { withFileTypes: true });
+    const nested = await Promise.all(
+      entries.map(async (entry) => {
+        const entryPath = path.join(rootPath, entry.name);
+
+        if (entry.isDirectory()) {
+          return collectFiles(entryPath);
+        }
+
+        if (entry.isFile()) {
+          return [entryPath];
+        }
+
+        return [];
+      }),
+    );
+
+    return nested.flat();
+  } catch {
+    return [];
+  }
+}
+
+async function parseSessionFile(filePath: string): Promise<SessionSummary | null> {
+  try {
+    const raw = await readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const fileStat = await stat(filePath);
+
+    const sessionId = typeof parsed.id === "string" ? parsed.id : path.basename(filePath, path.extname(filePath));
+    const title = typeof parsed.title === "string" ? parsed.title : sessionId;
+    const cwd = typeof parsed.cwd === "string" ? parsed.cwd : "";
+    const startedAt = parsed.startedAt instanceof Date || typeof parsed.startedAt === "string"
+      ? new Date(parsed.startedAt)
+      : fileStat.birthtimeMs > 0 ? fileStat.birthtime : fileStat.mtime;
+    const lastActiveAt = parsed.lastActiveAt instanceof Date || typeof parsed.lastActiveAt === "string"
+      ? new Date(parsed.lastActiveAt)
+      : fileStat.mtime;
+
+    return {
+      sourceRuntime: "openclaw",
+      sessionId,
+      title,
+      cwd,
+      projectPath: cwd,
+      sourcePath: filePath,
+      sourceMtime: fileStat.mtime,
+      startedAt,
+      lastActiveAt,
+      messageCount: 0,
+      tags: [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function collectSessionsFromTasks(openclawHome: string): Promise<SessionSummary[]> {
+  const tasksDir = path.join(openclawHome, "tasks");
+  const taskFiles = await collectFiles(tasksDir);
+
+  const sessions = await Promise.all(
+    taskFiles.map(async (taskPath) => parseSessionFile(taskPath)),
+  );
+
+  return sessions.filter((session): session is SessionSummary => session !== null);
+}
+
+async function collectSessionsFromAgents(openclawHome: string): Promise<SessionSummary[]> {
+  const agentsDir = path.join(openclawHome, "agents");
+  const agentFiles = await collectFiles(agentsDir);
+
+  const sessions = await Promise.all(
+    agentFiles.map(async (agentPath) => parseSessionFile(agentPath)),
+  );
+
+  return sessions.filter((session): session is SessionSummary => session !== null);
+}
+
+async function collectSessionsFromFlows(openclawHome: string): Promise<SessionSummary[]> {
+  const flowsDir = path.join(openclawHome, "flows");
+  const flowFiles = await collectFiles(flowsDir);
+
+  const sessions = await Promise.all(
+    flowFiles.map(async (flowPath) => parseSessionFile(flowPath)),
+  );
+
+  return sessions.filter((session): session is SessionSummary => session !== null);
+}
+
+async function toArtifact(
+  kind: "skill" | "task" | "flow" | "agent",
+  artifactPath: string,
+  description: string,
+): Promise<ArtifactRef> {
+  const fileStat = await stat(artifactPath);
+  const createdAt = fileStat.birthtimeMs > 0 ? fileStat.birthtime : fileStat.mtime;
+  const artifact = {
+    type: kind,
+    kind,
+    sourceRuntime: "openclaw",
+    path: artifactPath,
+    name: path.basename(artifactPath),
+    description,
+    createdAt,
+    lastUsedAt: fileStat.atime,
+    mtime: fileStat.mtime,
+    size: fileStat.size,
+    metadata: {
+      kind,
+      relativePath: path.relative(resolveOpenclawHome(), artifactPath),
+      size: fileStat.size,
+      mtime: fileStat.mtime.toISOString(),
+    },
+  };
+
+  return artifact as ArtifactRef;
+}
+
+async function collectSkillArtifacts(openclawHome: string): Promise<ArtifactRef[]> {
+  const skillPaths = await collectFiles(path.join(openclawHome, "skills"));
+
+  return Promise.all(
+    skillPaths.map((skillPath) => toArtifact("skill", skillPath, "OpenClaw skill artifact")),
+  );
+}
+
+async function collectTaskArtifacts(openclawHome: string): Promise<ArtifactRef[]> {
+  const taskPaths = await collectFiles(path.join(openclawHome, "tasks"));
+
+  return Promise.all(
+    taskPaths.map((taskPath) => toArtifact("task", taskPath, "OpenClaw task artifact")),
+  );
+}
+
+async function collectFlowArtifacts(openclawHome: string): Promise<ArtifactRef[]> {
+  const flowPaths = await collectFiles(path.join(openclawHome, "flows"));
+
+  return Promise.all(
+    flowPaths.map((flowPath) => toArtifact("flow", flowPath, "OpenClaw flow artifact")),
+  );
+}
+
+async function collectAgentArtifacts(openclawHome: string): Promise<ArtifactRef[]> {
+  const agentPaths = await collectFiles(path.join(openclawHome, "agents"));
+
+  return Promise.all(
+    agentPaths.map((agentPath) => toArtifact("agent", agentPath, "OpenClaw agent artifact")),
+  );
+}
+
+function matchesFilter(artifact: ArtifactRef, filter?: ArtifactFilter): boolean {
+  if (filter?.type && artifact.kind !== filter.type) {
+    return false;
+  }
+
+  if (filter?.sessionId && !artifact.relatedSessionId) {
+    const sessionIdFromPath = path.basename(path.dirname(artifact.path));
+    return sessionIdFromPath === filter.sessionId;
+  }
+
+  return true;
+}
+
+export const openclawAdapter: RuntimeAdapter = {
+  ...baseAdapter,
+  async listSessions(): Promise<SessionSummary[]> {
+    const openclawHome = resolveOpenclawHome();
+    const sessions = [
+      ...(await collectSessionsFromTasks(openclawHome)),
+      ...(await collectSessionsFromAgents(openclawHome)),
+      ...(await collectSessionsFromFlows(openclawHome)),
+    ];
+
+    return sessions.sort((left, right) => {
+      const leftTime = left.lastActiveAt.getTime();
+      const rightTime = right.lastActiveAt.getTime();
+
+      if (rightTime !== leftTime) {
+        return rightTime - leftTime;
+      }
+
+      return left.sessionId.localeCompare(right.sessionId);
+    });
+  },
+  async listArtifacts(filter?: ArtifactFilter): Promise<ArtifactRef[]> {
+    const openclawHome = resolveOpenclawHome();
+    const artifacts = [
+      ...(await collectSkillArtifacts(openclawHome)),
+      ...(await collectTaskArtifacts(openclawHome)),
+      ...(await collectFlowArtifacts(openclawHome)),
+      ...(await collectAgentArtifacts(openclawHome)),
+    ];
+
+    return artifacts
+      .filter((artifact) => matchesFilter(artifact, filter))
+      .sort((left, right) => {
+        const leftTime = (left as ArtifactRef & { mtime?: Date }).mtime?.getTime() ?? left.createdAt.getTime();
+        const rightTime = (right as ArtifactRef & { mtime?: Date }).mtime?.getTime() ?? right.createdAt.getTime();
+
+        if (rightTime !== leftTime) {
+          return rightTime - leftTime;
+        }
+
+        return left.path.localeCompare(right.path);
+      });
+  },
+};

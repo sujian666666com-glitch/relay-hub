@@ -1,13 +1,13 @@
 # 扩展 SessionSummary / ArtifactRef 类型定义
 
 **Task**: `phase2-models-extend`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `推进中`
+**Assigned Agent**: `hermes`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
+**Started At**: `2026-04-18 20:55 +0800`
 **Completed At**: ``
-**Condition**: `已创建待接单`
+**Condition**: `Hermes 已接单，正在补齐 Phase 2 统一索引所需模型字段`
 
 ---
 
