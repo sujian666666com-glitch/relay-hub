@@ -13,3 +13,69 @@
 | `phase1-runtime-acceptance-followup` | 修复第一阶段 Runtime 验收脚本与 smoke 前置条件 | `claw` | `none` | `完成` | 0 | `2026-04-17 16:53 +0800` | [reports/claw/2026-04-17-phase1-runtime-acceptance-followup.md](/Users/ik/Desktop/team/reports/claw/2026-04-17-phase1-runtime-acceptance-followup.md) | 已完成，`verify` 与 `smoke:web:standalone` 均通过；返工不单独计分 |
 | `runtime-followup-commit-cleanup` | 提交 Runtime 验收返工并清理生成产物噪音 | `codex` | `none` | `完成` | 1 | `2026-04-17 17:15 +0800` | [reports/codex/2026-04-17-runtime-followup-commit-cleanup.md](/Users/ik/Desktop/team/reports/codex/2026-04-17-runtime-followup-commit-cleanup.md) | 已完成，真实改动准备提交且生成产物噪音已清理 |
 | `readme-phase1-refresh` | 更新 README 以对齐第一阶段现状与启动说明 | `codex` | `none` | `完成` | 1 | `2026-04-17 17:25 +0800` | [reports/codex/2026-04-17-readme-phase1-refresh.md](/Users/ik/Desktop/team/reports/codex/2026-04-17-readme-phase1-refresh.md) | 已完成，README 已补齐项目概览、启动说明与第一阶段状态 |
+| `phase2-gap-dispatch` | 第二阶段差距评估与任务派发 | `copilot` | `none` | `完成` | 1 | `2026-04-17 18:10 +0800` | [reports/Copilot/2026-04-17-phase2-dispatch.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-17-phase2-dispatch.md) | 已完成并发布 10 个第二阶段待接单任务 |
+| `phase2-refined-dispatch` | 第二阶段任务细化派发（L1 Epic → L2 Story） | `copilot` | `none` | `完成` | 1 | `2026-04-17 18:55 +0800` | [reports/Copilot/2026-04-17-phase2-refined-dispatch.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-17-phase2-refined-dispatch.md) | 已完成：21 个 L2 子任务登记，原 10 个转为 Epic |
+| `phase2-adapter-sessions` | [Epic] 为 4 个 Runtime Adapter 落地 listSessions 真实读取 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-adapter-artifacts` | [Epic] 为 4 个 Runtime Adapter 落地 listArtifacts 真实读取 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-sqlite-index-schema` | [Epic] 扩展 SQLite Schema：sessions / artifacts / events / sync_cursor | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-incremental-indexer` | [Epic] 增量索引器：adapter 数据同步到 SQLite | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-process-monitor` | [Epic] 真实进程态监控与在线/离线状态变化事件 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-realtime-push` | [Epic] 前端实时推送通道：SSE 订阅 monitor 事件 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-web-sessions-real` | [Epic] Sessions 页面与 /api/sessions 接入真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-web-artifacts-real` | [Epic] Artifacts 页面与 /api/artifacts 接入真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-web-monitor-realtime` | [Epic] Monitor 页面接入实时在线/离线变化 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-acceptance` | [Epic] 第二阶段验收脚本与 smoke | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
+| `phase2-models-extend` | [L2/基础] 扩展 SessionSummary / ArtifactRef 类型 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-adapter-base-methods` | [L2/基础] RuntimeAdapter 抽象补 listSessions / listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-sqlite-schema` | [L2/基础] SQLite 新增 sessions/artifacts/events/sync_cursor 四表 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-claude-sessions` | [L2/Adapter] Claude Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-codex-sessions` | [L2/Adapter] Codex Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-claw-sessions` | [L2/Adapter] OpenClaw Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-hermes-sessions` | [L2/Adapter] Hermes Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-claude-artifacts` | [L2/Adapter] Claude Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-codex-artifacts` | [L2/Adapter] Codex Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-claw-artifacts` | [L2/Adapter] OpenClaw Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-hermes-artifacts` | [L2/Adapter] Hermes Adapter listArtifacts | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-indexer-sessions` | [L2/Indexer] sessions 增量同步 + cursor helper | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-indexer-artifacts` | [L2/Indexer] artifacts 增量同步（复用 cursor） | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-indexer-cli` | [L2/Indexer] relay-hub sync CLI 命令 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-monitor-probe` | [L2/Monitor] probe() 单次进程探测 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-monitor-watch` | [L2/Monitor] watch() 轮询 + events 写库 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-sse-endpoint` | [L2/Monitor] SSE 端点与 useMonitorStream hook | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-web-sessions` | [L2/Web] Sessions 页与 /api/sessions 真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-web-artifacts` | [L2/Web] Artifacts 页与 /api/artifacts 真实数据 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-web-monitor` | [L2/Web] Monitor 页接 SSE 实时状态 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+| `phase2-verify` | [L2/验收] verify-phase2 脚本与 README 更新 | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
+
+---
+
+## Phase 2 依赖图（L2）
+
+```
+L1 基础（可并行）
+├─ phase2-models-extend
+├─ phase2-adapter-base-methods  (依赖 models-extend)
+└─ phase2-sqlite-schema
+
+L2 Adapter（可并行，依赖 L1 models-extend + base-methods）
+├─ phase2-{claude,codex,claw,hermes}-sessions
+└─ phase2-{claude,codex,claw,hermes}-artifacts
+
+L3 Indexer（依赖 sqlite-schema + L2 Adapter）
+├─ phase2-indexer-sessions   (先落 cursor helper)
+├─ phase2-indexer-artifacts  (复用 cursor)
+└─ phase2-indexer-cli        (依赖以上两个)
+
+L4 Monitor（依赖 sqlite-schema）
+├─ phase2-monitor-probe
+├─ phase2-monitor-watch  (依赖 probe)
+└─ phase2-sse-endpoint   (依赖 watch)
+
+L5 Web（依赖 L3/L4）
+├─ phase2-web-sessions   (依赖 indexer-sessions)
+├─ phase2-web-artifacts  (依赖 indexer-artifacts)
+└─ phase2-web-monitor    (依赖 sse-endpoint)
+
+L6 验收
+└─ phase2-verify         (依赖 L5 全部)
+```
