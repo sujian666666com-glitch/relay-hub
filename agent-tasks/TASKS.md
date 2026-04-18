@@ -26,7 +26,7 @@
 | `phase2-web-monitor-realtime` | [Epic] Monitor 页面接入实时在线/离线变化 | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
 | `phase2-acceptance` | [Epic] 第二阶段验收脚本与 smoke | `TBD` | `none` | `未完成` | 0 | `` | `` | `Epic，不单独派单，详见 L2 子任务` |
 | `phase2-models-extend` | [L2/基础] 扩展 SessionSummary / ArtifactRef 类型 | `hermes` | `none` | `推进中` | 0 | `2026-04-18 20:55 +0800` | `` | `Hermes 已接单，正在补齐 Phase 2 统一索引所需模型字段` |
-| `phase2-adapter-base-methods` | [L2/基础] RuntimeAdapter 抽象补 listSessions / listArtifacts | `composer` | `none` | `完成` | 1 | `2026-04-18 22:15 +0800` | [reports/composer/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/composer/2026-04-18-phase2-adapter-base-methods.md) | `已完成，base + shared 默认空实现已存在，typecheck/build 通过` |
+| `phase2-adapter-base-methods` | [L2/基础] RuntimeAdapter 抽象补 listSessions / listArtifacts | `cursor` | `none` | `完成` | 1 | `2026-04-18 22:15 +0800` | [reports/cursor/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/cursor/2026-04-18-phase2-adapter-base-methods.md) | `已完成，base + shared 默认空实现已存在，typecheck/build 通过` |
 | `phase2-sqlite-schema` | [L2/基础] SQLite 新增 sessions/artifacts/events/sync_cursor 四表 | `claude` | `none` | `完成` | 1 | `2026-04-18 21:20 +0800` | [reports/claude/2026-04-18-phase2-sqlite-schema.md](/Users/ik/Desktop/team/reports/claude/2026-04-18-phase2-sqlite-schema.md) | `已完成，4 表 + 3 索引 + 5 helper + 5 单测，typecheck/build 通过` |
 | `phase2-claude-sessions` | [L2/Adapter] Claude Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |
 | `phase2-codex-sessions` | [L2/Adapter] Codex Adapter listSessions | `TBD` | `none` | `未完成` | 0 | `` | `` | `已创建待接单` |

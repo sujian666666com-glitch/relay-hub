@@ -2,7 +2,7 @@
 
 **Task**: `phase2-adapter-base-methods`
 **Status**: `完成`
-**Assigned Agent**: `composer`
+**Assigned Agent**: `cursor`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
 **Started At**: `2026-04-18 22:05 +0800`
@@ -57,4 +57,4 @@
 
 ## Report
 
-- [reports/composer/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/composer/2026-04-18-phase2-adapter-base-methods.md)
+- [reports/cursor/2026-04-18-phase2-adapter-base-methods.md](/Users/ik/Desktop/team/reports/cursor/2026-04-18-phase2-adapter-base-methods.md)

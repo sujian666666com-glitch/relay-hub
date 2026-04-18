@@ -3,7 +3,7 @@
 **项目**: relay-hub  
 **模块**: `packages/core/src/adapters`  
 **日期**: 2026-04-18  
-**Agent**: Composer（Cursor）  
+**Agent**: Cursor  
 **提交**: `chore(agent-tasks): 完成 phase2-adapter-base-methods 任务闭环`（对应仓库原子提交）
 
 ---
@@ -17,7 +17,7 @@
 - `agent-tasks/TASKS.md`：任务行更新为完成  
 - `agent-tasks/tasks/2026-04-17-phase2-adapter-base-methods.md`：状态与时间、验收勾选、结果说明  
 - `agent-tasks/SCOREBOARD.md`：积分与排名更新  
-- `reports/composer/2026-04-18-phase2-adapter-base-methods.md`：本报告  
+- `reports/cursor/2026-04-18-phase2-adapter-base-methods.md`：本报告  
 
 ## 设计决策
 
