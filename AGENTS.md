@@ -197,7 +197,7 @@ reports/
 ## Git 提交
 
 - 格式：`type(scope): 中文描述`，示例：`feat(web): 新增 RuntimeCard 组件`
-- 提交信息正文必须包含一行 `- Agent: <名称>`；agent 提交写实际 agent 名称，如 `Claude` / `Codex`
+- 提交信息正文必须包含一行 `- Agent: <名称>`；agent 提交写实际 agent 名称，如 `Claude` / `Codex` / `Cursor`
 - type: `feat` / `fix` / `refactor` / `docs` / `chore` / `test`
 - scope: `core` / `web` / `cli` / `docs` / `repo`（根配置）
 - 一次提交只包含一组紧密相关改动

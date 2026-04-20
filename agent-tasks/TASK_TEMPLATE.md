@@ -2,7 +2,7 @@
 
 **Task**: `<short-task-id>`
 **Status**: `未完成`
-**Assigned Agent**: `codex | claude | claw | hermes | TBD`
+**Assigned Agent**: `codex | claude | claw | hermes | cursor | TBD`
 **Collaborators**: `none`
 **Created At**: `YYYY-MM-DD HH:MM +0800`
 **Started At**: ``
