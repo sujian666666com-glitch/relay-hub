@@ -1,6 +1,8 @@
 import type { ArtifactRef, RuntimeId } from "@relay-hub/core";
 import { NextResponse } from "next/server";
-import { RelayDatabase } from "@relay-hub/core";
+import { RelayDatabase } from "@relay-hub/core/db";
+
+export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

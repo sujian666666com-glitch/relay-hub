@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { RelayDatabase } from "@relay-hub/core/db";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export async function GET() {
   try {

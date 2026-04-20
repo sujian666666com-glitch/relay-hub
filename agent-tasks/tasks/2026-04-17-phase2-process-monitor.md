@@ -1,13 +1,13 @@
 # 真实进程态监控与在线/离线状态变化事件
 
 **Task**: `phase2-process-monitor`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 03:30 +0800`
+**Completed At**: `2026-04-19 03:45 +0800`
+**Condition**: `Epic 完成，进程探测、watch 与事件写库已交付`
 
 ---
 
@@ -60,4 +60,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

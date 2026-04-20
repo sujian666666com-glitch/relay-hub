@@ -3,6 +3,7 @@ import { watch, stopWatch, isWatching } from "@relay-hub/core/collectors/monitor
 import { RelayDatabase } from "@relay-hub/core/db";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 let globalWatcher: Promise<void> | null = null;
 let eventQueue: string[] = [];

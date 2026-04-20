@@ -1,13 +1,13 @@
 # 第二阶段验收脚本与 smoke
 
 **Task**: `phase2-acceptance`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-20 01:30 +0800`
+**Completed At**: `2026-04-20 02:12 +0800`
+**Condition**: `已完成，verify:phase2 已落地并通过`
 
 ---
 
@@ -39,9 +39,9 @@
 
 ## Acceptance
 
-- [ ] `pnpm verify:phase2` 单命令可跑通
-- [ ] 输出含：会话条数、资产条数、增量对比、页面状态码、SSE 心跳
-- [ ] README / tasks.md 第二阶段部分更新
+- [x] `pnpm verify:phase2` 单命令可跑通
+- [x] 输出含：会话条数、资产条数、增量对比、页面状态码、SSE 心跳
+- [x] README / tasks.md 第二阶段部分更新
 
 ## Notes
 
@@ -50,7 +50,10 @@
 
 ## Result
 
-- <待完成后填写>
+- 新增 `scripts/verify-phase2.mjs`
+- 根 `package.json` 新增 `pnpm verify:phase2`
+- 验收脚本会执行两轮 `relay-hub sync`、读取 SQLite 统计、启动临时 Web 实例做 smoke，并校验 `/api/monitor/stream` SSE 首包
+- `README.md` 和 `tasks.md` 第二阶段章节已同步更新为完成状态
 
 ## Verification
 
@@ -58,4 +61,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

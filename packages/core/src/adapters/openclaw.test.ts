@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
 import test from "node:test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +8,7 @@ import { openclawAdapter } from "./openclaw";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtureRoot = path.join(__dirname, "__fixtures__", "openclaw");
+const tmp = (): string => fs.mkdtempSync(path.join(os.tmpdir(), "relay-openclaw-"));
 
 test("openclawAdapter.listSessions 读取 tasks、agents、flows 会话", async () => {
   const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
@@ -61,6 +64,51 @@ test("openclawAdapter.listSessions 目录不存在时返回空数组", async () 
     } else {
       process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
     }
+  }
+});
+
+test("openclawAdapter.listSessions 合并重复 sessionId，避免写库主键冲突", async () => {
+  const dir = tmp();
+  const tasksDir = path.join(dir, "tasks");
+  const flowsDir = path.join(dir, "flows");
+  fs.mkdirSync(tasksDir, { recursive: true });
+  fs.mkdirSync(flowsDir, { recursive: true });
+
+  fs.writeFileSync(
+    path.join(tasksDir, "task-dup.json"),
+    JSON.stringify({
+      id: "shared-001",
+      title: "task duplicate",
+      cwd: "/tmp/task",
+      lastActiveAt: "2026-04-20T01:00:00.000Z",
+    }),
+  );
+  fs.writeFileSync(
+    path.join(flowsDir, "flow-dup.json"),
+    JSON.stringify({
+      id: "shared-001",
+      title: "flow duplicate",
+      cwd: "/tmp/flow",
+      lastActiveAt: "2026-04-20T02:00:00.000Z",
+    }),
+  );
+
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = dir;
+
+  try {
+    const sessions = await openclawAdapter.listSessions();
+    assert.equal(sessions.length, 1);
+    assert.equal(sessions[0]?.sessionId, "shared-001");
+    assert.equal(sessions[0]?.title, "flow duplicate");
+    assert.ok(sessions[0]?.sourcePath.includes("flow-dup.json"));
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 

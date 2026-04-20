@@ -1,4 +1,4 @@
-import Database from "better-sqlite3";
+import { DatabaseSync as Database } from "node:sqlite";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { RelayDatabase } from "../db/database.js";

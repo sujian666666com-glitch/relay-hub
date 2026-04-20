@@ -1,4 +1,5 @@
-import Database from "better-sqlite3";
+import fs from "node:fs";
+import { DatabaseSync, type StatementSync } from "node:sqlite";
 import { SCHEMA_SQL } from "./schema";
 import path from "node:path";
 import os from "node:os";
@@ -45,15 +46,15 @@ export interface SyncCursorRow {
 }
 
 export class RelayDatabase {
-  private db: Database.Database;
+  private db: DatabaseSync;
 
-  private stmtUpsertSession: Database.Statement;
-  private stmtUpsertArtifact: Database.Statement;
-  private stmtInsertEvent: Database.Statement;
-  private stmtGetCursor: Database.Statement;
-  private stmtSetCursor: Database.Statement;
+  private stmtUpsertSession: StatementSync;
+  private stmtUpsertArtifact: StatementSync;
+  private stmtInsertEvent: StatementSync;
+  private stmtGetCursor: StatementSync;
+  private stmtSetCursor: StatementSync;
 
-  constructor(db: Database.Database) {
+  constructor(db: DatabaseSync) {
     this.db = db;
 
     this.stmtUpsertSession = db.prepare(`
@@ -102,13 +103,13 @@ export class RelayDatabase {
       dbPath ?? path.join(DEFAULT_DB_DIR, DEFAULT_DB_NAME);
 
     const dir = path.dirname(resolved);
-    import("node:fs").then((fs) => {
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    });
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
 
-    const db = new Database(resolved);
-    db.pragma("journal_mode = WAL");
-    db.pragma("foreign_keys = ON");
+    const db = new DatabaseSync(resolved);
+    db.exec("PRAGMA journal_mode = WAL;");
+    db.exec("PRAGMA foreign_keys = ON;");
     db.exec(SCHEMA_SQL);
     return new RelayDatabase(db);
   }
@@ -117,7 +118,7 @@ export class RelayDatabase {
     this.db.close();
   }
 
-  get raw(): Database.Database {
+  get raw(): DatabaseSync {
     return this.db;
   }
 

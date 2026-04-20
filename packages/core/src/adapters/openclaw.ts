@@ -210,7 +210,22 @@ export const openclawAdapter: RuntimeAdapter = {
       ...(await collectSessionsFromFlows(openclawHome)),
     ];
 
-    return sessions.sort((left, right) => {
+    const deduped = new Map<string, SessionSummary>();
+    for (const session of sessions) {
+      const existing = deduped.get(session.sessionId);
+      if (!existing) {
+        deduped.set(session.sessionId, session);
+        continue;
+      }
+
+      const existingTime = existing.lastActiveAt.getTime();
+      const currentTime = session.lastActiveAt.getTime();
+      if (currentTime > existingTime || (currentTime === existingTime && session.sourcePath.localeCompare(existing.sourcePath) < 0)) {
+        deduped.set(session.sessionId, session);
+      }
+    }
+
+    return [...deduped.values()].sort((left, right) => {
       const leftTime = left.lastActiveAt.getTime();
       const rightTime = right.lastActiveAt.getTime();
 

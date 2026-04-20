@@ -1,13 +1,13 @@
 # Phase 2 验收脚本与 README 更新
 
 **Task**: `phase2-verify`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-20 01:30 +0800`
+**Completed At**: `2026-04-20 02:12 +0800`
+**Condition**: `已完成，verify:phase2 与文档更新已收口`
 
 ---
 
@@ -40,9 +40,9 @@
 
 ## Acceptance
 
-- [ ] `pnpm verify:phase2` 一键通过
-- [ ] README / tasks.md 更新
-- [ ] Epic `phase2-acceptance` 下的所有子目标全部验证
+- [x] `pnpm verify:phase2` 一键通过
+- [x] README / tasks.md 更新
+- [x] Epic `phase2-acceptance` 下的所有子目标全部验证
 
 ## Notes
 
@@ -52,7 +52,9 @@
 
 ## Result
 
-- <待完成后填写>
+- 新增 `scripts/verify-phase2.mjs`，覆盖两轮 `sync`、SQLite 覆盖、Web smoke 与 SSE 首包校验
+- 根 `package.json` 已暴露 `verify:phase2`
+- `README.md` 和 `tasks.md` 已更新为第二阶段收口状态
 
 ## Verification
 
@@ -60,4 +62,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

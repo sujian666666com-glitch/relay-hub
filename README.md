@@ -2,19 +2,73 @@
 
 本地 AI 工具统一管理、观测与编排平台。当前仓库采用 `pnpm + Turborepo` monorepo，包含 `core`、`web`、`cli` 三个包，面向单用户、本机运行场景，统一管理 `Claude`、`Codex`、`OpenClaw`、`Hermes` 四类 Runtime。
 
+## 这是什么
+
+Relay Hub 不是一个新的 AI 聊天产品，而是一个面向本机工作流的“统一控制层”。
+
+它的目标是把你本机上多个 AI 编码助手和 agent runtime 拉到同一个观察面里，让你能在一个地方看清：
+
+- 哪些 Runtime 已安装、在线还是离线
+- 最近有哪些会话、任务、资产和运行事件
+- 不同工具的数据如何用统一模型组织起来
+- 后续是否能进一步做任务接力、自动编排和分析
+
+如果把 `Claude Code`、`Codex`、`OpenClaw`、`Hermes` 看作多个分散运行的 worker，那么 Relay Hub 做的事情就是：
+
+- 统一采集
+- 统一索引
+- 统一观测
+- 为后续统一编排留接口
+
+## 有什么用
+
+当你本机同时跑多个 AI 工具时，常见问题不是“没有能力”，而是“能力太分散”：
+
+- 会话记录散落在不同目录、不同文件格式里
+- 资产（prompt、skill、flow、agent、log）没有统一入口
+- 某个 runtime 是否在线、最近有没有变化，要靠人手动翻目录或进程
+- 想做跨工具排查、比对和后续接力时，没有统一的数据底座
+
+Relay Hub 当前阶段解决的就是这些基础问题：
+
+- 把 4 类 Runtime 的 sessions / artifacts 收敛到统一模型
+- 把数据写进本地 SQLite，支持增量同步
+- 提供 Web 控制台直接查看 `/sessions`、`/artifacts`、`/monitor`
+- 提供 `relay-hub sync` 和 `pnpm verify:phase2` 这类可执行入口，方便验证真实链路
+
+换句话说，它现在最主要的价值是：
+
+- 帮你把“本机多个 AI runtime 的碎片信息”整理成一套可查询、可验证、可继续扩展的本地操作系统底座
+
+## 适合谁
+
+这个项目更适合下面这类用户：
+
+- 本机长期同时使用多个 AI 编码工具的人
+- 想把 agent / prompt / skill / flow 这些资产统一管理的人
+- 需要对本机 AI runtime 做观测、排障和验收的人
+- 后续想继续做任务接力、自动编排、统一分析的人
+
+如果你只是单独使用某一个 AI 聊天工具，而不关心本地 runtime、资产索引或跨工具协同，那 Relay Hub 当前阶段可能不是你的主要入口。
+
 ## 当前状态
 
-- 第一阶段已收工，当前基线以“统一观测 + Runtime 总览验收 + SQLite 骨架 + Web 控制台壳” 为主
+- 第二阶段已收口，当前基线以“真实会话/资产索引 + SQLite 持久化 + 实时监控 + Web 真数据页 + 自动验收” 为主
 - Web 第一阶段 UI 基线是纯 CSS：`globals.css` + CSS Variables + 自定义组件，不以 Tailwind / shadcn 为当前必备依赖
 - 前端默认开发地址是 `http://localhost:8888`
+- 当前本地索引数据库默认落在 `~/.relay-hub/relay-hub.db`
 
-## 第一阶段已交付
+## 第二阶段已交付
 
 - 4 个 Runtime 的统一 `discover()` 接入：`claude`、`codex`、`openclaw`、`hermes`
-- Web 控制台基础页面与 API：`/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay`、`/analytics`
+- 4 个 Runtime 的真实 `listSessions()` / `listArtifacts()` 采集
+- SQLite `sessions` / `artifacts` / `events` / `sync_cursor` 四表与增量索引
+- `relay-hub sync` CLI，同步真实会话与资产到本地库
+- Web 控制台真实数据页面与 API：`/sessions`、`/artifacts`、`/monitor`
+- `/api/monitor/stream` SSE 通道与 `status_change` 实时推送
 - Runtime 总览验收链路：`pnpm verify:phase1:runtimes`
 - Web smoke 验收链路：`pnpm smoke:web` 与 `pnpm smoke:web:standalone`
-- SQLite 最小骨架与 Runtime 快照持久化入口
+- 第二阶段自动验收链路：`pnpm verify:phase2`
 
 ## 仓库结构
 
@@ -33,6 +87,11 @@
 - `Node.js >= 22`
 - `pnpm >= 8.15.9`
 
+说明：
+
+- 当前 SQLite 运行层使用 Node 22 自带的 `node:sqlite`
+- 运行 `build`、`sync`、`verify:phase2` 时会看到 ExperimentalWarning，这是当前 Node 22 的正常提示，不影响本仓库第二阶段能力
+
 安装依赖：
 
 ```bash
@@ -40,6 +99,14 @@ pnpm install
 ```
 
 ## 快速开始
+
+推荐第一次按下面顺序执行：
+
+```bash
+pnpm install
+pnpm exec tsx packages/cli/src/index.ts sync
+pnpm dev:web
+```
 
 只启动前端控制台：
 
@@ -59,6 +126,12 @@ http://localhost:8888
 pnpm dev
 ```
 
+如果只是验收第二阶段，不需要手动拆步骤，直接执行：
+
+```bash
+pnpm verify:phase2
+```
+
 ## 常用命令
 
 | 命令 | 说明 |
@@ -71,6 +144,7 @@ pnpm dev
 | `pnpm verify:phase1:runtimes` | 验证 4 个 Runtime 的总览输出 |
 | `pnpm smoke:web` | 对已启动的 Web 服务执行 smoke |
 | `pnpm smoke:web:standalone` | 自动起前端并执行 smoke |
+| `pnpm verify:phase2` | 跑两轮 `sync`、检查 SQLite 覆盖、启动临时 Web 并验证 smoke + SSE |
 | `pnpm verify:web:bundle` | 验证生产构建 bundle 可加载 |
 
 ## 验证命令
@@ -102,6 +176,20 @@ pnpm smoke:web:standalone
 ```
 
 该命令会自动启动 `pnpm dev:web`，等待服务就绪后执行 `pnpm smoke:web`，结束后自动退出。
+
+### 第二阶段收官验收
+
+```bash
+pnpm verify:phase2
+```
+
+该命令会执行两轮 `relay-hub sync`，检查 SQLite 中 `sessions` / `artifacts` 的 runtime 覆盖与增量结果，再启动临时 Web 实例验证页面/API smoke 与 `/api/monitor/stream` SSE 首包。
+
+## 当前推荐使用方式
+
+1. 先跑一次 `pnpm exec tsx packages/cli/src/index.ts sync`，把本机 4 个 Runtime 的会话/资产同步到 SQLite。
+2. 再执行 `pnpm dev:web`，从 `/sessions`、`/artifacts`、`/monitor` 看真实数据。
+3. 需要收官验收时，直接跑 `pnpm verify:phase2`。
 
 ## 关键文档
 

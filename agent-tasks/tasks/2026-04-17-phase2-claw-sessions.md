@@ -1,13 +1,13 @@
 # OpenClaw Adapter: listSessions 实现
 
 **Task**: `phase2-claw-sessions`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `claude`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 02:00 +0800`
+**Completed At**: `2026-04-19 02:40 +0800`
+**Condition**: `已完成，OpenClaw 会话读取已通过测试并补齐重复 sessionId 去重`
 
 ---
 
@@ -52,4 +52,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

@@ -176,6 +176,7 @@ interface WatchOptions {
 
 let watchInterval: NodeJS.Timeout | null = null;
 let lastStatusMap = new Map<RuntimeId, RuntimeStatus>();
+let watchToken = 0;
 
 export async function watch(options: WatchOptions): Promise<void> {
   const { intervalMs, db, onChange } = options;
@@ -185,16 +186,29 @@ export async function watch(options: WatchOptions): Promise<void> {
     stopWatch();
   }
 
+  const currentToken = ++watchToken;
+
   // Initialize last status map
   const initialResults = await probeAll();
+  if (currentToken !== watchToken) {
+    return;
+  }
+
   for (const result of initialResults) {
     lastStatusMap.set(result.runtimeId, result.status);
   }
 
   watchInterval = setInterval(async () => {
     const results = await probeAll();
+    if (currentToken !== watchToken) {
+      return;
+    }
 
     for (const result of results) {
+      if (currentToken !== watchToken) {
+        return;
+      }
+
       const lastStatus = lastStatusMap.get(result.runtimeId);
 
       // Only trigger on status change
@@ -230,6 +244,7 @@ export async function watch(options: WatchOptions): Promise<void> {
 }
 
 export function stopWatch(): void {
+  watchToken++;
   if (watchInterval) {
     clearInterval(watchInterval);
     watchInterval = null;

@@ -111,30 +111,31 @@
 
 ## 第二阶段任务派发（已登记，待接单）
 
-- [ ] `phase2-adapter-sessions`：4 个 adapter 落地 `listSessions()` 真实读取
-- [ ] `phase2-adapter-artifacts`：4 个 adapter 落地 `listArtifacts()` 真实读取（skills/prompts/tasks/logs/flows/agents）
-- [ ] `phase2-sqlite-index-schema`：扩展 SQLite 加入 `sessions` / `artifacts` / `events` / `sync_cursor`
-- [ ] `phase2-incremental-indexer`：增量索引器 + `relay-hub sync` CLI
-- [ ] `phase2-process-monitor`：真实进程态监控与在线/离线事件
-- [ ] `phase2-realtime-push`：`/api/monitor/stream` SSE 通道与前端 hook
-- [ ] `phase2-web-sessions-real`：Sessions 页与 `/api/sessions` 接真实数据
-- [ ] `phase2-web-artifacts-real`：Artifacts 页与 `/api/artifacts` 接真实数据
-- [ ] `phase2-web-monitor-realtime`：Monitor 页接 SSE 显示在线/离线变化
-- [ ] `phase2-acceptance`：`pnpm verify:phase2` 验收脚本与 smoke 收口
+- [x] `phase2-adapter-sessions`：4 个 adapter 落地 `listSessions()` 真实读取
+- [x] `phase2-adapter-artifacts`：4 个 adapter 落地 `listArtifacts()` 真实读取（skills/prompts/tasks/logs/flows/agents）
+- [x] `phase2-sqlite-index-schema`：扩展 SQLite 加入 `sessions` / `artifacts` / `events` / `sync_cursor`
+- [x] `phase2-incremental-indexer`：增量索引器 + `relay-hub sync` CLI
+- [x] `phase2-process-monitor`：真实进程态监控与在线/离线事件
+- [x] `phase2-realtime-push`：`/api/monitor/stream` SSE 通道与前端 hook
+- [x] `phase2-web-sessions-real`：Sessions 页与 `/api/sessions` 接真实数据
+- [x] `phase2-web-artifacts-real`：Artifacts 页与 `/api/artifacts` 接真实数据
+- [x] `phase2-web-monitor-realtime`：Monitor 页接 SSE 显示在线/离线变化
+- [x] `phase2-acceptance`：`pnpm verify:phase2` 验收脚本与 smoke 收口
 
 备注：
 - 2026-04-17 第一阶段完工，第二阶段主线：把 mock 换成真实数据、接上统一索引、补全实时监控。
 - 任务间依赖：adapter-* → sqlite-index-schema → incremental-indexer → web-sessions-real / web-artifacts-real；process-monitor → realtime-push → web-monitor-realtime；acceptance 收官。
 - 派发任务全部暂不指定负责人（`Assigned Agent = TBD`），见 `agent-tasks/tasks/2026-04-17-phase2-*.md`。
+- 2026-04-20 已完成收口：修复 Web SQLite 运行时故障、消除 openclaw 重复 sessionId 写库冲突，并补齐 `pnpm verify:phase2`。
 
 ## 第二阶段任务细化（L1 Epic → L2 Story）
 
-- [ ] L1 基础：`phase2-models-extend` / `phase2-adapter-base-methods` / `phase2-sqlite-schema`
-- [ ] L2 Adapter（8 个并行）：`phase2-{claude,codex,claw,hermes}-sessions` / `phase2-{claude,codex,claw,hermes}-artifacts`
-- [ ] L3 Indexer：`phase2-indexer-sessions`（含 cursor helper）→ `phase2-indexer-artifacts` → `phase2-indexer-cli`
-- [ ] L4 Monitor：`phase2-monitor-probe` → `phase2-monitor-watch` → `phase2-sse-endpoint`
-- [ ] L5 Web：`phase2-web-sessions` / `phase2-web-artifacts` / `phase2-web-monitor`
-- [ ] L6 验收：`phase2-verify`
+- [x] L1 基础：`phase2-models-extend` / `phase2-adapter-base-methods` / `phase2-sqlite-schema`
+- [x] L2 Adapter（8 个并行）：`phase2-{claude,codex,claw,hermes}-sessions` / `phase2-{claude,codex,claw,hermes}-artifacts`
+- [x] L3 Indexer：`phase2-indexer-sessions`（含 cursor helper）→ `phase2-indexer-artifacts` → `phase2-indexer-cli`
+- [x] L4 Monitor：`phase2-monitor-probe` → `phase2-monitor-watch` → `phase2-sse-endpoint`
+- [x] L5 Web：`phase2-web-sessions` / `phase2-web-artifacts` / `phase2-web-monitor`
+- [x] L6 验收：`phase2-verify`
 
 备注：
 - 2026-04-17 细化派发：原 10 个 phase2-* 任务转为 [Epic]（聚合视图，不单独派单，points=0）；新增 21 个 L2 Story 作为真正派单对象。

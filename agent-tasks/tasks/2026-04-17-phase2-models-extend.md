@@ -1,13 +1,13 @@
 # 扩展 SessionSummary / ArtifactRef 类型定义
 
 **Task**: `phase2-models-extend`
-**Status**: `推进中`
+**Status**: `完成`
 **Assigned Agent**: `hermes`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:30 +0800`
 **Started At**: `2026-04-18 20:55 +0800`
-**Completed At**: ``
-**Condition**: `Hermes 已接单，正在补齐 Phase 2 统一索引所需模型字段`
+**Completed At**: `2026-04-20 02:12 +0800`
+**Condition**: `已完成，模型字段与契约测试已纳入 Phase 2 收口验证`
 
 ---
 
@@ -35,8 +35,8 @@
 
 ## Acceptance
 
-- [ ] 字段添加完成，原有导入不破坏
-- [ ] `pnpm typecheck` 通过
+- [x] 字段添加完成，原有导入不破坏
+- [x] `pnpm typecheck` 通过
 
 ## Notes
 
@@ -46,7 +46,9 @@
 
 ## Result
 
-- <待完成后填写>
+- `SessionSummary` 已包含 `sourcePath` / `sourceMtime` / `sourceHash?` / `messageCount` / `lastActiveAt`
+- `ArtifactRef` 已包含 `kind` / `mtime` / `size` / `hash?`
+- `packages/core/src/models/contracts.test.ts` 已覆盖模型契约并在 Phase 2 收口回归通过
 
 ## Verification
 
@@ -54,4 +56,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

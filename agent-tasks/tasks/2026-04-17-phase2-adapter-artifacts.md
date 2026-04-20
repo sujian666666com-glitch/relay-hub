@@ -1,13 +1,13 @@
 # 为 4 个 Runtime Adapter 落地 listArtifacts 真实读取
 
 **Task**: `phase2-adapter-artifacts`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 02:00 +0800`
+**Completed At**: `2026-04-20 02:12 +0800`
+**Condition**: `Epic 完成，4 个 Runtime artifacts 真实读取均已交付`
 
 ---
 
@@ -59,4 +59,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

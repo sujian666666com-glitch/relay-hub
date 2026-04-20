@@ -1,13 +1,13 @@
 # 增量索引器：adapter 数据同步到 SQLite
 
 **Task**: `phase2-incremental-indexer`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `codex`
 **Collaborators**: `none`
 **Created At**: `2026-04-17 18:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-19 03:00 +0800`
+**Completed At**: `2026-04-20 02:12 +0800`
+**Condition**: `Epic 完成，增量索引与 relay-hub sync 已通过收口验证`
 
 ---
 
@@ -59,4 +59,4 @@
 
 ## Report
 
-- `<report-path>`
+- `reports/codex/2026-04-20-phase2-closeout.md`

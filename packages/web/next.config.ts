@@ -8,6 +8,7 @@ export default function nextConfig(phase: string): NextConfig {
     // Isolate dev and build outputs so running `next build` cannot corrupt the active dev server cache.
     distDir: isDevelopmentServer ? ".next-dev" : ".next-prod",
     transpilePackages: ["@relay-hub/core"],
+    serverExternalPackages: ["better-sqlite3"],
     turbopack: {
       root: __dirname,
     },
