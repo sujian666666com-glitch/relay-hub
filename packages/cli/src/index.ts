@@ -1,4 +1,8 @@
 import { Command } from "commander";
+import { registerInspectCommand } from "./commands/inspect.js";
+import { registerLsCommand } from "./commands/ls.js";
+import { registerRelayCommand } from "./commands/relay.js";
+import { registerSessionsCommand } from "./commands/sessions.js";
 import { registerSyncCommand } from "./commands/sync.js";
 
 const program = new Command();
@@ -9,5 +13,9 @@ program
   .version("0.1.0");
 
 registerSyncCommand(program);
+registerLsCommand(program);
+registerSessionsCommand(program);
+registerInspectCommand(program);
+registerRelayCommand(program);
 
 program.parse();

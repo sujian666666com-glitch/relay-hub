@@ -9,7 +9,7 @@ const tmp = (): string =>
   fs.mkdtempSync(path.join(os.tmpdir(), "relay-test-"));
 
 
-test("建库后 4 张新表存在", () => {
+test("建库后包含 Phase 2 与 Phase 3 所需表", () => {
   const dir = tmp();
   const db = RelayDatabase.create(path.join(dir, "test.db"));
 
@@ -22,6 +22,9 @@ test("建库后 4 张新表存在", () => {
   assert.ok(tables.includes("artifacts"));
   assert.ok(tables.includes("events"));
   assert.ok(tables.includes("sync_cursor"));
+  assert.ok(tables.includes("relay_jobs"));
+  assert.ok(tables.includes("relay_steps"));
+  assert.ok(tables.includes("handoff_packets"));
   db.close();
 });
 

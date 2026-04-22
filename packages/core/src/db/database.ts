@@ -1,8 +1,8 @@
 import fs from "node:fs";
-import { DatabaseSync, type StatementSync } from "node:sqlite";
-import { SCHEMA_SQL } from "./schema";
-import path from "node:path";
+import { DatabaseSync, type SQLInputValue, type StatementSync } from "node:sqlite";
 import os from "node:os";
+import path from "node:path";
+import { SCHEMA_SQL } from "./schema";
 
 const DEFAULT_DB_DIR = path.join(os.homedir(), ".relay-hub");
 const DEFAULT_DB_NAME = "relay-hub.db";
@@ -45,6 +45,42 @@ export interface SyncCursorRow {
   last_hash: string;
 }
 
+export interface RelayJobRow {
+  id: string;
+  goal: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RelayStepRow {
+  id: string;
+  job_id: string;
+  step_index: number;
+  from_runtime: string;
+  to_runtime: string;
+  expected_output: string;
+  actual_output: string | null;
+  status: string;
+  started_at: string | null;
+  finished_at: string | null;
+  artifact_paths_json: string;
+  related_session_ids_json: string;
+  operator_note: string | null;
+}
+
+export interface HandoffPacketRow {
+  step_id: string;
+  template: string;
+  packet_json: string;
+  created_at: string;
+  updated_at: string;
+}
+
+function namedParams<T extends object>(row: T): Record<string, SQLInputValue> {
+  return row as unknown as Record<string, SQLInputValue>;
+}
+
 export class RelayDatabase {
   private db: DatabaseSync;
 
@@ -53,6 +89,18 @@ export class RelayDatabase {
   private stmtInsertEvent: StatementSync;
   private stmtGetCursor: StatementSync;
   private stmtSetCursor: StatementSync;
+  private stmtInsertRelayJob: StatementSync;
+  private stmtUpdateRelayJob: StatementSync;
+  private stmtGetRelayJob: StatementSync;
+  private stmtListRelayJobs: StatementSync;
+  private stmtListRelayJobsByStatus: StatementSync;
+  private stmtInsertRelayStep: StatementSync;
+  private stmtUpdateRelayStep: StatementSync;
+  private stmtGetRelayStep: StatementSync;
+  private stmtListRelayStepsByJob: StatementSync;
+  private stmtGetCurrentRelayStepByJob: StatementSync;
+  private stmtUpsertHandoffPacket: StatementSync;
+  private stmtGetHandoffPacketByStep: StatementSync;
 
   constructor(db: DatabaseSync) {
     this.db = db;
@@ -96,11 +144,95 @@ export class RelayDatabase {
         last_mtime = excluded.last_mtime,
         last_hash = excluded.last_hash
     `);
+
+    this.stmtInsertRelayJob = db.prepare(`
+      INSERT INTO relay_jobs (id, goal, status, created_at, updated_at)
+      VALUES (:id, :goal, :status, :created_at, :updated_at)
+    `);
+
+    this.stmtUpdateRelayJob = db.prepare(`
+      UPDATE relay_jobs
+      SET goal = :goal,
+          status = :status,
+          updated_at = :updated_at
+      WHERE id = :id
+    `);
+
+    this.stmtGetRelayJob = db.prepare(`
+      SELECT * FROM relay_jobs WHERE id = ?
+    `);
+
+    this.stmtListRelayJobs = db.prepare(`
+      SELECT * FROM relay_jobs
+      ORDER BY updated_at DESC, created_at DESC
+    `);
+
+    this.stmtListRelayJobsByStatus = db.prepare(`
+      SELECT * FROM relay_jobs
+      WHERE status = ?
+      ORDER BY updated_at DESC, created_at DESC
+    `);
+
+    this.stmtInsertRelayStep = db.prepare(`
+      INSERT INTO relay_steps (
+        id, job_id, step_index, from_runtime, to_runtime, expected_output, actual_output,
+        status, started_at, finished_at, artifact_paths_json, related_session_ids_json, operator_note
+      )
+      VALUES (
+        :id, :job_id, :step_index, :from_runtime, :to_runtime, :expected_output, :actual_output,
+        :status, :started_at, :finished_at, :artifact_paths_json, :related_session_ids_json, :operator_note
+      )
+    `);
+
+    this.stmtUpdateRelayStep = db.prepare(`
+      UPDATE relay_steps
+      SET expected_output = :expected_output,
+          actual_output = :actual_output,
+          status = :status,
+          started_at = :started_at,
+          finished_at = :finished_at,
+          artifact_paths_json = :artifact_paths_json,
+          related_session_ids_json = :related_session_ids_json,
+          operator_note = :operator_note
+      WHERE id = :id
+    `);
+
+    this.stmtGetRelayStep = db.prepare(`
+      SELECT * FROM relay_steps WHERE id = ?
+    `);
+
+    this.stmtListRelayStepsByJob = db.prepare(`
+      SELECT * FROM relay_steps
+      WHERE job_id = ?
+      ORDER BY step_index ASC
+    `);
+
+    this.stmtGetCurrentRelayStepByJob = db.prepare(`
+      SELECT * FROM relay_steps
+      WHERE job_id = ? AND status = 'in_progress'
+      ORDER BY step_index ASC
+      LIMIT 1
+    `);
+
+    this.stmtUpsertHandoffPacket = db.prepare(`
+      INSERT INTO handoff_packets (step_id, template, packet_json, created_at, updated_at)
+      VALUES (:step_id, :template, :packet_json, :created_at, :updated_at)
+      ON CONFLICT(step_id) DO UPDATE SET
+        template = excluded.template,
+        packet_json = excluded.packet_json,
+        updated_at = excluded.updated_at
+    `);
+
+    this.stmtGetHandoffPacketByStep = db.prepare(`
+      SELECT * FROM handoff_packets WHERE step_id = ?
+    `);
   }
 
   static create(dbPath?: string): RelayDatabase {
     const resolved =
-      dbPath ?? path.join(DEFAULT_DB_DIR, DEFAULT_DB_NAME);
+      dbPath
+      ?? process.env.RELAY_HUB_DB_PATH
+      ?? path.join(DEFAULT_DB_DIR, DEFAULT_DB_NAME);
 
     const dir = path.dirname(resolved);
     if (!fs.existsSync(dir)) {
@@ -122,12 +254,24 @@ export class RelayDatabase {
     return this.db;
   }
 
-  upsertSession(row: Omit<SessionRow, never>): void {
-    this.stmtUpsertSession.run(row);
+  transaction<T>(fn: () => T): T {
+    this.db.exec("BEGIN");
+    try {
+      const result = fn();
+      this.db.exec("COMMIT");
+      return result;
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
 
-  upsertArtifact(row: Omit<ArtifactRow, never>): void {
-    this.stmtUpsertArtifact.run(row);
+  upsertSession(row: SessionRow): void {
+    this.stmtUpsertSession.run(namedParams(row));
+  }
+
+  upsertArtifact(row: ArtifactRow): void {
+    this.stmtUpsertArtifact.run(namedParams(row));
   }
 
   insertEvent(row: Omit<EventRow, "id">): number {
@@ -139,7 +283,96 @@ export class RelayDatabase {
     return this.stmtGetCursor.get(scope) as SyncCursorRow | undefined;
   }
 
-  setCursor(row: Omit<SyncCursorRow, never>): void {
-    this.stmtSetCursor.run(row);
+  setCursor(row: SyncCursorRow): void {
+    this.stmtSetCursor.run(namedParams(row));
+  }
+
+  insertRelayJob(row: RelayJobRow): void {
+    this.stmtInsertRelayJob.run(namedParams(row));
+  }
+
+  updateRelayJob(row: Pick<RelayJobRow, "id" | "goal" | "status" | "updated_at">): void {
+    const existing = this.getRelayJob(row.id);
+    if (!existing) {
+      throw new Error(`Relay job not found: ${row.id}`);
+    }
+    this.stmtUpdateRelayJob.run(namedParams({
+      id: row.id,
+      goal: row.goal,
+      status: row.status,
+      updated_at: row.updated_at,
+    }));
+  }
+
+  getRelayJob(jobId: string): RelayJobRow | undefined {
+    return this.stmtGetRelayJob.get(jobId) as RelayJobRow | undefined;
+  }
+
+  listRelayJobs(status?: string): RelayJobRow[] {
+    if (status) {
+      return this.stmtListRelayJobsByStatus.all(status) as unknown as RelayJobRow[];
+    }
+    return this.stmtListRelayJobs.all() as unknown as RelayJobRow[];
+  }
+
+  insertRelayStep(row: RelayStepRow): void {
+    this.stmtInsertRelayStep.run(namedParams(row));
+  }
+
+  updateRelayStep(row: RelayStepRow): void {
+    this.stmtUpdateRelayStep.run(namedParams({
+      id: row.id,
+      expected_output: row.expected_output,
+      actual_output: row.actual_output,
+      status: row.status,
+      started_at: row.started_at,
+      finished_at: row.finished_at,
+      artifact_paths_json: row.artifact_paths_json,
+      related_session_ids_json: row.related_session_ids_json,
+      operator_note: row.operator_note,
+    }));
+  }
+
+  getRelayStep(stepId: string): RelayStepRow | undefined {
+    return this.stmtGetRelayStep.get(stepId) as RelayStepRow | undefined;
+  }
+
+  listRelaySteps(jobId: string): RelayStepRow[] {
+    return this.stmtListRelayStepsByJob.all(jobId) as unknown as RelayStepRow[];
+  }
+
+  getCurrentRelayStep(jobId: string): RelayStepRow | undefined {
+    return this.stmtGetCurrentRelayStepByJob.get(jobId) as RelayStepRow | undefined;
+  }
+
+  upsertHandoffPacket(row: HandoffPacketRow): void {
+    this.stmtUpsertHandoffPacket.run(namedParams(row));
+  }
+
+  getHandoffPacket(stepId: string): HandoffPacketRow | undefined {
+    return this.stmtGetHandoffPacketByStep.get(stepId) as HandoffPacketRow | undefined;
+  }
+
+  listHandoffPackets(jobId: string): HandoffPacketRow[] {
+    return this.db.prepare(`
+      SELECT hp.*
+      FROM handoff_packets hp
+      INNER JOIN relay_steps rs ON rs.id = hp.step_id
+      WHERE rs.job_id = ?
+      ORDER BY rs.step_index ASC
+    `).all(jobId) as unknown as HandoffPacketRow[];
+  }
+
+  findArtifactsByPaths(paths: string[]): ArtifactRow[] {
+    if (paths.length === 0) {
+      return [];
+    }
+
+    const placeholders = paths.map(() => "?").join(", ");
+    return this.db.prepare(`
+      SELECT * FROM artifacts
+      WHERE path IN (${placeholders})
+      ORDER BY mtime DESC
+    `).all(...paths) as unknown as ArtifactRow[];
   }
 }

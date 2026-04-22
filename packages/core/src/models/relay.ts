@@ -1,5 +1,4 @@
 import type { ArtifactRef } from "./artifact";
-import type { EventRecord } from "./event";
 import type { RuntimeId } from "./runtime";
 
 export const RELAY_JOB_STATUSES = ["pending", "in_progress", "completed", "failed", "cancelled"] as const;
@@ -10,6 +9,37 @@ export const RELAY_STEP_STATUSES = ["pending", "in_progress", "completed", "fail
 
 export type RelayStepStatus = (typeof RELAY_STEP_STATUSES)[number];
 
+export const RELAY_TIMELINE_EVENT_TYPES = [
+  "job_created",
+  "step_started",
+  "step_completed",
+  "packet_generated",
+  "job_completed",
+] as const;
+
+export type RelayTimelineEventType = (typeof RELAY_TIMELINE_EVENT_TYPES)[number];
+
+export interface RelayTimelineEvent {
+  timestamp: Date;
+  eventType: RelayTimelineEventType;
+  summary: string;
+  stepId?: string;
+  fromRuntime?: RuntimeId;
+  toRuntime?: RuntimeId;
+  metadata: Record<string, unknown>;
+}
+
+export interface RelayJobSummary {
+  jobId: string;
+  goal: string;
+  status: RelayJobStatus;
+  createdAt: Date;
+  updatedAt: Date;
+  currentStepId?: string;
+  totalSteps: number;
+  completedSteps: number;
+}
+
 export interface RelayJob {
   jobId: string;
   goal: string;
@@ -18,17 +48,20 @@ export interface RelayJob {
   updatedAt: Date;
   steps: RelayStep[];
   artifacts: ArtifactRef[];
-  timeline: EventRecord[];
+  timeline: RelayTimelineEvent[];
 }
 
 export interface RelayStep {
   stepId: string;
   fromRuntime: RuntimeId;
   toRuntime: RuntimeId;
-  handoffPacket: HandoffPacket;
+  handoffPacket?: HandoffPacket;
   expectedOutput: string;
   actualOutput?: string;
   status: RelayStepStatus;
+  artifactPaths: string[];
+  relatedSessionIds: string[];
+  operatorNote?: string;
   startedAt?: Date;
   finishedAt?: Date;
 }
