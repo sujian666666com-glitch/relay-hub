@@ -362,12 +362,11 @@ interface RuntimeAdapter {
 │       ├── src/
 │       │   ├── index.ts                # 入口
 │       │   └── commands/
-│       │       ├── ls.ts               # ai ls
-│       │       ├── sessions.ts         # ai sessions
-│       │       ├── inspect.ts          # ai inspect <runtime>
-│       │       ├── relay-new.ts        # ai relay new
-│       │       ├── relay-next.ts       # ai relay next <jobId>
-│       │       └── relay-show.ts       # ai relay show <jobId>
+│       │       ├── sync.ts             # relay-hub sync
+│       │       ├── ls.ts               # relay-hub ls
+│       │       ├── sessions.ts         # relay-hub sessions
+│       │       ├── inspect.ts          # relay-hub inspect <runtime>
+│       │       └── relay.ts            # relay-hub relay new/next/show
 │       └── package.json
 ├── docs/                               # 文档
 ├── turbo.json                          # Turborepo 配置
@@ -380,16 +379,17 @@ interface RuntimeAdapter {
 
 ## CLI 命令
 
-第一版固定以下命令：
+当前已落地以下命令：
 
 | 命令 | 功能 |
 |------|------|
-| `ai ls` | 查看 runtime 概览（安装状态、版本、在线状态） |
-| `ai sessions` | 查看跨工具最近会话 |
-| `ai inspect <runtime>` | 查看某个 runtime 的详细状态、路径、能力与健康信息 |
-| `ai relay new` | 创建串行接力任务，交互式选择来源 runtime 和目标 runtime |
-| `ai relay next <jobId>` | 为下一步生成 handoff packet 并推进 |
-| `ai relay show <jobId>` | 查看任务链路、产物、状态时间线 |
+| `relay-hub sync` | 同步 4 个 runtime 的会话与资产到本地 SQLite |
+| `relay-hub ls` | 查看 runtime 概览（安装状态、版本、在线状态） |
+| `relay-hub sessions` | 查看跨工具最近会话 |
+| `relay-hub inspect <runtime>` | 查看某个 runtime 的详细状态、路径、能力与健康信息 |
+| `relay-hub relay new --goal ... --route ... --step-output ...` | 创建串行接力任务并生成首个 HandoffPacket |
+| `relay-hub relay next <jobId> --actual-output ...` | 完成当前步骤，为下一步生成 handoff packet 并推进 |
+| `relay-hub relay show <jobId>` | 查看任务链路、产物、状态时间线 |
 
 ---
 
@@ -401,8 +401,8 @@ interface RuntimeAdapter {
 | Monitor | ✅ | — | 实时状态面板（在线/离线/活跃） |
 | Sessions | ✅ | — | 跨工具会话列表与筛选 |
 | Artifacts | ✅ | — | prompts / skills / tasks / logs 统一视图 |
-| Relay | ✅ | — | 接力任务时间线与 HandoffPacket 预览 |
-| Analytics | ✅（简化版） | 增强 | 用量统计、成本估算、活跃趋势 |
+| Relay | ✅（真数据） | — | 接力任务时间线与 HandoffPacket 预览 |
+| Analytics | ⚠️ 当前 mock | 增强 | 用量统计、成本估算、活跃趋势 |
 | Chat | ❌ | ✅ | 统一聊天入口，streaming 响应 |
 | Compare | ❌ | ✅ | 多模型并行对比，投票/评分 |
 
@@ -461,27 +461,27 @@ interface RuntimeAdapter {
 - [ ] 技能/提示/任务按工具和类型分类展示
 - [ ] 新增会话后能增量索引（不需要全量扫描）
 
-### Phase 3：CLI + 串行接力（Day 6-8）
+### Phase 3：CLI + 串行接力（Day 6-8，已于 2026-04-22 完成）
 
 **目标**: CLI 编排入口 + RelayJob 跨工具串行接力
 
 21. 搭建 CLI 框架（packages/cli/）— 与 Web 共用 core 层
-22. 实现 `ai ls` — 查看 runtime 概览
-23. 实现 `ai sessions` — 查看最近跨工具会话
-24. 实现 `ai inspect <runtime>` — 查看详细状态
+22. 实现 `relay-hub ls` — 查看 runtime 概览
+23. 实现 `relay-hub sessions` — 查看最近跨工具会话
+24. 实现 `relay-hub inspect <runtime>` — 查看详细状态
 25. 实现 RelayJob/RelayStep/HandoffPacket 数据库表
 26. 实现 relay.service.ts — 接力任务 CRUD + 状态机
-27. 实现 `ai relay new` — 创建接力任务，交互式生成 HandoffPacket
-28. 实现 `ai relay next <jobId>` — 推进下一步
-29. 实现 `ai relay show <jobId>` — 查看任务时间线
+27. 实现 `relay-hub relay new` — 创建接力任务并生成首个 HandoffPacket
+28. 实现 `relay-hub relay next <jobId>` — 推进下一步
+29. 实现 `relay-hub relay show <jobId>` — 查看任务时间线
 30. 实现 `/api/relay` API
 31. 构建 Relay 页面 — 接力任务列表 + 时间线 + HandoffPacket 预览
 
 **验收标准**:
-- [ ] CLI 能列出 runtime、会话信息
-- [ ] 能创建接力任务，完成至少 2 步 A→B 交接
-- [ ] Web 页面展示接力时间线
-- [ ] HandoffPacket 结构完整可读
+- [x] CLI 能列出 runtime、会话信息
+- [x] 能创建接力任务，完成至少 2 步 A→B 交接
+- [x] Web 页面展示接力时间线
+- [x] HandoffPacket 结构完整可读
 
 ### Phase 4：用量分析（Day 9-10）
 

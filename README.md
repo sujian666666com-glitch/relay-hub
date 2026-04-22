@@ -1,6 +1,14 @@
 # Relay Hub
 
-本地 AI 工具统一管理、观测与编排平台。当前仓库采用 `pnpm + Turborepo` monorepo，包含 `core`、`web`、`cli` 三个包，面向单用户、本机运行场景，统一管理 `Claude`、`Codex`、`OpenClaw`、`Hermes` 四类 Runtime。
+本地 AI 工具统一管理、观测与编排平台。当前仓库采用 `pnpm + Turborepo` monorepo，包含 `core`、`web`、`cli` 三个包，面向单用户、本机运行场景，统一管理 `Claude`、`Codex`、`OpenClaw`、`Hermes` 四类 Runtime。**当前第三阶段已经完成**，主线能力是“真实数据采集 + SQLite 增量索引 + 实时监控 + Relay 编排闭环 + Web 真数据控制台 + 自动验收”。
+
+## 第三阶段完成态
+
+- 状态：第二阶段、第三阶段均已完成，并分别通过 `pnpm verify:phase2` / `pnpm verify:phase3`
+- 当前主入口：`relay-hub sync`、`relay-hub ls`、`relay-hub sessions`、`relay-hub inspect <runtime>`、`relay-hub relay *`
+- 当前真数据页面：`/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay`
+- 当前数据库：`~/.relay-hub/relay-hub.db`
+- 当前阶段目标外：Analytics 真数据化、统一聊天、多模型对比
 
 ## 这是什么
 
@@ -33,8 +41,8 @@ Relay Hub 当前阶段解决的就是这些基础问题：
 
 - 把 4 类 Runtime 的 sessions / artifacts 收敛到统一模型
 - 把数据写进本地 SQLite，支持增量同步
-- 提供 Web 控制台直接查看 `/sessions`、`/artifacts`、`/monitor`
-- 提供 `relay-hub sync` 和 `pnpm verify:phase2` 这类可执行入口，方便验证真实链路
+- 提供 Web 控制台直接查看 `/sessions`、`/artifacts`、`/monitor`、`/relay`
+- 提供 CLI 接力命令和 `pnpm verify:phase2` / `pnpm verify:phase3` 这类可执行入口，方便验证真实链路
 
 换句话说，它现在最主要的价值是：
 
@@ -53,31 +61,45 @@ Relay Hub 当前阶段解决的就是这些基础问题：
 
 ## 当前状态
 
-- 第二阶段已收口，当前基线以“真实会话/资产索引 + SQLite 持久化 + 实时监控 + Web 真数据页 + 自动验收” 为主
-- Web 第一阶段 UI 基线是纯 CSS：`globals.css` + CSS Variables + 自定义组件，不以 Tailwind / shadcn 为当前必备依赖
+- 第二阶段与第三阶段已经完成，当前基线以“真实会话/资产索引 + SQLite 持久化 + 实时监控 + Relay 编排闭环 + Web 真数据页 + 自动验收” 为主
+- Web 当前 UI 基线仍是纯 CSS：`globals.css` + CSS Variables + 自定义组件，不以 Tailwind / shadcn 为当前必备依赖
 - 前端默认开发地址是 `http://localhost:8888`
 - 当前本地索引数据库默认落在 `~/.relay-hub/relay-hub.db`
 
-## 第二阶段已交付
+## 当前已交付
 
 - 4 个 Runtime 的统一 `discover()` 接入：`claude`、`codex`、`openclaw`、`hermes`
 - 4 个 Runtime 的真实 `listSessions()` / `listArtifacts()` 采集
 - SQLite `sessions` / `artifacts` / `events` / `sync_cursor` 四表与增量索引
 - `relay-hub sync` CLI，同步真实会话与资产到本地库
-- Web 控制台真实数据页面与 API：`/sessions`、`/artifacts`、`/monitor`
+- Web 控制台真实数据页面与 API：`/dashboard`、`/sessions`、`/artifacts`、`/monitor`
 - `/api/monitor/stream` SSE 通道与 `status_change` 实时推送
+- SQLite `relay_jobs` / `relay_steps` / `handoff_packets` 三表与 `RelayService` 状态机
+- CLI 编排入口：`relay-hub ls`、`relay-hub sessions`、`relay-hub inspect <runtime>`、`relay-hub relay new/next/show`
+- `/api/relay`、`/api/relay/[jobId]` 与 `/relay` 真数据页面
 - Runtime 总览验收链路：`pnpm verify:phase1:runtimes`
 - Web smoke 验收链路：`pnpm smoke:web` 与 `pnpm smoke:web:standalone`
 - 第二阶段自动验收链路：`pnpm verify:phase2`
+- 第三阶段自动验收链路：`pnpm verify:phase3`
+- Sessions/Artifacts 日期反序列化与 OpenClaw 明显噪音会话过滤已纳入当前基线回归
+
+## 当前边界
+
+第三阶段完成，不等于后续规划全部实现。当前仍有这些明确边界：
+
+- Relay 的写操作当前只走 CLI，不提供 Web 侧创建/推进表单
+- `/analytics` 页面仍使用 mock 数据展示，不属于当前真数据交付范围
+- 统一聊天、多模型对比、自动调用外部 runtime 执行任务仍在后续规划中
+- README、任务板与 `pnpm verify:phase2` / `pnpm verify:phase3` 是判断当前完成态的主要真相源
 
 ## 仓库结构
 
 | 路径 | 说明 |
 |---|---|
 | `packages/core` | 领域模型、Adapter 抽象、Runtime discovery、SQLite 相关能力 |
-| `packages/web` | Next.js 15 控制台，第一阶段观测入口 |
-| `packages/cli` | Commander.js 编排器入口 |
-| `scripts` | Phase 1 验收与 smoke 脚本 |
+| `packages/web` | Next.js 15 控制台；`dashboard` / `sessions` / `artifacts` / `monitor` / `relay` 已接真数据 |
+| `packages/cli` | Commander.js 入口；已落地 `sync` / `ls` / `sessions` / `inspect` / `relay *` |
+| `scripts` | Phase 1 / Phase 2 验收与 smoke 脚本 |
 | `docs` | 统一方案、设计说明与编排计划 |
 | `agent-tasks` | Agent 任务总板、任务详情与排行榜 |
 | `reports` | 各 Agent 实施报告 |
@@ -90,7 +112,7 @@ Relay Hub 当前阶段解决的就是这些基础问题：
 说明：
 
 - 当前 SQLite 运行层使用 Node 22 自带的 `node:sqlite`
-- 运行 `build`、`sync`、`verify:phase2` 时会看到 ExperimentalWarning，这是当前 Node 22 的正常提示，不影响本仓库第二阶段能力
+- 运行 `build`、`sync`、`verify:phase2`、`verify:phase3` 时会看到 ExperimentalWarning，这是当前 Node 22 的正常提示，不影响本仓库能力
 
 安装依赖：
 
@@ -100,12 +122,19 @@ pnpm install
 
 ## 快速开始
 
-推荐第一次按下面顺序执行：
+推荐按当前完成态的方式使用：
 
 ```bash
 pnpm install
 pnpm exec tsx packages/cli/src/index.ts sync
 pnpm dev:web
+```
+
+如果只是做完整验收，不想手动拆步骤，直接执行：
+
+```bash
+pnpm verify:phase2
+pnpm verify:phase3
 ```
 
 只启动前端控制台：
@@ -126,12 +155,6 @@ http://localhost:8888
 pnpm dev
 ```
 
-如果只是验收第二阶段，不需要手动拆步骤，直接执行：
-
-```bash
-pnpm verify:phase2
-```
-
 ## 常用命令
 
 | 命令 | 说明 |
@@ -145,7 +168,13 @@ pnpm verify:phase2
 | `pnpm smoke:web` | 对已启动的 Web 服务执行 smoke |
 | `pnpm smoke:web:standalone` | 自动起前端并执行 smoke |
 | `pnpm verify:phase2` | 跑两轮 `sync`、检查 SQLite 覆盖、启动临时 Web 并验证 smoke + SSE |
+| `pnpm verify:phase3` | 用临时数据库跑 `sync -> relay new -> relay next -> relay next -> relay show -> Web/API` 闭环 |
 | `pnpm verify:web:bundle` | 验证生产构建 bundle 可加载 |
+
+说明：
+
+- 当前 CLI 已具备只读概览与 Relay 接力命令，写操作仍以 CLI 为唯一入口
+- 当前阶段是否“真的完成”，以 `pnpm verify:phase2` 和 `pnpm verify:phase3` 结果为准
 
 ## 验证命令
 
@@ -185,11 +214,20 @@ pnpm verify:phase2
 
 该命令会执行两轮 `relay-hub sync`，检查 SQLite 中 `sessions` / `artifacts` 的 runtime 覆盖与增量结果，再启动临时 Web 实例验证页面/API smoke 与 `/api/monitor/stream` SSE 首包。
 
+### 第三阶段编排闭环验收
+
+```bash
+pnpm verify:phase3
+```
+
+该命令会使用临时数据库执行一次完整接力闭环：先跑 `relay-hub sync`，再创建 `claude -> codex -> openclaw` 三段 route 的 relay job，连续推进两次，校验 `relay_jobs` / `relay_steps` / `handoff_packets` 三表状态，最后启动临时 Web 验证 `/api/relay`、`/api/relay/[jobId]` 和 `/relay?jobId=...`。
+
 ## 当前推荐使用方式
 
 1. 先跑一次 `pnpm exec tsx packages/cli/src/index.ts sync`，把本机 4 个 Runtime 的会话/资产同步到 SQLite。
-2. 再执行 `pnpm dev:web`，从 `/sessions`、`/artifacts`、`/monitor` 看真实数据。
-3. 需要收官验收时，直接跑 `pnpm verify:phase2`。
+2. 再执行 `pnpm dev:web`，从 `/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay` 看真实数据。
+3. 如果要做接力任务，使用 `relay-hub relay new`、`relay-hub relay next <jobId>`、`relay-hub relay show <jobId>`。
+4. 需要确认当前完成态时，直接跑 `pnpm verify:phase2` 和 `pnpm verify:phase3`。
 
 ## 关键文档
 

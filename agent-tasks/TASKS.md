@@ -49,6 +49,9 @@
 | `phase2-runtime-db-fix` | [Bugfix] 修复 Phase 2 Web API/Monitor 的 SQLite 运行时故障 | `codex` | `none` | `完成` | 1 | `2026-04-20 02:12 +0800` | [reports/codex/2026-04-20-phase2-closeout.md](/Users/ik/Desktop/team/reports/codex/2026-04-20-phase2-closeout.md) | `已完成，/api/sessions、/api/artifacts、/api/monitor/events、/api/monitor/stream 均恢复正常` |
 | `readme-phase2-polish` | README 补充第二阶段完成状态与当前使用说明 | `codex` | `none` | `完成` | 1 | `2026-04-20 02:22 +0800` | [reports/codex/2026-04-20-readme-phase2-polish.md](/Users/ik/Desktop/team/reports/codex/2026-04-20-readme-phase2-polish.md) | `已完成，README 已补充推荐流程、SQLite 路径与第二阶段验收入口` |
 | `readme-positioning-refresh` | README 补充项目定位、目标用户与核心价值说明 | `codex` | `none` | `完成` | 1 | `2026-04-20 02:27 +0800` | [reports/codex/2026-04-20-readme-positioning-refresh.md](/Users/ik/Desktop/team/reports/codex/2026-04-20-readme-positioning-refresh.md) | `已完成，README 已明确说明项目定义、用户价值与适用人群` |
+| `web-date-openclaw-session-cleanup` | [Bugfix] 修复 Sessions/Artifacts 日期崩溃并收敛 OpenClaw 会话噪音 | `codex` | `none` | `完成` | 1 | `2026-04-22 11:42 +0800` | [reports/codex/2026-04-22-web-date-openclaw-session-cleanup.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-web-date-openclaw-session-cleanup.md) | `已完成，页面日期崩溃已修复，OpenClaw 噪音会话已过滤` |
+| `readme-phase2-complete-refresh` | [Docs] README 对齐第二阶段完成态与当前边界 | `codex` | `none` | `完成` | 1 | `2026-04-22 13:02 +0800` | [reports/codex/2026-04-22-readme-phase2-complete-refresh.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-readme-phase2-complete-refresh.md) | `已完成，README 已对齐第二阶段完成态与当前边界` |
+| `phase3-relay-real-closure` | [Phase 3] 落地 Relay 真实编排闭环 | `codex` | `none` | `完成` | 1 | `2026-04-22 14:09 +0800` | [reports/codex/2026-04-22-phase3-relay-real-closure.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-phase3-relay-real-closure.md) | `已完成并通过第三阶段闭环验收，README/docs/任务板已同步` |
 
 ---
 

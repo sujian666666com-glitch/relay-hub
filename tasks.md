@@ -141,3 +141,37 @@
 - 2026-04-17 细化派发：原 10 个 phase2-* 任务转为 [Epic]（聚合视图，不单独派单，points=0）；新增 21 个 L2 Story 作为真正派单对象。
 - 依赖图见 `agent-tasks/TASKS.md` 末尾"Phase 2 依赖图（L2）"。
 - Epic 完工判据：其下所有 L2 Story 均 `完成`。
+
+## Sessions/Artifacts 日期回归修复
+
+- [x] 修复 `/sessions` 与 `/artifacts` 客户端把 JSON 时间字符串当 `Date` 使用导致的崩溃
+- [x] 收敛 OpenClaw `listSessions()` 的明显噪音来源（`sessions.json` / `auth-profiles.json` / `models.json` / `.deleted` / `.reset`）
+- [x] 扩展 `check-web-smoke` / `verify:phase2`，要求 API 时间字段可解析并补 Web 日期 mapper 测试
+
+备注：
+- 现象 / 缺陷：`src/components/artifacts-page-content.tsx` 与 `src/components/sessions-page-content.tsx` 直接对 `response.json()` 返回的字符串时间调用 `Intl.DateTimeFormat().format()`，触发 `RangeError: Invalid time value`。
+- 正确期望行为：网络边界完成日期反序列化，页面遇到异常时间值时降级显示 `—`，而不是整个页面崩溃。
+- 本次修复方式：新增 `packages/web/src/lib/api-models.ts` 作为 API DTO/mapper；页面统一改用安全日期格式化；OpenClaw session 侧只过滤明显误分类文件，不扩展到其它 runtime 或资产清洗。
+
+## README 第二阶段完成态刷新
+
+- [x] 明确 README 首页“第二阶段已完成”的当前状态
+- [x] 补清第二阶段真实交付范围与当前边界
+- [x] 将模块说明、推荐使用方式与当前命令入口对齐到现状
+
+备注：
+- 现象 / 缺陷：README 虽然已写“第二阶段已收口”，但对“已交付”和“后续规划”的边界不够直观，容易被误读成 CLI 编排、Relay、Analytics 也已经完成。
+- 正确期望行为：README 能清楚说明第二阶段已经完成了什么、当前主入口是什么、哪些能力还在后续阶段。
+- 本次修复方式：补“第二阶段完成态”和“当前边界”说明，明确 `/dashboard` / `/sessions` / `/artifacts` / `/monitor` 属于真数据页，`relay-hub sync` 是当前已落地 CLI 能力，Relay/Analytics 仍属后续范围。
+
+## 第三阶段 Relay 真实编排闭环
+
+- [x] 扩展 `packages/core`：补 `RelayJobSummary` / `RelayTimelineEvent`、`relay_jobs` / `relay_steps` / `handoff_packets` 三表与 `RelayService`
+- [x] 扩展 `packages/cli`：补 `relay-hub ls` / `sessions` / `inspect` / `relay new` / `relay next` / `relay show`
+- [x] 扩展 `packages/web`：`/api/relay`、`/api/relay/[jobId]` 与 `/relay` 页面切换到真实数据
+- [x] 新增 `pnpm verify:phase3`，并更新 README / `docs/ai-hub-unified.md`
+
+备注：
+- 范围：第三阶段按“人工驱动、系统留痕”的轻编排实现，不自动调用外部 runtime 执行任务；Web 当前只读，Relay 写操作全部走 CLI。
+- 当前交付：Relay 状态机、HandoffPacket 持久化、Relay 页面主从详情、CLI 接力命令、第三阶段验收脚本均已落地。
+- 当前边界：`/analytics` 仍为 mock，统一聊天与多模型对比仍在后续阶段。
