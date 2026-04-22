@@ -85,3 +85,39 @@ L5 Web（依赖 L3/L4）
 L6 验收
 └─ phase2-verify         (依赖 L5 全部)
 ```
+
+---
+
+## Phase 3 概览
+
+第三阶段以 **Relay 真实编排闭环** 为单主线，对应总表行 `phase3-relay-real-closure`；在第二阶段「真实数据 + SQLite + Web 真读」基线之上，把 `/relay` 与 CLI 从规划推进为**可跑通的轻编排**（人工驱动、系统留痕、Web 只读写入走 CLI）。
+
+### Phase 3 依赖与建议实现顺序
+
+```
+L1 数据与模型（可先并行梳理）
+├─ relay_jobs / relay_steps / handoff_packets 三表
+└─ RelayJobSummary / RelayTimelineEvent / HandoffPacket 等模型
+
+L2 服务层
+└─ RelayService：创建 / 列表 / 详情 / 推进、时间线与 HandoffPacket 生成
+
+L3 CLI
+└─ relay-hub ls / sessions / inspect、relay new | next | show
+
+L4 Web（只读，依赖 L2）
+├─ /api/relay、/api/relay/[jobId]
+└─ /relay 主从详情页
+
+L5 验收与文档
+├─ pnpm verify:phase3（临时 DB：sync → relay 闭环 → Web/API 抽检）
+└─ README、docs/ai-hub-unified.md、tasks.md、本任务板与报告回填
+```
+
+### 验收与边界
+
+| 项 | 说明 |
+|---|---|
+| 自动验收 | `pnpm verify:phase3` |
+| 写入路径 | 仅 CLI；Web 不承接 Relay 写操作 |
+| 非本阶段 | `/analytics` 等仍为 mock；多模型对比/网页端推进 Relay 等见 README「当前边界」 |
