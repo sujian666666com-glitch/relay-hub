@@ -21,16 +21,26 @@ const apiChecks = [
   {
     path: "/api/sessions",
     validate(payload) {
-      return Array.isArray(payload);
+      return Array.isArray(payload) && payload.every((item) => (
+        item
+        && isParsableDate(item.startedAt)
+        && isParsableDate(item.lastActiveAt)
+        && isParsableDate(item.sourceMtime)
+      ));
     },
-    errorMessage: "应返回 session 数组",
+    errorMessage: "应返回 session 数组，且时间字段必须可解析",
   },
   {
     path: "/api/artifacts",
     validate(payload) {
-      return Array.isArray(payload);
+      return Array.isArray(payload) && payload.every((item) => (
+        item
+        && isParsableDate(item.createdAt)
+        && isParsableDate(item.mtime)
+        && (item.lastUsedAt === undefined || isParsableDate(item.lastUsedAt))
+      ));
     },
-    errorMessage: "应返回 artifact 数组",
+    errorMessage: "应返回 artifact 数组，且时间字段必须可解析",
   },
   {
     path: "/api/monitor",
@@ -42,9 +52,18 @@ const apiChecks = [
   {
     path: "/api/relay",
     validate(payload) {
-      return Array.isArray(payload);
+      return Array.isArray(payload) && payload.every((item) => (
+        item
+        && typeof item.jobId === "string"
+        && typeof item.goal === "string"
+        && typeof item.status === "string"
+        && isParsableDate(item.createdAt)
+        && isParsableDate(item.updatedAt)
+        && typeof item.totalSteps === "number"
+        && typeof item.completedSteps === "number"
+      ));
     },
-    errorMessage: "应返回 relay job 数组",
+    errorMessage: "应返回 relay job summary 数组，且时间字段必须可解析",
   },
   {
     path: "/api/analytics",
@@ -55,8 +74,12 @@ const apiChecks = [
   },
 ];
 
+function isParsableDate(value) {
+  return typeof value === "string" && !Number.isNaN(Date.parse(value));
+}
+
 async function fetchText(path) {
-  const response = await fetch(new URL(path, baseUrl));
+  const response = await fetchWithRetry(path);
   if (!response.ok) {
     throw new Error(`${path} 返回 ${response.status}`);
   }
@@ -65,12 +88,30 @@ async function fetchText(path) {
 }
 
 async function fetchJson(path) {
-  const response = await fetch(new URL(path, baseUrl));
+  const response = await fetchWithRetry(path);
   if (!response.ok) {
     throw new Error(`${path} 返回 ${response.status}`);
   }
 
   return response.json();
+}
+
+async function fetchWithRetry(path, attempts = 3) {
+  let lastResponse;
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const response = await fetch(new URL(path, baseUrl));
+    lastResponse = response;
+    if (response.ok) {
+      return response;
+    }
+
+    if (attempt < attempts) {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+  }
+
+  return lastResponse;
 }
 
 async function runPageChecks() {

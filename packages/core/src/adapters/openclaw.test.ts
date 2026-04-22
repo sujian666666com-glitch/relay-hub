@@ -112,6 +112,56 @@ test("openclawAdapter.listSessions 合并重复 sessionId，避免写库主键�
   }
 });
 
+test("openclawAdapter.listSessions 过滤汇总/配置文件和 deleted/reset 残留", async () => {
+  const dir = tmp();
+  const tasksDir = path.join(dir, "tasks");
+  const agentsSessionDir = path.join(dir, "agents", "main", "sessions");
+  const agentsConfigDir = path.join(dir, "agents", "main", "agent");
+  const flowsDir = path.join(dir, "flows");
+  fs.mkdirSync(tasksDir, { recursive: true });
+  fs.mkdirSync(agentsSessionDir, { recursive: true });
+  fs.mkdirSync(agentsConfigDir, { recursive: true });
+  fs.mkdirSync(flowsDir, { recursive: true });
+
+  fs.writeFileSync(
+    path.join(tasksDir, "task-001.json"),
+    JSON.stringify({
+      id: "task-001",
+      title: "real task session",
+      cwd: "/tmp/task",
+      startedAt: "2026-04-22T01:00:00.000Z",
+      lastActiveAt: "2026-04-22T02:00:00.000Z",
+    }),
+  );
+  fs.writeFileSync(path.join(agentsSessionDir, "sessions.json"), JSON.stringify({ items: [] }));
+  fs.writeFileSync(path.join(agentsConfigDir, "auth-profiles.json"), JSON.stringify({ active: "default" }));
+  fs.writeFileSync(path.join(agentsConfigDir, "models.json"), JSON.stringify({ defaultModel: "qwen" }));
+  fs.writeFileSync(
+    path.join(agentsSessionDir, "old.json.deleted.2026-04-22T03-10-00.885Z"),
+    JSON.stringify({ id: "deleted-001", title: "deleted session" }),
+  );
+  fs.writeFileSync(
+    path.join(flowsDir, "old-flow.json.reset.2026-04-22T03-10-00.885Z"),
+    JSON.stringify({ id: "reset-001", title: "reset flow session" }),
+  );
+
+  const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
+  process.env.RELAY_HUB_OPENCLAW_HOME = dir;
+
+  try {
+    const sessions = await openclawAdapter.listSessions();
+    assert.deepEqual(sessions.map((session) => session.sessionId), ["task-001"]);
+    assert.equal(sessions[0]?.title, "real task session");
+  } finally {
+    if (previousHome === undefined) {
+      delete process.env.RELAY_HUB_OPENCLAW_HOME;
+    } else {
+      process.env.RELAY_HUB_OPENCLAW_HOME = previousHome;
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("openclawAdapter.listArtifacts 读取 skills、tasks、flows、agents 产物", async () => {
   const previousHome = process.env.RELAY_HUB_OPENCLAW_HOME;
   process.env.RELAY_HUB_OPENCLAW_HOME = fixtureRoot;

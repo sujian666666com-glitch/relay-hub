@@ -1,7 +1,7 @@
 "use client";
 
-import type { SessionSummary } from "@relay-hub/core";
 import { useI18n } from "@/i18n/provider";
+import { formatOptionalDateTime, type SessionListItem } from "@/lib/api-models";
 
 function truncateString(str: string, maxLength: number): string {
   if (str.length <= maxLength) return str;
@@ -16,17 +16,8 @@ function truncatePath(path: string, maxLength: number = 40): string {
   return truncateString(path, maxLength);
 }
 
-export function SessionsPageContent({ sessions }: { sessions: SessionSummary[] }) {
+export function SessionsPageContent({ sessions }: { sessions: SessionListItem[] }) {
   const { t, locale } = useI18n();
-
-  const formatDateTime = (date: Date): string => {
-    return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
-  };
 
   return (
     <div className="container">
@@ -64,8 +55,8 @@ export function SessionsPageContent({ sessions }: { sessions: SessionSummary[] }
                 <td style={{ fontFamily: "monospace", fontSize: "0.875rem", color: "var(--text-secondary)" }}>
                   {truncatePath(session.projectPath)}
                 </td>
-                <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatDateTime(session.startedAt)}</td>
-                <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatDateTime(session.lastActiveAt)}</td>
+                <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatOptionalDateTime(session.startedAt, locale, t.common.noSession)}</td>
+                <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatOptionalDateTime(session.lastActiveAt, locale, t.common.noSession)}</td>
                 <td style={{ textAlign: "center", fontFamily: "monospace" }}>{session.messageCount}</td>
                 <td>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.25rem" }}>

@@ -7,6 +7,8 @@ import { createFilesystemRuntimeAdapter } from "./shared";
 
 const OPENCLAW_HOME_ENV = "RELAY_HUB_OPENCLAW_HOME";
 const OPENCLAW_DIRECTORY = ".openclaw";
+const IGNORED_SESSION_BASENAMES = new Set(["sessions.json", "auth-profiles.json", "models.json"]);
+const IGNORED_SESSION_PATH_MARKERS = [".deleted.", ".reset."];
 
 const baseAdapter = createFilesystemRuntimeAdapter({
   runtimeId: "openclaw",
@@ -59,7 +61,35 @@ async function collectFiles(rootPath: string): Promise<string[]> {
   }
 }
 
+function parseDateOrFallback(value: unknown, fallback: Date): Date {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value;
+  }
+
+  if (typeof value === "string") {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+  }
+
+  return fallback;
+}
+
+function shouldIgnoreSessionFile(filePath: string): boolean {
+  const basename = path.basename(filePath).toLowerCase();
+  if (IGNORED_SESSION_BASENAMES.has(basename)) {
+    return true;
+  }
+
+  return IGNORED_SESSION_PATH_MARKERS.some((marker) => basename.includes(marker));
+}
+
 async function parseSessionFile(filePath: string): Promise<SessionSummary | null> {
+  if (shouldIgnoreSessionFile(filePath)) {
+    return null;
+  }
+
   try {
     const raw = await readFile(filePath, "utf8");
     const parsed = JSON.parse(raw) as Record<string, unknown>;
@@ -68,12 +98,9 @@ async function parseSessionFile(filePath: string): Promise<SessionSummary | null
     const sessionId = typeof parsed.id === "string" ? parsed.id : path.basename(filePath, path.extname(filePath));
     const title = typeof parsed.title === "string" ? parsed.title : sessionId;
     const cwd = typeof parsed.cwd === "string" ? parsed.cwd : "";
-    const startedAt = parsed.startedAt instanceof Date || typeof parsed.startedAt === "string"
-      ? new Date(parsed.startedAt)
-      : fileStat.birthtimeMs > 0 ? fileStat.birthtime : fileStat.mtime;
-    const lastActiveAt = parsed.lastActiveAt instanceof Date || typeof parsed.lastActiveAt === "string"
-      ? new Date(parsed.lastActiveAt)
-      : fileStat.mtime;
+    const startedAtFallback = fileStat.birthtimeMs > 0 ? fileStat.birthtime : fileStat.mtime;
+    const startedAt = parseDateOrFallback(parsed.startedAt, startedAtFallback);
+    const lastActiveAt = parseDateOrFallback(parsed.lastActiveAt, fileStat.mtime);
 
     return {
       sourceRuntime: "openclaw",

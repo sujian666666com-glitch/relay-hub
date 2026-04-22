@@ -3,12 +3,16 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SessionsPageContent } from "@/components/sessions-page-content";
-import type { SessionSummary } from "@relay-hub/core";
+import {
+  mapSessionSummaryFromApi,
+  type SessionListItem,
+  type SessionSummaryResponse,
+} from "@/lib/api-models";
 
 function SessionsPageContentWrapper() {
   const searchParams = useSearchParams();
   const runtime = searchParams.get("runtime");
-  const [sessions, setSessions] = useState<SessionSummary[]>([]);
+  const [sessions, setSessions] = useState<SessionListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,8 +27,8 @@ function SessionsPageContentWrapper() {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
-        const data = await response.json();
-        setSessions(data);
+        const data = await response.json() as SessionSummaryResponse[];
+        setSessions(data.map(mapSessionSummaryFromApi));
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to fetch sessions");
       } finally {

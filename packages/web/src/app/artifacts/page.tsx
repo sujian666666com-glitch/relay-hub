@@ -3,11 +3,15 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArtifactsPageContent } from "@/components/artifacts-page-content";
-import type { ArtifactRef } from "@relay-hub/core";
+import {
+  mapArtifactRefFromApi,
+  type ArtifactListItem,
+  type ArtifactRefResponse,
+} from "@/lib/api-models";
 
 function ArtifactsPageContentWrapper() {
   const searchParams = useSearchParams();
-  const [artifacts, setArtifacts] = useState<ArtifactRef[]>([]);
+  const [artifacts, setArtifacts] = useState<ArtifactListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,8 +33,8 @@ function ArtifactsPageContentWrapper() {
           throw new Error(`Failed to fetch artifacts: ${response.statusText}`);
         }
 
-        const data = await response.json();
-        setArtifacts(data);
+        const data = await response.json() as ArtifactRefResponse[];
+        setArtifacts(data.map(mapArtifactRefFromApi));
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unknown error");
       } finally {

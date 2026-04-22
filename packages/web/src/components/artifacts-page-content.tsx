@@ -1,7 +1,7 @@
 "use client";
 
-import type { ArtifactRef } from "@relay-hub/core";
 import { useI18n } from "@/i18n/provider";
+import { formatOptionalDateTime, type ArtifactListItem } from "@/lib/api-models";
 
 function truncateString(str: string, maxLength: number): string {
   if (str.length <= maxLength) return str;
@@ -36,17 +36,11 @@ function getTypeColor(type: string): { bg: string; color: string } {
 }
 
 interface ArtifactsPageContentProps {
-  artifacts: ArtifactRef[];
+  artifacts: ArtifactListItem[];
 }
 
 export function ArtifactsPageContent({ artifacts }: ArtifactsPageContentProps) {
   const { t, locale } = useI18n();
-  const formatDateTime = (date: Date): string => new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
 
   return (
     <div className="container">
@@ -66,7 +60,7 @@ export function ArtifactsPageContent({ artifacts }: ArtifactsPageContentProps) {
             </tr>
           </thead>
           <tbody>
-            {artifacts.map((artifact: ArtifactRef) => {
+            {artifacts.map((artifact) => {
               const typeColor = getTypeColor(artifact.kind);
               return (
                 <tr key={artifact.path}>
@@ -76,8 +70,8 @@ export function ArtifactsPageContent({ artifacts }: ArtifactsPageContentProps) {
                   <td style={{ color: "var(--text-secondary)", maxWidth: "300px", overflow: "hidden", textOverflow: "ellipsis" }}>{artifact.description}</td>
                   <td style={{ fontFamily: "monospace", fontSize: "0.875rem", color: "var(--text-secondary)" }}>{truncatePath(artifact.path)}</td>
                   <td style={{ fontFamily: "monospace", fontSize: "0.875rem", color: "var(--text-secondary)" }}>{artifact.relatedSessionId ? `${truncateString(artifact.relatedSessionId, 8)}...` : t.common.noSession}</td>
-                  <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatDateTime(artifact.createdAt)}</td>
-                  <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{artifact.lastUsedAt ? formatDateTime(artifact.lastUsedAt) : t.common.noSession}</td>
+                  <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatOptionalDateTime(artifact.createdAt, locale, t.common.noSession)}</td>
+                  <td style={{ color: "var(--text-secondary)", whiteSpace: "nowrap" }}>{formatOptionalDateTime(artifact.lastUsedAt, locale, t.common.noSession)}</td>
                 </tr>
               );
             })}

@@ -210,6 +210,9 @@ async function main() {
     throw new Error(`artifacts 仅覆盖 ${stats.artifacts.runtimes} 个 runtime，期望至少 2 个`);
   }
 
+  await runCommand("node", ["--import", "tsx", "--test", "packages/web/src/lib/api-models.test.ts"]);
+  console.log("Web 日期 mapper 测试通过");
+
   const { child } = await startDevServer();
   try {
     await runCommand("node", ["scripts/check-web-smoke.mjs", baseUrl]);
