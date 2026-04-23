@@ -1,70 +1,85 @@
 # Relay Hub
 
-本地 AI 工具统一管理、观测与编排平台。当前仓库采用 `pnpm + Turborepo` monorepo，包含 `core`、`web`、`cli` 三个包，面向单用户、本机运行场景，统一管理 `Claude`、`Codex`、`OpenClaw`、`Hermes` 四类 Runtime。**当前第三阶段已经完成**，主线能力是“真实数据采集 + SQLite 增量索引 + 实时监控 + Relay 编排闭环 + Web 真数据控制台 + 自动验收”。
+Relay Hub 是一个面向本机 AI 工作流的统一管理、观测与编排平台。仓库采用 `pnpm + Turborepo` monorepo，包含 `core`、`web`、`cli` 三个包，用来把 `Claude`、`Codex`、`OpenClaw`、`Hermes` 这些分散运行的 Runtime 收拢到同一个控制面。
 
-## 第三阶段完成态
+> 它不是新的聊天产品，而是“多 AI runtime 的本地控制台 + 数据底座 + Relay 编排层”。
 
-- 状态：第二阶段、第三阶段均已完成，并分别通过 `pnpm verify:phase2` / `pnpm verify:phase3`
-- 当前主入口：`relay-hub sync`、`relay-hub ls`、`relay-hub sessions`、`relay-hub inspect <runtime>`、`relay-hub relay *`
-- 当前真数据页面：`/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay`
-- 当前数据库：`~/.relay-hub/relay-hub.db`
-- 当前阶段目标外：Analytics 真数据化、统一聊天、多模型对比
+## 一眼看懂
 
-## 这是什么
+- 统一发现 4 类 Runtime 的安装状态、运行状态和最近活跃信息
+- 统一采集 sessions / artifacts / monitor events，并增量写入本地 SQLite
+- 统一通过 Web 控制台查看 `/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay`
+- 统一通过 CLI 执行 `sync`、`inspect`、`relay` 等命令，并用验收脚本验证真实链路
 
-Relay Hub 不是一个新的 AI 聊天产品，而是一个面向本机工作流的“统一控制层”。
+## 它解决什么问题
 
-它的目标是把你本机上多个 AI 编码助手和 agent runtime 拉到同一个观察面里，让你能在一个地方看清：
+当你本机同时跑多个 AI 工具时，常见问题通常不是“能力不够”，而是“能力分散且难验证”：
 
-- 哪些 Runtime 已安装、在线还是离线
-- 最近有哪些会话、任务、资产和运行事件
-- 不同工具的数据如何用统一模型组织起来
-- 后续是否能进一步做任务接力、自动编排和分析
+- 会话记录散落在不同目录和不同文件格式里
+- prompt、skill、flow、agent、log 等资产没有统一入口
+- 某个 Runtime 当前在线还是离线，经常要靠人工翻目录、查进程、读日志
+- 想做跨工具排障、比对和任务接力时，没有统一模型和统一存储
 
-如果把 `Claude Code`、`Codex`、`OpenClaw`、`Hermes` 看作多个分散运行的 worker，那么 Relay Hub 做的事情就是：
+Relay Hub 当前阶段解决的，就是把这些碎片信息收拢成一套可查询、可验证、可继续扩展的本地底座。
 
-- 统一采集
-- 统一索引
-- 统一观测
-- 为后续统一编排留接口
+## 项目全景
 
-## 有什么用
+<p align="center">
+  <img src="./docs/readme图片/relay-hub-local-architecture.png" alt="Relay Hub 本地架构图" width="100%" />
+</p>
+<p align="center"><em>Web 控制台、CLI 编排器、Core 统一模型、本机 Runtime 与 SQLite 数据底座在本地形成闭环。</em></p>
 
-当你本机同时跑多个 AI 工具时，常见问题不是“没有能力”，而是“能力太分散”：
+这张图对应三个关键判断：
 
-- 会话记录散落在不同目录、不同文件格式里
-- 资产（prompt、skill、flow、agent、log）没有统一入口
-- 某个 runtime 是否在线、最近有没有变化，要靠人手动翻目录或进程
-- 想做跨工具排查、比对和后续接力时，没有统一的数据底座
+- `packages/core` 是统一核心层，负责领域模型、Adapter、Collector、RelayService 与 SQLite 落盘
+- `packages/web` 负责真数据查看和实时订阅；`packages/cli` 负责同步、巡检与 Relay 推进
+- 图中 `/api/analytics` 仍代表当前 mock 边界；监控相关能力当前以 `/api/monitor/events` 与 `/api/monitor/stream` 为主
 
-Relay Hub 当前阶段解决的就是这些基础问题：
+## Agent 协作方式
 
-- 把 4 类 Runtime 的 sessions / artifacts 收敛到统一模型
-- 把数据写进本地 SQLite，支持增量同步
-- 提供 Web 控制台直接查看 `/sessions`、`/artifacts`、`/monitor`、`/relay`
-- 提供 CLI 接力命令和 `pnpm verify:phase2` / `pnpm verify:phase3` 这类可执行入口，方便验证真实链路
+<p align="center">
+  <img src="./docs/readme图片/agent-collaboration-flow.png" alt="Agent 协作流程图" width="100%" />
+</p>
+<p align="center"><em>仓库内所有会进入版本控制的改动，都要先经过任务登记、接单推进、报告回填和积分板同步。</em></p>
 
-换句话说，它现在最主要的价值是：
+如果你把 Relay Hub 当成一个多 Agent 持续推进的项目，这张图表达的是当前仓库的强制协作约束：
 
-- 帮你把“本机多个 AI runtime 的碎片信息”整理成一套可查询、可验证、可继续扩展的本地操作系统底座
+- 改任何 repo-tracked 文件前，都要先在 `agent-tasks/tasks/` 建详情，再在 `agent-tasks/TASKS.md` 登记
+- 接单后必须把状态切到 `推进中`，完成后同步回填 `Time`、`Report Path`、`Condition`
+- 每次有实质改动，都要在 `reports/<Agent>/` 下落一份实施报告，并同步 `SCOREBOARD.md`
+
+## Relay 生命周期
+
+<p align="center">
+  <img src="./docs/readme图片/relay-job-lifecycle-sequence.png" alt="Relay Job 生命周期时序图" width="100%" />
+</p>
+<p align="center"><em>Relay 通过 CLI 发起、RelayService 编排、SQLite 留痕、Web 只读展示，形成可追踪的任务接力链路。</em></p>
+
+这张图对应当前第三阶段已经交付的 Relay 闭环：
+
+- `relay new` 创建 job、steps 和首个 handoff packet
+- `relay next <jobId>` 逐步推进当前 step，把输出写回数据库并生成下一跳 packet
+- Web 页面只负责读取 `/api/relay` 与 `/api/relay/[jobId]` 的真数据，不直接承担写操作
 
 ## 适合谁
 
 这个项目更适合下面这类用户：
 
 - 本机长期同时使用多个 AI 编码工具的人
-- 想把 agent / prompt / skill / flow 这些资产统一管理的人
-- 需要对本机 AI runtime 做观测、排障和验收的人
-- 后续想继续做任务接力、自动编排、统一分析的人
+- 想把 agent / prompt / skill / flow 等资产统一管理的人
+- 需要对本机 AI Runtime 做观测、排障和验收的人
+- 后续还想继续做任务接力、自动编排和统一分析的人
 
-如果你只是单独使用某一个 AI 聊天工具，而不关心本地 runtime、资产索引或跨工具协同，那 Relay Hub 当前阶段可能不是你的主要入口。
+如果你只是单独使用某一个 AI 聊天工具，而不关心本地 Runtime、资产索引或跨工具协同，那 Relay Hub 当前阶段可能不是你的主要入口。
 
-## 当前状态
+## 当前完成态
 
-- 第二阶段与第三阶段已经完成，当前基线以“真实会话/资产索引 + SQLite 持久化 + 实时监控 + Relay 编排闭环 + Web 真数据页 + 自动验收” 为主
-- Web 当前 UI 基线仍是纯 CSS：`globals.css` + CSS Variables + 自定义组件，不以 Tailwind / shadcn 为当前必备依赖
-- 前端默认开发地址是 `http://localhost:8888`
-- 当前本地索引数据库默认落在 `~/.relay-hub/relay-hub.db`
+- 第二阶段与第三阶段已经完成，并分别通过 `pnpm verify:phase2` / `pnpm verify:phase3`
+- 当前主入口：`relay-hub sync`、`relay-hub ls`、`relay-hub sessions`、`relay-hub inspect <runtime>`、`relay-hub relay *`
+- 当前真数据页面：`/dashboard`、`/sessions`、`/artifacts`、`/monitor`、`/relay`
+- 当前数据库：`~/.relay-hub/relay-hub.db`
+- Web 当前 UI 基线仍是纯 CSS：`globals.css` + CSS Variables + 自定义组件
+- 当前阶段目标外：Analytics 真数据化、统一聊天、多模型对比
 
 ## 当前已交付
 
