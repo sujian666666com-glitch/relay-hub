@@ -5,6 +5,9 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import type { RelayDatabase } from "../db";
 import type { RuntimeId, RuntimeStatus } from "../models";
+import { Logger } from "../utils/logger";
+
+const monitorLogger = Logger.create({ service: "monitor" });
 
 const execFileAsync = promisify(execFile);
 const HOME_DIR = homedir();
@@ -231,7 +234,12 @@ export async function watch(options: WatchOptions): Promise<void> {
             occurred_at: new Date().toISOString(),
           });
         } catch (error) {
-          console.error(`Failed to write status_change event for ${result.runtimeId}:`, error);
+          monitorLogger.error("Failed to write status_change event", {
+            runtime: result.runtimeId,
+            operation: "insert_status_change_event",
+            result: "failure",
+            metadata: { error: error instanceof Error ? error.message : String(error) },
+          });
         }
 
         // Call onChange callback if provided

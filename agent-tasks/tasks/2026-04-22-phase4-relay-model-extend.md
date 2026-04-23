@@ -1,13 +1,13 @@
 # [L2/基础] 扩展 Relay 模型：retry/timeout/idempotency/failure_type
 
 **Task**: `phase4-relay-model-extend`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 10:00 +0800`
+**Completed At**: `2026-04-23 11:30 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -59,13 +59,19 @@
 
 ## Result
 
--
+- `RelayStep` 新增 retry/timeout/idempotency/failure/approval 字段全部为 optional。
+- `RelayJob` 新增 `resumedFromStepId` / `replayOf`。
+- `HandoffPacket` 新增 `deliveryStatus` / `deliveredAt` / `acknowledgedAt`。
+- `RELAY_JOB_STATUSES` 新增 `waiting_for_retry` / `waiting_for_human`；`RELAY_STEP_STATUSES` 新增 `retrying` / `timed_out` / `cancelled`。
+- `FAILURE_TYPES` / `FailureType` / `RetryPolicy` / `HandoffPacketDeliveryStatus` 已定义并从 `models/index.ts` 导出。
+- 同步修复 `relay.service.ts` 中 `typeOrder` 与 `web/status-badge.tsx`、`web/i18n/translations.ts` 以适配新枚举。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅ (3/3)
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/models/contracts.test.ts` ✅ 10/10
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-relay-model-extend.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-model-extend.md)

@@ -1,13 +1,13 @@
 # [L2/基础] SQLite approval_requests 审批表
 
 **Task**: `phase4-approval-schema`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 12:00 +0800`
+**Completed At**: `2026-04-23 14:00 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -66,13 +66,16 @@
 
 ## Result
 
--
+- `approval_requests` 表与 2 个索引落地；`relay_steps.requires_approval` / `approval_id` 随 schema-migrate 一同补齐。
+- `RelayDatabase` 新增 `insert/update/get/list/getPendingApprovals` 5 个方法。
+- `db/index.ts` 导出 `ApprovalRequestRow`。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/db/phase4.test.ts` ✅（含 approval pending → approved、按 jobId / status 过滤）
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-approval-schema.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-approval-schema.md)

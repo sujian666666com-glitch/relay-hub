@@ -1,13 +1,13 @@
 # [L2/核心] 结构化日志层
 
 **Task**: `phase4-structured-logs`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 12:00 +0800`
+**Completed At**: `2026-04-23 14:00 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -66,13 +66,16 @@
 
 ## Result
 
--
+- 新增 `packages/core/src/utils/logger.ts`：`Logger.create / .child / .info|warn|error|debug`、`setLogSink` / `setLogLevel`。
+- `monitor.ts` 唯一 `console.error` 已替换为 `monitorLogger.error` 并携带 `runtime` / `operation` / `result` / `metadata`。
+- `core/src/index.ts` 导出 `./utils/logger`。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/utils/logger.test.ts` ✅ 4/4
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-structured-logs.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-structured-logs.md)

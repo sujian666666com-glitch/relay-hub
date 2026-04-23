@@ -24,6 +24,8 @@ export interface CreateRelayJobInput {
   constraints?: string[];
   filesOrPaths?: string[];
   operatorNote?: string;
+  /** 与 route 同长度，可选；标记每一步是否需要人工审批。 */
+  stepRequiresApproval?: boolean[];
 }
 
 export interface AdvanceRelayJobInput {
@@ -148,6 +150,10 @@ function buildTimeline(jobRow: RelayJobRow, steps: RelayStep[], packetRows: Map<
     packet_generated: 2,
     step_completed: 3,
     job_completed: 4,
+    approval_requested: 5,
+    approval_approved: 6,
+    approval_rejected: 7,
+    approval_edited: 8,
   };
 
   return events.sort((left, right) => {
@@ -204,8 +210,11 @@ export class RelayService {
         status: "in_progress",
         created_at: createdAt,
         updated_at: createdAt,
+        resumed_from_step_id: null,
+        replay_of: null,
       });
 
+      const stepApprovalFlags = input.stepRequiresApproval ?? [];
       for (let index = 0; index < input.stepOutputs.length; index += 1) {
         const stepId = crypto.randomUUID();
         const isFirstStep = index === 0;
@@ -223,6 +232,17 @@ export class RelayService {
           artifact_paths_json: "[]",
           related_session_ids_json: "[]",
           operator_note: isFirstStep ? input.operatorNote ?? null : null,
+          retry_max: 0,
+          retry_backoff_ms: 1000,
+          retry_attempt: 0,
+          timeout_ms: null,
+          idempotency_key: null,
+          cancelled_at: null,
+          failure_type: null,
+          error_code: null,
+          error_message: null,
+          requires_approval: stepApprovalFlags[index] ? 1 : 0,
+          approval_id: null,
         });
 
         if (isFirstStep) {
@@ -242,6 +262,9 @@ export class RelayService {
             packet_json: JSON.stringify(packet),
             created_at: createdAt,
             updated_at: createdAt,
+            delivery_status: "pending",
+            delivered_at: null,
+            acknowledged_at: null,
           });
         }
       }
@@ -375,6 +398,9 @@ export class RelayService {
           packet_json: JSON.stringify(nextPacket),
           created_at: timestamp,
           updated_at: timestamp,
+          delivery_status: "pending",
+          delivered_at: null,
+          acknowledged_at: null,
         });
 
         this.db.updateRelayJob({
@@ -411,6 +437,17 @@ export class RelayService {
       operatorNote: row.operator_note ?? undefined,
       startedAt: row.started_at ? new Date(row.started_at) : undefined,
       finishedAt: row.finished_at ? new Date(row.finished_at) : undefined,
+      retryPolicy: row.retry_max > 0 || row.retry_attempt > 0
+        ? { maxRetries: row.retry_max, backoffMs: row.retry_backoff_ms, currentAttempt: row.retry_attempt }
+        : undefined,
+      timeoutMs: row.timeout_ms ?? undefined,
+      idempotencyKey: row.idempotency_key ?? undefined,
+      cancelledAt: row.cancelled_at ? new Date(row.cancelled_at) : undefined,
+      failureType: (row.failure_type ?? undefined) as RelayStep["failureType"],
+      errorCode: row.error_code ?? undefined,
+      errorMessage: row.error_message ?? undefined,
+      requiresApproval: row.requires_approval === 1 ? true : undefined,
+      approvalId: row.approval_id ?? undefined,
     };
   }
 }

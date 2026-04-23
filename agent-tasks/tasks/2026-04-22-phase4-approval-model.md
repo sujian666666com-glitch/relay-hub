@@ -1,13 +1,13 @@
 # [L2/基础] 审批模型与状态扩展
 
 **Task**: `phase4-approval-model`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 10:00 +0800`
+**Completed At**: `2026-04-23 11:30 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -65,13 +65,19 @@
 
 ## Result
 
--
+- 新增 `packages/core/src/models/approval.ts`：`APPROVAL_STATUSES` / `ApprovalStatus` / `ApprovalRequest` / `FeedbackPacket`。
+- `RelayJobStatus` 含 `waiting_for_human`；`RELAY_TIMELINE_EVENT_TYPES` 含 4 个 `approval_*` 事件。
+- `RelayStep` 新增 `requiresApproval?` / `approvalId?`。
+- `CreateRelayJobInput` 新增 `stepRequiresApproval?: boolean[]`（与 `route` 同长并行数组，仅类型层，不变动服务逻辑）。
+- `models/index.ts` 已导出 `./approval`。
+- 同步补齐 web `status-badge` 与 i18n 以覆盖 `waiting_for_human` 等新状态。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/models/contracts.test.ts` ✅ 10/10（含 ApprovalRequest / FeedbackPacket / APPROVAL_STATUSES 契约测试）
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-approval-model.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-approval-model.md)

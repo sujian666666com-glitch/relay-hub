@@ -1,13 +1,13 @@
 # [L2/基础] SQLite Schema 迁移：relay_steps 新增 retry/timeout 列
 
 **Task**: `phase4-relay-schema-migrate`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 12:00 +0800`
+**Completed At**: `2026-04-23 14:00 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -62,13 +62,16 @@
 
 ## Result
 
--
+- `relay_jobs` / `relay_steps` / `handoff_packets` 三表完成 Phase 4 所有新列；new DB 走 CREATE TABLE，legacy DB 走 `runPhase4Migrations` 的 ALTER TABLE ADD COLUMN。
+- `RelayDatabase` 新增 `updateHandoffPacketDelivery`；`insert/update` 系列 prepared statement 同步扩展。
+- `RelayService` 三个写入点补齐新列默认值；`mapRelayStep` 映射新字段。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/db/{database,phase4}.test.ts` ✅ 11/11
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md)

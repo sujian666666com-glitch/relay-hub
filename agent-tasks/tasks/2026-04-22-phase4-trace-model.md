@@ -1,13 +1,13 @@
 # [L2/基础] TraceContext 模型与 trace_id/span_id 生成
 
 **Task**: `phase4-trace-model`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 10:00 +0800`
+**Completed At**: `2026-04-23 11:30 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -60,13 +60,16 @@
 
 ## Result
 
--
+- 新增 `packages/core/src/models/trace.ts`，包含 `TraceContext` / `SpanEvent` 接口、`generateTraceId` / `generateSpanId`、`createSpan` 工厂函数、`SpanBuilder` 链式类以及 `startSpan` 便捷入口。
+- `models/index.ts` 已导出 `./trace`。
+- ID 格式遵循 W3C Trace Context：trace_id 32 hex chars / span_id 16 hex chars。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/models/contracts.test.ts` ✅ 10/10（含 trace ID 正则 + SpanBuilder 链式调用契约测试）
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-trace-model.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-trace-model.md)

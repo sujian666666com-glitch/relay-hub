@@ -1,13 +1,13 @@
 # [L2/基础] 定义失败类型分层与错误码体系
 
 **Task**: `phase4-failure-classification`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 12:00 +0800`
+**Completed At**: `2026-04-23 14:00 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -53,13 +53,16 @@
 
 ## Result
 
--
+- 新增 `packages/core/src/models/errors.ts`：`FAILURE_STRATEGIES`、`isValidErrorCode`、`RelayError`、`ERROR_CODES`。
+- `RelayError.toJSON/fromJSON` 对称序列化，错误码格式 `RH-CATEGORY-NUMBER`。
+- `models/index.ts` 导出。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/models/errors.test.ts` ✅ 5/5
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-failure-classification.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-failure-classification.md)

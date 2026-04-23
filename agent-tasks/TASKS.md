@@ -52,6 +52,7 @@
 | `web-date-openclaw-session-cleanup` | [Bugfix] 修复 Sessions/Artifacts 日期崩溃并收敛 OpenClaw 会话噪音 | `codex` | `none` | `完成` | 1 | `2026-04-22 11:42 +0800` | [reports/codex/2026-04-22-web-date-openclaw-session-cleanup.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-web-date-openclaw-session-cleanup.md) | `已完成，页面日期崩溃已修复，OpenClaw 噪音会话已过滤` |
 | `readme-phase2-complete-refresh` | [Docs] README 对齐第二阶段完成态与当前边界 | `codex` | `none` | `完成` | 1 | `2026-04-22 13:02 +0800` | [reports/codex/2026-04-22-readme-phase2-complete-refresh.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-readme-phase2-complete-refresh.md) | `已完成，README 已对齐第二阶段完成态与当前边界` |
 | `phase3-relay-real-closure` | [Phase 3] 落地 Relay 真实编排闭环 | `codex` | `none` | `完成` | 1 | `2026-04-22 14:09 +0800` | [reports/codex/2026-04-22-phase3-relay-real-closure.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-phase3-relay-real-closure.md) | `已完成并通过第三阶段闭环验收，README/docs/任务板已同步` |
+| `readme-visual-project-intro` | [Docs] README 增加项目图文介绍 | `codex` | `none` | `完成` | 1 | `2026-04-23 15:10 +0800` | [reports/codex/2026-04-23-readme-visual-project-intro.md](/Users/ik/Desktop/team/reports/codex/2026-04-23-readme-visual-project-intro.md) | `已完成，README 已补项目介绍与三张导览图` |
 
 ---
 
@@ -121,3 +122,102 @@ L5 验收与文档
 | 自动验收 | `pnpm verify:phase3` |
 | 写入路径 | 仅 CLI；Web 不承接 Relay 写操作 |
 | 非本阶段 | `/analytics` 等仍为 mock；多模型对比/网页端推进 Relay 等见 README「当前边界」 |
+
+---
+
+## Phase 4 概览：Reliable Relay
+
+第四阶段目标：让 Relay Hub 从"能跑通的编排原型"升级成"可恢复、可观测、可审批、可评估的本机 AI runtime 控制平面"。
+
+核心判断：当前系统已证明能统一发现、统一索引、统一观测、统一 relay，但差距不在 UI 堆叠，而在系统级能力——可恢复性、可观测性、可审批性、可评估性。
+
+| Task ID | Title | Assigned Agent | Collaborators | Status | Points | Time | Report Path | Condition |
+|---|---|---|---|---|---:|---|---|---|
+| `phase4-dispatch` | Phase 4 差距评估与任务派发 | `copilot` | `none` | `完成` | 1 | `2026-04-22 16:00 +0800` | [reports/Copilot/2026-04-22-phase4-dispatch.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-22-phase4-dispatch.md) | 已完成：4 个 L1 Epic + 22 个 L2 Story 登记 |
+| `phase4-recoverable-relay` | [Epic] 可恢复执行 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 8 个 L2 Story |
+| `phase4-observability` | [Epic] 真正的可观测性 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 6 个 L2 Story |
+| `phase4-human-approval` | [Epic] 人工审批与中断恢复 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 6 个 L2 Story |
+| `phase4-real-analytics` | [Epic] Analytics 真数据化 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 4 个 L2 Story |
+| `phase4-relay-model-extend` | [L2/基础] 扩展 Relay 模型：retry/timeout/idempotency/failure_type | `copilot` | `none` | `完成` | 1 | `2026-04-23 11:30 +0800` | [reports/Copilot/2026-04-23-phase4-relay-model-extend.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-model-extend.md) | 已完成，`pnpm typecheck` / `pnpm build` / contracts 测试均通过 |
+| `phase4-relay-schema-migrate` | [L2/基础] SQLite Schema 迁移：relay_steps 新增 retry/timeout 列 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md) | 已完成，新列 + ALTER 迁移幂等，typecheck/build/测试均通过 |
+| `phase4-failure-classification` | [L2/基础] 定义失败类型分层与错误码体系 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-failure-classification.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-failure-classification.md) | 已完成，RelayError + FAILURE_STRATEGIES + ERROR_CODES 落地 |
+| `phase4-retry-engine` | [L2/核心] RelayService retry 引擎实现 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-timeout-cancel` | [L2/核心] 超时检测与取消流程 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-resume-replay` | [L2/高层] Job resume/replay/restart-from-step | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-packet-delivery` | [L2/核心] HandoffPacket 投递状态管理 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-cli-recovery` | [L2/CLI] CLI relay resume/replay/cancel 命令 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-trace-model` | [L2/基础] TraceContext 模型与 trace_id/span_id 生成 | `copilot` | `none` | `完成` | 1 | `2026-04-23 11:30 +0800` | [reports/Copilot/2026-04-23-phase4-trace-model.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-trace-model.md) | 已完成，TraceContext / SpanBuilder 与 ID 生成函数落地，契约测试通过 |
+| `phase4-trace-instrument` | [L2/核心] Relay/Sync/Monitor 全链路 trace 埋点 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-trace-storage` | [L2/基础] SQLite traces/spans 存储表 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-trace-storage.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-trace-storage.md) | 已完成，traces/spans 表 + CRUD + 索引均通过 |
+| `phase4-structured-logs` | [L2/核心] 结构化日志层 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-structured-logs.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-structured-logs.md) | 已完成，Logger + setLogSink/setLogLevel + monitor 接入 |
+| `phase4-metrics-collect` | [L2/核心] 核心指标采集层 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-trace-api-page` | [L2/Web] Trace 查询 API 与 Web 视图 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-approval-model` | [L2/基础] 审批模型与状态扩展 | `copilot` | `none` | `完成` | 1 | `2026-04-23 11:30 +0800` | [reports/Copilot/2026-04-23-phase4-approval-model.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-approval-model.md) | 已完成，ApprovalRequest/FeedbackPacket + waiting_for_human 已落地 |
+| `phase4-approval-schema` | [L2/基础] SQLite approval_requests 审批表 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-approval-schema.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-approval-schema.md) | 已完成，approval_requests 表 + CRUD + pending 查询 |
+| `phase4-approval-service` | [L2/核心] 审批服务：approve/reject/edit | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-audit-trail` | [L2/核心] 审计日志独立存表 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-cli-approval` | [L2/CLI] CLI relay approve/reject 命令 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-web-approval` | [L2/Web] Web 审批队列页面与操作 UI | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-analytics-service` | [L2/核心] 真实分析服务（成功率/耗时/失败分布） | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-runtime-health-score` | [L2/核心] Runtime 健康度评分 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-analytics-api` | [L2/Web] 替换 mock /api/analytics 为真实查询 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `phase4-analytics-dashboard` | [L2/Web] 真数据 Analytics 仪表盘 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+
+### Phase 4 依赖图（L2）
+
+```
+L1 基础模型（可并行）
+├─ phase4-relay-model-extend      (Epic A 基石)
+├─ phase4-trace-model             (Epic B 基石)
+└─ phase4-approval-model          (Epic C 基石)
+
+L2 Schema 扩展（依赖 L1）
+├─ phase4-relay-schema-migrate    (依赖 relay-model-extend)
+├─ phase4-failure-classification  (依赖 relay-model-extend)
+├─ phase4-trace-storage           (依赖 trace-model)
+├─ phase4-approval-schema         (依赖 approval-model)
+└─ phase4-structured-logs         (依赖 trace-model)
+
+L3 核心服务（依赖 L2）
+├─ phase4-retry-engine            (依赖 schema-migrate + failure-classification)
+├─ phase4-timeout-cancel          (依赖 schema-migrate)
+├─ phase4-packet-delivery         (依赖 schema-migrate)
+├─ phase4-trace-instrument        (依赖 trace-model)
+├─ phase4-metrics-collect         (依赖 trace-storage)
+├─ phase4-approval-service        (依赖 approval-schema)
+└─ phase4-audit-trail             (依赖 approval-schema)
+
+L4 高层能力（依赖 L3）
+├─ phase4-resume-replay           (依赖 retry-engine)
+├─ phase4-analytics-service       (依赖 metrics-collect + retry-engine 部分)
+└─ phase4-runtime-health-score    (依赖 analytics-service)
+
+L5 CLI / Web 交付（依赖 L4）
+├─ phase4-cli-recovery            (依赖 resume-replay + timeout-cancel)
+├─ phase4-cli-approval            (依赖 approval-service)
+├─ phase4-trace-api-page          (依赖 trace-storage + trace-instrument)
+├─ phase4-web-approval            (依赖 approval-service + audit-trail)
+├─ phase4-analytics-api           (依赖 analytics-service)
+└─ phase4-analytics-dashboard     (依赖 analytics-api)
+```
+
+### 建议实现顺序
+
+| Wave | 可并行任务 | 说明 |
+|---:|---|---|
+| 1 | relay-model-extend, trace-model, approval-model | 三个基石模型，无依赖 |
+| 2 | relay-schema-migrate, failure-classification, trace-storage, approval-schema, structured-logs | Schema + 基础设施 |
+| 3 | retry-engine, timeout-cancel, packet-delivery, trace-instrument, metrics-collect, approval-service, audit-trail | 核心服务层 |
+| 4 | resume-replay, analytics-service, runtime-health-score | 高层能力 |
+| 5 | cli-recovery, cli-approval, trace-api-page, web-approval, analytics-api, analytics-dashboard | CLI + Web 交付 |
+
+### Phase 4 验收标准
+
+| 项 | 说明 |
+|---|---|
+| 自动验收 | `pnpm verify:phase4`（待创建） |
+| 可恢复性 | relay job 可 resume / replay / retry / cancel |
+| 可观测性 | 全链路 trace_id 追踪 + metrics 采集 + 结构化日志 |
+| 可审批性 | requires_approval step → waiting_for_human → approve/reject/edit |
+| 可评估性 | /api/analytics 返回真实成功率 / 耗时 / 失败分布 |
+>>>>>>> e453df0 (feat(core): Phase 4 基石模型与 Schema 扩展)

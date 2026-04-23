@@ -19,9 +19,13 @@ const STATUS_CLASS_MAP: Record<BadgeStatus, string> = {
   offline: "badge-offline",
   pending: "badge-pending",
   in_progress: "badge-in_progress",
+  retrying: "badge-in_progress",
   completed: "badge-completed",
   failed: "badge-failed",
+  timed_out: "badge-failed",
   cancelled: "badge-cancelled",
+  waiting_for_retry: "badge-pending",
+  waiting_for_human: "badge-pending",
 };
 
 export function StatusBadge({ status, variant }: StatusBadgeProps) {

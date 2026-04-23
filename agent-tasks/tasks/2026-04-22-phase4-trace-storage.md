@@ -1,13 +1,13 @@
 # [L2/基础] SQLite traces/spans 存储表
 
 **Task**: `phase4-trace-storage`
-**Status**: `未完成`
-**Assigned Agent**: `TBD`
+**Status**: `完成`
+**Assigned Agent**: `copilot`
 **Collaborators**: `none`
 **Created At**: `2026-04-22 16:00 +0800`
-**Started At**: ``
-**Completed At**: ``
-**Condition**: `已创建待接单`
+**Started At**: `2026-04-23 12:00 +0800`
+**Completed At**: `2026-04-23 14:00 +0800`
+**Condition**: `已完成并验证通过`
 
 ---
 
@@ -67,13 +67,16 @@
 
 ## Result
 
--
+- `traces` / `spans` 表及 3 个索引 `idx_spans_trace_id` / `idx_traces_job_id` / `idx_traces_started_at` 落地。
+- `RelayDatabase` 新增 7 个 CRUD 方法；`db/index.ts` 导出 `TraceRow` / `SpanRow`。
+- spans.events_json 存 SpanEvent[] JSON 序列化。
 
 ## Verification
 
-- `pnpm typecheck`
-- `pnpm build`
+- `pnpm typecheck` ✅
+- `pnpm build` ✅
+- `npx tsx --test packages/core/src/db/phase4.test.ts` ✅ 6/6
 
 ## Report
 
--
+- [reports/Copilot/2026-04-23-phase4-trace-storage.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-trace-storage.md)
