@@ -12,77 +12,62 @@ export function RuntimeCard({ runtime }: RuntimeCardProps) {
   );
 
   return (
-    <div
-      style={{
-        border: "1px solid #2a2a2a",
-        borderRadius: 12,
-        padding: 20,
-        backgroundColor: "#111",
-        display: "flex",
-        flexDirection: "column",
-        gap: 12,
-      }}
-    >
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <span style={{ fontSize: 16, fontWeight: 700 }}>
-          {runtime.runtimeId}
-        </span>
+    <article className={`runtime-card runtime-card-${runtime.status}`}>
+      <div className="runtime-card-header">
+        <div className="runtime-title-group">
+          <div className="runtime-mark" aria-hidden="true">
+            {runtime.runtimeId.slice(0, 2).toUpperCase()}
+          </div>
+          <h2 className="runtime-name">{runtime.runtimeId}</h2>
+        </div>
         <StatusBadge status={runtime.status} variant="runtime" />
       </div>
 
-      {/* Meta */}
-      <div style={{ fontSize: 13, color: "#999", lineHeight: 1.6 }}>
-        <div>
-          <strong>Version:</strong> {runtime.version}
+      <div className="runtime-meta-grid">
+        <div className="runtime-meta">
+          <span className="runtime-meta-label">Version</span>
+          <span className="runtime-meta-value">{runtime.version}</span>
         </div>
-        <div>
-          <strong>Path:</strong>{" "}
-          <code style={{ fontSize: 12 }}>{runtime.installPath}</code>
+        <div className="runtime-meta">
+          <span className="runtime-meta-label">Path</span>
+          <span className="runtime-meta-value runtime-path" title={runtime.installPath}>
+            {runtime.installPath}
+          </span>
         </div>
-        <div>
-          <strong>Last active:</strong>{" "}
-          {runtime.lastActiveAt.toLocaleString()}
+        <div className="runtime-meta">
+          <span className="runtime-meta-label">Last active</span>
+          <span className="runtime-meta-value">
+            {runtime.lastActiveAt.toLocaleString()}
+          </span>
         </div>
       </div>
 
-      {/* Capabilities */}
       {capList.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div className="runtime-capabilities">
           {capList.map((cap) => (
-            <span
-              key={cap}
-              style={{
-                fontSize: 11,
-                padding: "2px 8px",
-                borderRadius: 9999,
-                backgroundColor: "#1e293b",
-                color: "#94a3b8",
-              }}
-            >
+            <span key={cap} className="capability-chip">
               {cap}
             </span>
           ))}
           {runtime.capabilities.length > 5 && (
-            <span style={{ fontSize: 11, color: "#666" }}>
-              +{runtime.capabilities.length - 5}
-            </span>
+            <span className="capability-chip">+{runtime.capabilities.length - 5}</span>
           )}
         </div>
       )}
 
-      {/* Sources */}
       {availableSources.length > 0 && (
-        <div style={{ fontSize: 12, color: "#666" }}>
-          Sources: {availableSources.map(([k]) => k).join(", ")}
+        <div>
+          <div className="section-label">Sources</div>
+          <div className="source-grid">
+            {availableSources.map(([source]) => (
+              <span key={source} className="source-chip source-chip-on">
+                <span className="source-dot" aria-hidden="true" />
+                {source}
+              </span>
+            ))}
+          </div>
         </div>
       )}
-    </div>
+    </article>
   );
 }

@@ -38,85 +38,120 @@ function getStatusHint(runtime: RuntimeSnapshot, t: ReturnType<typeof useI18n>["
 
 export function DashboardPageContent({ runtimes }: { runtimes: RuntimeSnapshot[] }) {
   const { t, locale } = useI18n();
+  const runningCount = runtimes.filter((runtime) => runtime.status === "running").length;
+  const installedCount = runtimes.filter((runtime) => runtime.configSummary.installed).length;
+  const degradedCount = runtimes.filter((runtime) => runtime.status === "degraded").length;
+  const sourceCount = runtimes.reduce(
+    (total, runtime) =>
+      total + Object.values(runtime.sourceAvailability).filter(Boolean).length,
+    0,
+  );
 
   return (
     <div className="container">
-      <h1 style={{ marginBottom: "1.5rem", fontSize: "1.875rem", fontWeight: "bold" }}>
-        {t.pages.dashboard.title}
-      </h1>
-      <div className="grid grid-2">
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-content">
+          <div className="page-kicker">{t.appName}</div>
+          <h1 className="page-title">{t.pages.dashboard.title}</h1>
+          <div className="metric-grid">
+            <div className="metric-card">
+              <div className="metric-label">{t.status.running}</div>
+              <div className="metric-value">{runningCount}</div>
+              <div className="metric-note">{t.common.runtime}</div>
+            </div>
+            <div className="metric-card">
+              <div className="metric-label">{t.common.notDetected}</div>
+              <div className="metric-value">{runtimes.length - installedCount}</div>
+              <div className="metric-note">{installedCount}/{runtimes.length}</div>
+            </div>
+            <div className="metric-card">
+              <div className="metric-label">{t.common.sourceAvailability}</div>
+              <div className="metric-value">{sourceCount}</div>
+              <div className="metric-note">{t.common.capabilities}</div>
+            </div>
+            <div className="metric-card">
+              <div className="metric-label">{t.status.degraded}</div>
+              <div className="metric-value">{degradedCount}</div>
+              <div className="metric-note">{t.common.status}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="runtime-grid">
         {runtimes.map((runtime) => {
           const installed = Boolean(runtime.configSummary.installed);
           const versionLabel = getVersionLabel(runtime, t);
           const statusHint = getStatusHint(runtime, t);
 
           return (
-            <div key={runtime.runtimeId} className="card">
-              <div style={{ marginBottom: "1rem" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-start",
-                    gap: "1rem",
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  <h2 style={{ fontSize: "1.25rem", fontWeight: "600" }}>{runtime.runtimeId}</h2>
-                  <StatusBadge status={runtime.status} variant="runtime" />
+            <article key={runtime.runtimeId} className={`runtime-card runtime-card-${runtime.status}`}>
+              <div className="runtime-card-header">
+                <div className="runtime-title-group">
+                  <div className="runtime-mark" aria-hidden="true">
+                    {runtime.runtimeId.slice(0, 2).toUpperCase()}
+                  </div>
+                  <div>
+                    <h2 className="runtime-name">{runtime.runtimeId}</h2>
+                    <div className="runtime-hint">{statusHint}</div>
+                  </div>
                 </div>
-                <div style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>{statusHint}</div>
+                <StatusBadge status={runtime.status} variant="runtime" />
               </div>
-              <div style={{ display: "grid", gap: "0.75rem", fontSize: "0.875rem" }}>
-                <div>
-                  <span style={{ color: "var(--text-muted)" }}>{t.common.version}:</span>{" "}
-                  <span style={{ color: installed ? "var(--text-secondary)" : "var(--warning)" }}>{versionLabel}</span>
+
+              <div className="runtime-meta-grid">
+                <div className="runtime-meta">
+                  <span className="runtime-meta-label">{t.common.version}</span>
+                  <span className={`runtime-meta-value ${installed ? "" : "warning"}`}>
+                    {versionLabel}
+                  </span>
                 </div>
-                <div>
-                  <span style={{ color: "var(--text-muted)" }}>{t.common.path}:</span>{" "}
-                  <span style={{ color: installed ? "var(--text-secondary)" : "var(--warning)" }}>
+                <div className="runtime-meta">
+                  <span className="runtime-meta-label">{t.common.path}</span>
+                  <span
+                    className={`runtime-meta-value runtime-path ${installed ? "" : "warning"}`}
+                    title={installed ? runtime.installPath : t.common.notDetected}
+                  >
                     {installed ? runtime.installPath : t.common.notDetected}
                   </span>
                 </div>
-                <div>
-                  <span style={{ color: "var(--text-muted)" }}>{t.common.lastActive}:</span>{" "}
-                  <span style={{ color: "var(--text-secondary)" }}>
+                <div className="runtime-meta">
+                  <span className="runtime-meta-label">{t.common.lastActive}</span>
+                  <span className="runtime-meta-value">
                     {runtime.lastActiveAt.getTime() > 0
                       ? runtime.lastActiveAt.toLocaleString(locale === "zh" ? "zh-CN" : "en-US")
                       : t.common.notDetected}
                   </span>
                 </div>
-                <div>
-                  <span style={{ color: "var(--text-muted)" }}>{t.common.capabilities}:</span>
-                  <div style={{ marginTop: "0.25rem", display: "flex", flexWrap: "wrap", gap: "0.25rem" }}>
-                    {runtime.capabilities.map((cap) => (
-                      <span
-                        key={cap}
-                        style={{
-                          background: "var(--bg-tertiary)",
-                          padding: "0.125rem 0.5rem",
-                          borderRadius: "0.25rem",
-                          fontSize: "0.75rem",
-                          color: "var(--text-secondary)",
-                        }}
-                      >
+              </div>
+
+              <div style={{ marginTop: "1rem" }}>
+                <div className="section-label">{t.common.capabilities}</div>
+                <div className="runtime-capabilities">
+                  {runtime.capabilities.length > 0 ? (
+                    runtime.capabilities.map((cap) => (
+                      <span key={cap} className="capability-chip">
                         {cap}
                       </span>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <span style={{ color: "var(--text-muted)" }}>{t.common.sourceAvailability}:</span>
-                  <div style={{ marginTop: "0.25rem", fontSize: "0.75rem", display: "grid", gap: "0.125rem" }}>
-                    {Object.entries(runtime.sourceAvailability).map(([key, value]) => (
-                      <div key={key} style={{ color: value ? "var(--success)" : "var(--text-muted)" }}>
-                        {value ? "✓" : "✗"} {key}
-                      </div>
-                    ))}
-                  </div>
+                    ))
+                  ) : (
+                    <span className="capability-chip">{t.common.none}</span>
+                  )}
                 </div>
               </div>
-            </div>
+
+              <div style={{ marginTop: "1rem" }}>
+                <div className="section-label">{t.common.sourceAvailability}</div>
+                <div className="source-grid">
+                  {Object.entries(runtime.sourceAvailability).map(([key, value]) => (
+                    <span key={key} className={`source-chip ${value ? "source-chip-on" : "source-chip-off"}`}>
+                      <span className="source-dot" aria-hidden="true" />
+                      {key}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
           );
         })}
       </div>

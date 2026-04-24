@@ -12,13 +12,7 @@ export function RuntimeGrid({ runtimes }: RuntimeGridProps) {
   }
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <div className="runtime-grid">
       {runtimes.map((rt) => (
         <RuntimeCard key={rt.runtimeId} runtime={rt} />
       ))}

@@ -20,19 +20,22 @@ export function Nav(): ReactNode {
 
   return (
     <nav className="nav">
-      <div style={{ marginBottom: "2rem", fontSize: "1.25rem", fontWeight: "bold" }}>
-        {t.appName}
+      <div className="nav-brand">
+        <span className="nav-mark" aria-hidden="true">RH</span>
+        <span className="nav-title">{t.appName}</span>
       </div>
       <LanguageSwitcher />
-      {links.map((link) => (
-        <Link
-          key={link.path}
-          href={link.path}
-          className={`nav-link ${pathname === link.path ? "active" : ""}`}
-        >
-          {link.label}
-        </Link>
-      ))}
+      <div className="nav-links">
+        {links.map((link) => (
+          <Link
+            key={link.path}
+            href={link.path}
+            className={`nav-link ${pathname === link.path ? "active" : ""}`}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }
