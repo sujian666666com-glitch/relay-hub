@@ -7,7 +7,7 @@
 **Created At**: `2026-04-22 16:00 +0800`
 **Started At**: ``
 **Completed At**: ``
-**Condition**: `Epic 已创建，含 4 个 L2 Story`
+**Condition**: `Epic 已创建，含 5 个 L2 Story`
 
 ---
 
@@ -20,6 +20,7 @@
 - Runtime 维度：稳定性、超时率、产物数量、会话活跃度
 - Relay 维度：route 成功率、平均耗时、step 失败率、packet 驳回率
 - 时间维度：最近 24h / 7d 的 sync 波动、runtime online/offline 波动、failure trend
+- 额度与用量维度：通过 OpenUsage read-model 接入本机 agent/provider 的额度、用量、限流窗口与 reset 信息
 - 替换 /api/analytics mock 为真实查询
 - 真数据 Analytics 仪表盘
 
@@ -34,6 +35,7 @@
 2. `phase4-runtime-health-score` — Runtime 健康度评分
 3. `phase4-analytics-api` — 替换 mock API
 4. `phase4-analytics-dashboard` — 真数据仪表盘
+5. `openusage-quota-observability` — OpenUsage 额度与用量观测接入
 
 ## Acceptance
 
@@ -41,6 +43,7 @@
 - [ ] 可查询 runtime 稳定性排名
 - [ ] 可查询 route 成功率与耗时
 - [ ] 可查询最近 24h/7d 的趋势变化
+- [ ] 可查看本机 agent/provider 的额度、用量、限流窗口与 reset 信息
 - [ ] Analytics 页面展示真实图表
 
 ## Notes

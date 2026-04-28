@@ -6,3 +6,4 @@ export * from "./relay";
 export * from "./runtime";
 export * from "./session";
 export * from "./trace";
+export * from "./usage";

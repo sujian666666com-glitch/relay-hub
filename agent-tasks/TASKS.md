@@ -139,7 +139,7 @@ L5 验收与文档
 | `phase4-recoverable-relay` | [Epic] 可恢复执行 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 8 个 L2 Story |
 | `phase4-observability` | [Epic] 真正的可观测性 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 6 个 L2 Story |
 | `phase4-human-approval` | [Epic] 人工审批与中断恢复 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 6 个 L2 Story |
-| `phase4-real-analytics` | [Epic] Analytics 真数据化 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 4 个 L2 Story |
+| `phase4-real-analytics` | [Epic] Analytics 真数据化 | `TBD` | `none` | `未完成` | 0 | | | Epic 已创建，含 5 个 L2 Story |
 | `phase4-relay-model-extend` | [L2/基础] 扩展 Relay 模型：retry/timeout/idempotency/failure_type | `copilot` | `none` | `完成` | 1 | `2026-04-23 11:30 +0800` | [reports/Copilot/2026-04-23-phase4-relay-model-extend.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-model-extend.md) | 已完成，`pnpm typecheck` / `pnpm build` / contracts 测试均通过 |
 | `phase4-relay-schema-migrate` | [L2/基础] SQLite Schema 迁移：relay_steps 新增 retry/timeout 列 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-relay-schema-migrate.md) | 已完成，新列 + ALTER 迁移幂等，typecheck/build/测试均通过 |
 | `phase4-failure-classification` | [L2/基础] 定义失败类型分层与错误码体系 | `copilot` | `none` | `完成` | 1 | `2026-04-23 14:00 +0800` | [reports/Copilot/2026-04-23-phase4-failure-classification.md](/Users/ik/Desktop/team/reports/Copilot/2026-04-23-phase4-failure-classification.md) | 已完成，RelayError + FAILURE_STRATEGIES + ERROR_CODES 落地 |
@@ -161,6 +161,7 @@ L5 验收与文档
 | `phase4-cli-approval` | [L2/CLI] CLI relay approve/reject 命令 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-web-approval` | [L2/Web] Web 审批队列页面与操作 UI | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-analytics-service` | [L2/核心] 真实分析服务（成功率/耗时/失败分布） | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `openusage-quota-observability` | [L2/核心] OpenUsage 额度与用量观测接入 | `codex` | `none` | `完成` | 1 | `2026-04-28 16:50 +0800` | [reports/codex/2026-04-28-openusage-quota-observability.md](/Users/ik/Desktop/team/reports/codex/2026-04-28-openusage-quota-observability.md) | 已完成并通过单测、类型检查、生产构建与 API smoke；明确不接入 swclaw |
 | `phase4-runtime-health-score` | [L2/核心] Runtime 健康度评分 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-analytics-api` | [L2/Web] 替换 mock /api/analytics 为真实查询 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-analytics-dashboard` | [L2/Web] 真数据 Analytics 仪表盘 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
@@ -186,12 +187,13 @@ L3 核心服务（依赖 L2）
 ├─ phase4-packet-delivery         (依赖 schema-migrate)
 ├─ phase4-trace-instrument        (依赖 trace-model)
 ├─ phase4-metrics-collect         (依赖 trace-storage)
+├─ openusage-quota-observability  (独立接入 OpenUsage read-model，供 Analytics 消费)
 ├─ phase4-approval-service        (依赖 approval-schema)
 └─ phase4-audit-trail             (依赖 approval-schema)
 
 L4 高层能力（依赖 L3）
 ├─ phase4-resume-replay           (依赖 retry-engine)
-├─ phase4-analytics-service       (依赖 metrics-collect + retry-engine 部分)
+├─ phase4-analytics-service       (依赖 metrics-collect + retry-engine 部分，可消费 openusage-quota-observability)
 └─ phase4-runtime-health-score    (依赖 analytics-service)
 
 L5 CLI / Web 交付（依赖 L4）
@@ -199,7 +201,7 @@ L5 CLI / Web 交付（依赖 L4）
 ├─ phase4-cli-approval            (依赖 approval-service)
 ├─ phase4-trace-api-page          (依赖 trace-storage + trace-instrument)
 ├─ phase4-web-approval            (依赖 approval-service + audit-trail)
-├─ phase4-analytics-api           (依赖 analytics-service)
+├─ phase4-analytics-api           (依赖 analytics-service + openusage-quota-observability)
 └─ phase4-analytics-dashboard     (依赖 analytics-api)
 ```
 
@@ -209,7 +211,7 @@ L5 CLI / Web 交付（依赖 L4）
 |---:|---|---|
 | 1 | relay-model-extend, trace-model, approval-model | 三个基石模型，无依赖 |
 | 2 | relay-schema-migrate, failure-classification, trace-storage, approval-schema, structured-logs | Schema + 基础设施 |
-| 3 | retry-engine, timeout-cancel, packet-delivery, trace-instrument, metrics-collect, approval-service, audit-trail | 核心服务层 |
+| 3 | retry-engine, timeout-cancel, packet-delivery, trace-instrument, metrics-collect, openusage-quota-observability, approval-service, audit-trail | 核心服务层 |
 | 4 | resume-replay, analytics-service, runtime-health-score | 高层能力 |
 | 5 | cli-recovery, cli-approval, trace-api-page, web-approval, analytics-api, analytics-dashboard | CLI + Web 交付 |
 

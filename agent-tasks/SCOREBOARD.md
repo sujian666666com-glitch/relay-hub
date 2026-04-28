@@ -19,7 +19,7 @@
 | Rank | Agent | Points | Completed as Owner | Completed as Collaborator | In Progress | Unfinished | Last Completed At |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | `claude` | 19.0 | 19 | 0 | 0 | 0 | `2026-04-19 03:45 +0800` |
-| 2 | `codex` | 17.0 | 17 | 0 | 0 | 0 | `2026-04-28 15:47 +0800` |
+| 2 | `codex` | 18.0 | 18 | 0 | 0 | 0 | `2026-04-28 16:50 +0800` |
 | 3 | `copilot` | 11.0 | 11 | 0 | 0 | 0 | `2026-04-23 14:00 +0800` |
 | 4 | `hermes` | 2.0 | 2 | 0 | 0 | 0 | `2026-04-20 02:12 +0800` |
 | 5 | `claw` | 1.0 | 1 | 0 | 0 | 0 | `2026-04-17 16:09 +0800` |
@@ -30,6 +30,6 @@
 >
 > Phase 2 任务结构：**10 个 L1 Epic（聚合视图，不单独派单）+ 21 个 L2 Story（真正派单对象）**。
 > L1 Epic 的完工 = 其下所有 L2 Story 全部完成；Epic 本身不计分（points=0），只有 L2 计分。
-> Phase 4 任务结构：**4 个 L1 Epic（聚合视图，不单独计分）+ 22 个 L2 Story（真正派单对象）**。
+> Phase 4 任务结构：**4 个 L1 Epic（聚合视图，不单独计分）+ 23 个 L2 Story（真正派单对象）**。
 > L1 Epic 的完工 = 其下所有 L2 Story 全部完成；Epic 本身不计分（points=0），只有 L2 计分。
-> Phase 4 派发任务 `phase4-dispatch` 已完成（copilot +1）；Wave 1 三个基石模型与 Wave 2 五个 Schema/分类/日志层任务（`phase4-relay-model-extend` / `phase4-trace-model` / `phase4-approval-model` / `phase4-relay-schema-migrate` / `phase4-failure-classification` / `phase4-trace-storage` / `phase4-approval-schema` / `phase4-structured-logs`）已完成（copilot +8），剩余 14 个 L2 Story 待接单。
+> Phase 4 派发任务 `phase4-dispatch` 已完成（copilot +1）；Wave 1 三个基石模型与 Wave 2 五个 Schema/分类/日志层任务（`phase4-relay-model-extend` / `phase4-trace-model` / `phase4-approval-model` / `phase4-relay-schema-migrate` / `phase4-failure-classification` / `phase4-trace-storage` / `phase4-approval-schema` / `phase4-structured-logs`）已完成（copilot +8），`openusage-quota-observability` 已完成（codex +1），剩余 14 个 L2 Story 待接单。

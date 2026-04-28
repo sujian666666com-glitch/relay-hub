@@ -197,3 +197,16 @@
 - 现象 / 缺陷：`openusage/` 当前作为未跟踪目录显示在仓库根工作树中，容易被误加入提交。
 - 正确期望行为：`openusage/` 是本地旁路目录，不应进入 Relay Hub 仓库版本管理。
 - 本次修复方式：在根 `.gitignore` 添加 repo-root 级别忽略规则 `/openusage/`。
+
+
+## OpenUsage 额度与用量观测接入
+
+- [x] 新增 Usage / Quota 统一模型，归一化 provider/account 级额度快照
+- [x] 新增 OpenUsage read-model 采集器，支持 daemon 可达与不可达两类场景
+- [x] 新增 `GET /api/usage`，Analytics 页面展示额度、用量、限流窗口、reset 与诊断状态
+- [x] 通过单测、类型检查、生产构建与 API smoke
+
+备注：
+- 现象 / 缺陷：Analytics 之前无法展示每个 agent/provider 的真实额度与用量，只能停留在 mock 分析数据。
+- 正确期望行为：Relay Hub 应从本机 OpenUsage read-model 只读消费额度快照，不保存 API key，不依赖 swclaw。
+- 本次修复方式：新增 TypeScript 侧模型、采集器和 `/api/usage`，并在 Analytics 页面增加 OpenUsage 额度与用量区域；当前本机 OpenUsage daemon 未运行时会稳定显示 `unavailable` 降级状态。
