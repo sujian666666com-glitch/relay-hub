@@ -54,6 +54,7 @@
 | `phase3-relay-real-closure` | [Phase 3] 落地 Relay 真实编排闭环 | `codex` | `none` | `完成` | 1 | `2026-04-22 14:09 +0800` | [reports/codex/2026-04-22-phase3-relay-real-closure.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-phase3-relay-real-closure.md) | `已完成并通过第三阶段闭环验收，README/docs/任务板已同步` |
 | `readme-visual-project-intro` | [Docs] README 增加项目图文介绍 | `codex` | `none` | `完成` | 1 | `2026-04-23 15:10 +0800` | [reports/codex/2026-04-23-readme-visual-project-intro.md](/Users/ik/Desktop/team/reports/codex/2026-04-23-readme-visual-project-intro.md) | `已完成，README 已补项目介绍与三张导览图` |
 | `web-ui-polish` | [Web] 控制台视觉美化 | `codex` | `none` | `完成` | 1 | `2026-04-24 09:40 +0800` | [reports/codex/2026-04-24-web-ui-polish.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-ui-polish.md) | `已完成并通过类型检查、构建与浏览器验收` |
+| `gitignore-openusage` | [Repo] 忽略本地 openusage 目录 | `codex` | `none` | `完成` | 1 | `2026-04-28 15:47 +0800` | [reports/codex/2026-04-28-gitignore-openusage.md](/Users/ik/Desktop/team/reports/codex/2026-04-28-gitignore-openusage.md) | 已完成并验证 `openusage/` 不再出现在未跟踪列表 |
 
 ---
 
