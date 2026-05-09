@@ -13,15 +13,15 @@ export function DashboardShell({
     <div
       style={{
         minHeight: "100vh",
-        backgroundColor: "#0a0a0a",
-        color: "#e5e5e5",
+        backgroundColor: "var(--bg-primary)",
+        color: "var(--text-primary)",
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       }}
     >
       <header
         style={{
-          borderBottom: "1px solid #1f1f1f",
+          borderBottom: "1px solid var(--border-primary)",
           padding: "16px 24px",
           display: "flex",
           alignItems: "center",

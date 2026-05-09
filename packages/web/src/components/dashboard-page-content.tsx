@@ -1,6 +1,7 @@
 "use client";
 
 import type { RuntimeSnapshot } from "@relay-hub/core";
+import { CartoonCanvas } from "@/components/CartoonCanvas";
 import { StatusBadge } from "@/components/status-badge";
 import { useI18n } from "@/i18n/provider";
 
@@ -50,6 +51,7 @@ export function DashboardPageContent({ runtimes }: { runtimes: RuntimeSnapshot[]
   return (
     <div className="container">
       <section className="dashboard-hero">
+        <CartoonCanvas className="dashboard-hero-cartoon" />
         <div className="dashboard-hero-content">
           <div className="page-kicker">{t.appName}</div>
           <h1 className="page-title">{t.pages.dashboard.title}</h1>

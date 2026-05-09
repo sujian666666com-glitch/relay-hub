@@ -7,6 +7,7 @@ const pageChecks = [
   { path: "/artifacts", expectedTexts: ["Artifacts", "资产"] },
   { path: "/monitor", expectedTexts: ["System Monitor", "系统监控"] },
   { path: "/relay", expectedTexts: ["Relay Jobs", "接力任务"] },
+  { path: "/providers", expectedTexts: ["Provider Switch", "供应商切换"] },
   { path: "/analytics", expectedTexts: ["Analytics", "分析"] },
 ];
 
@@ -71,6 +72,13 @@ const apiChecks = [
       return Boolean(payload) && typeof payload === "object";
     },
     errorMessage: "应返回 analytics 对象",
+  },
+  {
+    path: "/api/providers",
+    validate(payload) {
+      return Boolean(payload) && Array.isArray(payload.providers) && Array.isArray(payload.presets);
+    },
+    errorMessage: "应返回 providers/presets 结构",
   },
 ];
 

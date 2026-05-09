@@ -12,6 +12,7 @@ export const messages = {
       sessions: "Sessions",
       artifacts: "Artifacts",
       relay: "Relay",
+      providers: "Providers",
       analytics: "Analytics",
     },
     common: {
@@ -119,6 +120,7 @@ export const messages = {
       sessions: "会话",
       artifacts: "资产",
       relay: "接力",
+      providers: "供应商",
       analytics: "分析",
     },
     common: {

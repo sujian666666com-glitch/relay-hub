@@ -146,6 +146,48 @@ CREATE TABLE IF NOT EXISTS approval_requests (
   resolved_at           TEXT
 );
 
+CREATE TABLE IF NOT EXISTS providers (
+  id                       TEXT PRIMARY KEY,
+  name                     TEXT    NOT NULL DEFAULT '',
+  category                 TEXT    NOT NULL DEFAULT 'custom',
+  base_url                 TEXT    NOT NULL DEFAULT '',
+  encrypted_api_key        TEXT    NOT NULL DEFAULT '',
+  model                    TEXT    NOT NULL DEFAULT '',
+  api_format               TEXT    NOT NULL DEFAULT 'openai_responses',
+  runtime_targets_json     TEXT    NOT NULL DEFAULT '[]',
+  notes                    TEXT    NOT NULL DEFAULT '',
+  created_at               TEXT    NOT NULL DEFAULT (datetime('now')),
+  updated_at               TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS provider_runtime_bindings (
+  runtime_id   TEXT    NOT NULL,
+  provider_id  TEXT    NOT NULL REFERENCES providers(id) ON DELETE CASCADE,
+  applied_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (runtime_id)
+);
+
+CREATE TABLE IF NOT EXISTS provider_apply_history (
+  id                 TEXT PRIMARY KEY,
+  provider_id        TEXT    NOT NULL,
+  runtime_targets_json TEXT  NOT NULL DEFAULT '[]',
+  status             TEXT    NOT NULL DEFAULT 'pending',
+  summary            TEXT    NOT NULL DEFAULT '',
+  error_message      TEXT,
+  created_at         TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS provider_live_backups (
+  id             TEXT PRIMARY KEY,
+  history_id     TEXT    NOT NULL REFERENCES provider_apply_history(id) ON DELETE CASCADE,
+  provider_id    TEXT    NOT NULL,
+  runtime_id     TEXT    NOT NULL,
+  config_path    TEXT    NOT NULL,
+  backup_path    TEXT    NOT NULL,
+  content_sha256 TEXT    NOT NULL DEFAULT '',
+  created_at     TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_sessions_runtime_active ON sessions(runtime_id, last_active_at DESC);
 CREATE INDEX IF NOT EXISTS idx_artifacts_runtime_kind  ON artifacts(runtime_id, kind);
 CREATE INDEX IF NOT EXISTS idx_events_occurred_at      ON events(occurred_at DESC);
@@ -157,6 +199,8 @@ CREATE INDEX IF NOT EXISTS idx_traces_job_id           ON traces(job_id);
 CREATE INDEX IF NOT EXISTS idx_traces_started_at       ON traces(started_at);
 CREATE INDEX IF NOT EXISTS idx_approvals_job_id        ON approval_requests(job_id);
 CREATE INDEX IF NOT EXISTS idx_approvals_status        ON approval_requests(status);
+CREATE INDEX IF NOT EXISTS idx_provider_history_time   ON provider_apply_history(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_provider_backups_time   ON provider_live_backups(created_at DESC);
 `;
 
 /**

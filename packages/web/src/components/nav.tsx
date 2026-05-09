@@ -15,6 +15,7 @@ export function Nav(): ReactNode {
     { path: "/sessions", label: t.nav.sessions },
     { path: "/artifacts", label: t.nav.artifacts },
     { path: "/relay", label: t.nav.relay },
+    { path: "/providers", label: t.nav.providers },
     { path: "/analytics", label: t.nav.analytics },
   ];
 

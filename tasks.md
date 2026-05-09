@@ -187,6 +187,62 @@
 - 正确期望行为：打开仓库首页后，读者应先看懂项目是做什么的，再通过图片快速理解系统分层、协作方式和 Relay 闭环。
 - 本次修复方式：重写 README 前半部分，新增三段图文导览，并将图片文件名统一为稳定英文路径。
 
+## 前端卡通 Canvas 元素
+
+- [x] 新增 Dashboard hero 区域卡通 Canvas 装饰
+- [x] 保持普通浏览器可用，不强依赖实验性 HTML-in-Canvas API
+- [x] 通过类型检查、生产构建与浏览器验收
+
+备注：
+- 现象 / 缺陷：当前前端已经完成基础视觉美化，但缺少更有辨识度的卡通化元素。
+- 正确期望行为：Dashboard 首屏可展示轻量卡通元素，同时不影响现有指标、runtime 卡片和导航交互。
+- 本次修复方式：新增 `CartoonCanvas` 客户端组件，使用标准 Canvas 绘制卡通机器人、任务气泡和轨道点；在 Dashboard hero 区域挂载并补充响应式样式。
+
+## Cartoon Ops 主题切换
+
+- [x] 将前端主题从暗绿荧光终端风切换为轻卡通运维台风格
+- [x] 同步侧栏、Hero、卡片、徽章、芯片和 Canvas 机器人配色
+- [x] 通过类型检查、生产构建与浏览器验收
+
+备注：
+- 现象 / 缺陷：当前主题暗绿和荧光黄比例过高，整体偏复古终端，不符合用户选择的轻卡通方向。
+- 正确期望行为：Dashboard 应呈现更轻、更亮、更卡通但仍可长期使用的运维控制台风格。
+- 本次修复方式：重设全局 CSS token，改为浅色纸面、蓝色主高亮、青绿和暖黄点缀；同步调整 `CartoonCanvas` 配色和构图。
+
+## Runtime 吉祥物网络改造
+
+- [x] 将右上角 Canvas 改为 Relay Hub 中心节点连接四个 Runtime 吉祥物
+- [x] Claude 使用原创橙色小蟹风格，OpenClaw 使用卡通龙虾，Hermes 使用黄橙点阵飞翼符号
+- [x] 通过类型检查、生产构建与浏览器验收
+
+备注：
+- 现象 / 缺陷：单机器人装饰不能准确表达 Relay Hub 连接多个 Runtime 的产品定位。
+- 正确期望行为：右上角视觉应直接表达 Relay Hub 统一连接 Claude、Codex、OpenClaw、Hermes。
+
+## 供应商切换能力 v1
+
+- [x] 新增供应商档案、加密 API Key、预览 diff 与写回历史。
+- [x] 支持 Codex、Claude Code、OpenClaw 的 live 配置备份、确认写回和恢复。
+- [x] 提供 API、CLI、Web `/providers` 管理入口。
+- [x] 新增 `pnpm verify:providers` 验收脚本。
+
+备注：
+- 范围：参考 cc-switch 的 SSOT 思路，但 v1 不实现代理、故障转移、用量脚本、托盘或跨设备同步。
+- 正确期望行为：切换供应商前必须先展示影响文件和预览，执行写回必须显式确认，并在写入前创建可恢复备份。
+- 2026-05-09 已完成：`pnpm verify:providers`、`pnpm typecheck`、`pnpm build`、临时 DB Web smoke 均通过。
+- 本次修复方式：重写 `CartoonCanvas`，绘制中心 Relay Hub 调度节点、四条连接线和四个原创 Runtime 吉祥物。
+
+## Runtime 吉祥物网络视觉返修
+
+- [x] 将四个拥挤小卡片返修为四个圆形 mascot 徽章
+- [x] 保留 Claude 小蟹、Codex 代码、OpenClaw 龙虾、Hermes 点阵翼识别方向
+- [x] 通过类型检查、生产构建与浏览器验收
+
+备注：
+- 现象 / 缺陷：上一版 Runtime 吉祥物网络视觉过重，四个角色像拥挤小卡片，整体不够精致。
+- 正确期望行为：右上角应像轻量产品插图，而不是信息卡片堆叠。
+- 本次修复方式：重绘 `CartoonCanvas` 为中心 RH + 四个圆形 mascot 徽章，减少文字、边框和装饰噪音。
+
 ## 忽略本地 openusage 目录
 
 - [x] 在根目录 `.gitignore` 增加 `/openusage/`
@@ -197,7 +253,6 @@
 - 现象 / 缺陷：`openusage/` 当前作为未跟踪目录显示在仓库根工作树中，容易被误加入提交。
 - 正确期望行为：`openusage/` 是本地旁路目录，不应进入 Relay Hub 仓库版本管理。
 - 本次修复方式：在根 `.gitignore` 添加 repo-root 级别忽略规则 `/openusage/`。
-
 
 ## OpenUsage 额度与用量观测接入
 

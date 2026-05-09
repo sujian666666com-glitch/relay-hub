@@ -54,6 +54,10 @@
 | `phase3-relay-real-closure` | [Phase 3] 落地 Relay 真实编排闭环 | `codex` | `none` | `完成` | 1 | `2026-04-22 14:09 +0800` | [reports/codex/2026-04-22-phase3-relay-real-closure.md](/Users/ik/Desktop/team/reports/codex/2026-04-22-phase3-relay-real-closure.md) | `已完成并通过第三阶段闭环验收，README/docs/任务板已同步` |
 | `readme-visual-project-intro` | [Docs] README 增加项目图文介绍 | `codex` | `none` | `完成` | 1 | `2026-04-23 15:10 +0800` | [reports/codex/2026-04-23-readme-visual-project-intro.md](/Users/ik/Desktop/team/reports/codex/2026-04-23-readme-visual-project-intro.md) | `已完成，README 已补项目介绍与三张导览图` |
 | `web-ui-polish` | [Web] 控制台视觉美化 | `codex` | `none` | `完成` | 1 | `2026-04-24 09:40 +0800` | [reports/codex/2026-04-24-web-ui-polish.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-ui-polish.md) | `已完成并通过类型检查、构建与浏览器验收` |
+| `web-cartoon-canvas-elements` | [Web] 前端增加卡通 Canvas 元素 | `codex` | `none` | `完成` | 1 | `2026-04-24 16:52 +0800` | [reports/codex/2026-04-24-web-cartoon-canvas-elements.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-cartoon-canvas-elements.md) | 已完成并通过类型检查、构建与浏览器验收 |
+| `web-cartoon-ops-theme` | [Web] 切换 Cartoon Ops 主题 | `codex` | `none` | `完成` | 1 | `2026-04-24 17:24 +0800` | [reports/codex/2026-04-24-web-cartoon-ops-theme.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-cartoon-ops-theme.md) | 已完成并通过类型检查、构建与浏览器验收 |
+| `web-runtime-network-mascots` | [Web] Runtime 吉祥物网络改造 | `codex` | `none` | `完成` | 1 | `2026-04-24 18:07 +0800` | [reports/codex/2026-04-24-web-runtime-network-mascots.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-runtime-network-mascots.md) | 已完成并通过类型检查、构建与浏览器验收 |
+| `web-mascot-network-polish` | [Web] Runtime 吉祥物网络视觉返修 | `codex` | `none` | `完成` | 1 | `2026-04-24 18:16 +0800` | [reports/codex/2026-04-24-web-mascot-network-polish.md](/Users/ik/Desktop/team/reports/codex/2026-04-24-web-mascot-network-polish.md) | 已完成并通过类型检查、构建与浏览器验收 |
 | `gitignore-openusage` | [Repo] 忽略本地 openusage 目录 | `codex` | `none` | `完成` | 1 | `2026-04-28 15:47 +0800` | [reports/codex/2026-04-28-gitignore-openusage.md](/Users/ik/Desktop/team/reports/codex/2026-04-28-gitignore-openusage.md) | 已完成并验证 `openusage/` 不再出现在未跟踪列表 |
 
 ---
@@ -165,6 +169,7 @@ L5 验收与文档
 | `phase4-runtime-health-score` | [L2/核心] Runtime 健康度评分 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-analytics-api` | [L2/Web] 替换 mock /api/analytics 为真实查询 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
 | `phase4-analytics-dashboard` | [L2/Web] 真数据 Analytics 仪表盘 | `TBD` | `none` | `未完成` | 1 | | | 已创建待接单 |
+| `provider-switch-v1` | [Core/Web/CLI] 供应商切换能力 v1 | `codex` | `none` | `完成` | 1 | `2026-05-09 15:40 +0800` | [reports/codex/2026-05-09-provider-switch-v1.md](/Users/ik/Desktop/team/reports/codex/2026-05-09-provider-switch-v1.md) | 已完成并通过 provider 验收、类型检查、生产构建与 Web smoke |
 
 ### Phase 4 依赖图（L2）
 
